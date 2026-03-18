@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Additional Mathematics Exam | SHS 2 | HangOut Publications</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal-dark:#0D3B3E;--teal-mid:#145C60;--teal-light:#1A7A7F;
+  --gold:#C9A233;--gold-light:#F0C84A;--amber:#E8A020;
+  --white:#FFFFFF;--off-white:#F7F4EE;--card-bg:#FFFFFF;
+  --text-dark:#1A1A1A;--text-mid:#444;--text-muted:#777;
+  --red:#C0392B;--green-ok:#1A7A4A;--border:#E0D8C8;
+  --casio-body:#2A4A2A;--casio-screen:#9BB860;--casio-btn:#1A2E1A;
+  --casio-btn-blue:#1A3A7A;--casio-btn-orange:#B85A00;--casio-btn-text:#F0F0F0;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(160deg,var(--teal-dark) 0%,var(--teal-mid) 40%,#1A5C30 100%);min-height:100vh;color:var(--text-dark);user-select:none;-webkit-user-select:none;overflow-x:hidden;}
+.flag-strip{height:7px;background:linear-gradient(90deg,#006B3F 0%,#006B3F 20%,#FCD116 20%,#FCD116 40%,#EF3340 40%,#EF3340 60%,#000 60%,#000 80%,#006B3F 80% 100%);}
+.brand-header{text-align:center;padding:20px 20px 12px;}
+.brand-logo-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:7px;}
+.brand-logo-circle{width:48px;height:48px;background:linear-gradient(135deg,#C9A233,#8B6E1A);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 4px 16px rgba(0,0,0,0.3);}
+.brand-name{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--white);}
+.brand-tagline{font-size:10px;color:var(--gold-light);letter-spacing:0.15em;text-transform:uppercase;font-weight:600;}
+.exam-title-main{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(18px,5vw,26px);color:var(--white);margin:8px 0 3px;}
+.exam-subtitle{font-size:12px;color:rgba(255,255,255,0.7);margin-bottom:12px;}
+.pill-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;}
+.pill{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);border-radius:20px;padding:3px 11px;font-size:11px;font-weight:600;color:var(--white);}
+.pill.gold{background:rgba(201,162,51,0.22);border-color:var(--gold);color:var(--gold-light);}
+.main-card{background:var(--card-bg);border-radius:20px 20px 0 0;margin:16px 8px 0;padding:22px 16px 44px;min-height:calc(100vh - 200px);box-shadow:0 -4px 32px rgba(0,0,0,0.2);}
+
+/* ── SHARED FORM ── */
+.form-label{display:block;font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;}
+.form-input{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:11px 13px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:var(--text-dark);background:var(--off-white);outline:none;transition:border-color 0.2s;margin-bottom:12px;user-select:text;-webkit-user-select:text;}
+.form-input:focus{border-color:var(--teal-light);}
+.btn-primary{width:100%;background:linear-gradient(135deg,var(--teal-mid),var(--teal-dark));border:none;border-radius:12px;padding:13px;color:var(--white);font-family:'Syne',sans-serif;font-weight:700;font-size:14px;cursor:pointer;letter-spacing:0.04em;transition:opacity 0.2s,transform 0.1s;margin-top:2px;}
+.btn-primary:hover{opacity:0.9;transform:translateY(-1px);}
+
+/* ── QUOTE / SAVAGE BOXES ── */
+.quote-box{background:#FFF8E8;border:1px solid var(--gold);border-radius:12px;padding:13px;text-align:center;margin-top:16px;}
+.quote-box p{font-size:13px;color:var(--teal-dark);font-style:italic;line-height:1.5;}
+.quote-box span{font-size:11px;color:var(--amber);font-weight:700;}
+.savage-box{background:linear-gradient(135deg,#1A0A00,#2E1500);border:1px solid var(--amber);border-radius:12px;padding:14px;margin-top:16px;}
+.savage-box .sb-label{font-size:10px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:5px;}
+.savage-box p{font-size:13px;color:#FFD080;font-style:italic;line-height:1.5;font-weight:600;}
+.savage-box span{font-size:11px;color:rgba(255,200,100,0.6);}
+.motive-box{background:linear-gradient(135deg,#0A1F0D,#122A16);border:1px solid var(--green-ok);border-radius:12px;padding:14px;margin:14px 0;}
+.motive-box p{font-size:13px;color:#80FFAA;font-style:italic;line-height:1.5;font-weight:600;}
+.motive-box span{font-size:11px;color:rgba(100,220,130,0.65);}
+
+/* ── SCREENS ── */
+#pw-screen{display:block;}
+#cover-screen,#mcq-screen,#written-screen,#result-screen,#review-screen,#attempted-screen{display:none;}
+.pw-icon{text-align:center;font-size:48px;margin-bottom:12px;}
+.pw-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;text-align:center;color:var(--teal-dark);margin-bottom:4px;}
+.pw-sub{text-align:center;font-size:13px;color:var(--text-muted);margin-bottom:20px;}
+.pw-error{background:#FEE;border:1px solid #F5C6C6;border-radius:8px;padding:9px 13px;font-size:13px;color:var(--red);margin-bottom:11px;display:none;}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;}
+.info-box{background:var(--off-white);border:1px solid var(--border);border-radius:10px;padding:10px;text-align:center;}
+.info-box-val{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:var(--teal-dark);}
+.info-box-lbl{font-size:10px;color:var(--text-muted);text-transform:uppercase;margin-top:2px;}
+.instructions-box{font-size:12px;color:var(--text-muted);line-height:1.75;background:var(--off-white);border-radius:10px;padding:12px;margin-bottom:16px;}
+
+/* ── MCQ ── */
+.mcq-prog-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.mcq-prog-lbl{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--teal-mid);}
+.timer-pill{background:var(--teal-dark);color:var(--gold-light);border-radius:16px;padding:4px 11px;font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;}
+.timer-pill.warn{background:#8B4000;color:#FFAA44;}
+.timer-pill.danger{background:var(--red);color:white;animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.5}}
+.mcq-bar-bg{height:5px;background:#E0E0E0;border-radius:6px;overflow:hidden;margin-bottom:16px;}
+.mcq-bar-fill{height:100%;background:linear-gradient(90deg,var(--teal-light),var(--gold));border-radius:6px;transition:width 0.4s ease;}
+.section-tag-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(20,92,96,0.1);border:1px solid rgba(20,92,96,0.2);border-radius:6px;padding:3px 9px;font-size:10px;font-weight:700;color:var(--teal-mid);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:9px;}
+.q-num-tiny{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-muted);margin-bottom:6px;}
+.q-text{font-size:15px;font-weight:600;line-height:1.6;color:var(--text-dark);margin-bottom:16px;}
+.options-list{display:flex;flex-direction:column;gap:8px;}
+.opt-btn{display:flex;align-items:flex-start;gap:10px;background:var(--off-white);border:1.5px solid var(--border);border-radius:11px;padding:12px 14px;cursor:pointer;font-size:14px;line-height:1.4;color:var(--text-dark);transition:all 0.15s;text-align:left;font-family:'Plus Jakarta Sans',sans-serif;width:100%;}
+.opt-btn:hover{border-color:var(--teal-light);background:#EEF8F8;}
+.opt-btn.selected{border-color:var(--teal-mid);background:#D4EEEF;color:var(--teal-dark);font-weight:600;}
+.opt-letter{flex-shrink:0;width:24px;height:24px;background:white;border:1.5px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:var(--text-muted);transition:all 0.15s;}
+.opt-btn.selected .opt-letter{background:var(--teal-mid);border-color:var(--teal-mid);color:white;}
+.mcq-nav{margin-top:20px;display:flex;align-items:center;justify-content:space-between;gap:4px;}
+.mcq-nav-left{display:flex;gap:8px;align-items:center;}
+.btn-skip{background:none;border:none;font-size:12px;color:var(--text-muted);cursor:pointer;padding:10px 12px;font-family:'Plus Jakarta Sans',sans-serif;text-decoration:underline;}
+.btn-flag{background:var(--off-white);border:1.5px solid var(--border);border-radius:8px;padding:8px 12px;font-size:12px;cursor:pointer;color:var(--text-muted);font-family:'Plus Jakarta Sans',sans-serif;}
+.btn-flag.flagged{border-color:var(--amber);background:#FFF8E8;color:var(--amber);}
+.btn-next{background:linear-gradient(135deg,var(--teal-mid),var(--teal-dark));border:none;border-radius:10px;padding:11px 26px;color:white;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;cursor:pointer;letter-spacing:0.04em;transition:opacity 0.2s;}
+.btn-next:disabled{opacity:0.38;cursor:not-allowed;}
+.confidence-row{display:flex;gap:6px;margin-top:12px;}
+.conf-btn{flex:1;padding:7px 4px;border:1.5px solid var(--border);border-radius:8px;background:var(--off-white);font-size:11px;font-weight:600;cursor:pointer;text-align:center;transition:all 0.15s;}
+.conf-btn.sure{border-color:var(--green-ok);background:#D6F0E0;color:var(--green-ok);}
+.conf-btn.unsure{border-color:var(--amber);background:#FFF8E8;color:var(--amber);}
+.conf-btn.guessing{border-color:var(--red);background:#FDDEDE;color:var(--red);}
+.section-celebration{background:linear-gradient(135deg,var(--teal-dark),var(--teal-mid));border-radius:14px;padding:20px;text-align:center;margin-bottom:18px;}
+.section-celebration h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:white;margin-bottom:4px;}
+.section-celebration p{font-size:13px;color:rgba(255,255,255,0.75);}
+
+/* ── FLOATING TOOLBAR (during exam) ── */
+.floating-toolbar{position:fixed;bottom:16px;right:12px;display:flex;flex-direction:column;gap:8px;z-index:800;}
+.fab-btn{width:48px;height:48px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 16px rgba(0,0,0,0.25);transition:transform 0.15s;}
+.fab-btn:hover{transform:scale(1.1);}
+.fab-calc{background:var(--casio-body);}
+.fab-formula{background:var(--teal-mid);}
+.fab-table{background:#5A4A00;}
+
+/* ── WRITTEN SECTIONS ── */
+.written-timer-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.section-hdr{background:linear-gradient(135deg,var(--teal-dark),var(--teal-mid));border-radius:11px;padding:13px 15px;margin-bottom:14px;}
+.section-hdr .sh-tag{font-size:10px;font-weight:700;color:var(--gold-light);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:2px;}
+.section-hdr .sh-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:white;margin-bottom:1px;}
+.section-hdr .sh-meta{font-size:11px;color:rgba(255,255,255,0.68);}
+.q-card{border:1.5px solid var(--border);border-radius:12px;padding:16px;margin-bottom:11px;background:white;}
+.tf-options{display:flex;gap:8px;margin-top:12px;}
+.tf-btn{flex:1;padding:11px;background:var(--off-white);border:1.5px solid var(--border);border-radius:10px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--text-muted);text-align:center;transition:all 0.15s;}
+.tf-btn:hover{border-color:var(--teal-light);}
+.tf-btn.sel-true{border-color:var(--green-ok);background:#D6F0E0;color:var(--green-ok);}
+.tf-btn.sel-false{border-color:var(--red);background:#FDDEDE;color:var(--red);}
+
+/* ── ESSAY BOOKLET ── */
+.essay-booklet{border:2px solid var(--teal-mid);border-radius:14px;overflow:hidden;margin-bottom:14px;}
+.essay-booklet-header{background:linear-gradient(135deg,var(--teal-dark),var(--teal-mid));padding:12px 16px;display:flex;justify-content:space-between;align-items:center;}
+.essay-booklet-header h4{font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:white;}
+.essay-booklet-header span{font-size:11px;color:var(--gold-light);font-weight:600;}
+.essay-sub-question{border-bottom:1px solid var(--border);padding:14px 16px;}
+.essay-sub-question:last-child{border-bottom:none;}
+.sub-q-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.sub-q-label{font-family:'Syne',sans-serif;font-weight:700;font-size:12px;color:var(--teal-mid);text-transform:uppercase;letter-spacing:0.06em;}
+.sub-q-marks{background:var(--teal-dark);color:var(--gold-light);border-radius:6px;padding:2px 8px;font-size:10px;font-weight:700;font-family:'JetBrains Mono',monospace;}
+.sub-q-text{font-size:14px;font-weight:600;color:var(--text-dark);line-height:1.55;margin-bottom:10px;}
+.mark-type-row{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap;}
+.mark-chip{font-size:10px;font-weight:700;border-radius:5px;padding:2px 7px;}
+.mark-m{background:#E8F4FD;color:#1A5A8A;border:1px solid #A8D4F0;}
+.mark-a{background:#E8FDF0;color:var(--green-ok);border:1px solid #A8E8C0;}
+.working-prompt{background:var(--off-white);border-radius:8px;padding:10px 12px;margin-bottom:8px;}
+.working-prompt-label{font-size:10px;font-weight:700;color:var(--teal-mid);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;}
+.working-step{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px;}
+.step-num{flex-shrink:0;width:20px;height:20px;background:var(--teal-mid);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:white;}
+.step-label{font-size:12px;color:var(--text-mid);font-weight:600;padding-top:2px;}
+.answer-area{width:100%;border:1.5px solid var(--border);border-radius:9px;padding:10px 12px;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;line-height:1.6;color:var(--text-dark);background:var(--off-white);outline:none;resize:vertical;transition:border-color 0.2s;min-height:70px;user-select:text;-webkit-user-select:text;}
+.answer-area:focus{border-color:var(--teal-light);}
+.final-answer-box{border:2px solid var(--teal-mid);border-radius:9px;padding:10px 12px;margin-top:6px;background:#EEF8F8;}
+.final-answer-label{font-size:10px;font-weight:700;color:var(--teal-mid);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;}
+.final-answer-input{width:100%;border:none;background:transparent;font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:600;color:var(--teal-dark);outline:none;user-select:text;-webkit-user-select:text;}
+
+/* ── GRAPH PAPER ── */
+/* ── HYBRID GRAPH TOOL ── */
+.graph-container{margin-top:10px;border:2px solid var(--teal-mid);border-radius:12px;overflow:hidden;}
+.graph-toolbar{background:linear-gradient(135deg,var(--teal-dark),var(--teal-mid));padding:8px 10px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
+.graph-toolbar-title{font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:white;margin-right:4px;white-space:nowrap;}
+.g-tool-btn{padding:5px 9px;border-radius:7px;border:1.5px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.1);color:white;font-size:10px;font-weight:700;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all 0.15s;white-space:nowrap;}
+.g-tool-btn:hover{background:rgba(255,255,255,0.2);}
+.g-tool-btn.active{background:var(--gold);border-color:var(--gold);color:var(--teal-dark);}
+.g-tool-btn.danger{background:rgba(192,57,43,0.7);border-color:var(--red);}
+.graph-inputs{background:var(--off-white);border-bottom:1px solid var(--border);padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.g-input{border:1.5px solid var(--border);border-radius:7px;padding:5px 9px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-dark);background:white;outline:none;flex:1;min-width:80px;user-select:text;-webkit-user-select:text;}
+.g-input:focus{border-color:var(--teal-light);}
+.g-plot-btn{padding:5px 12px;border-radius:7px;border:none;background:var(--teal-mid);color:white;font-family:'Syne',sans-serif;font-weight:700;font-size:11px;cursor:pointer;white-space:nowrap;}
+.g-plot-btn:hover{opacity:0.88;}
+.g-plot-btn.point{background:#8A1A8A;}
+.g-plot-btn.label{background:#8A5A00;}
+.graph-canvas-wrap{position:relative;background:white;}
+.graph-paper{display:block;width:100%;height:280px;cursor:crosshair;touch-action:none;}
+.graph-legend{background:var(--off-white);border-top:1px solid var(--border);padding:6px 10px;font-size:10px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;min-height:22px;}
+.graph-range-row{background:#F0F0E8;border-bottom:1px solid var(--border);padding:6px 10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
+.range-label{font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;}
+.range-input{border:1px solid var(--border);border-radius:5px;padding:3px 7px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-dark);background:white;outline:none;width:52px;user-select:text;-webkit-user-select:text;}
+.g-range-btn{padding:3px 9px;border-radius:5px;border:none;background:var(--teal-mid);color:white;font-size:10px;font-weight:700;cursor:pointer;font-family:'Syne',sans-serif;}
+
+/* ── SCRATCH PAD ── */
+.scratch-pad{margin-top:8px;border:1.5px dashed var(--border);border-radius:9px;padding:10px 12px;background:#FAFAF8;}
+.scratch-label{font-size:10px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px;}
+.scratch-input{width:100%;border:none;background:transparent;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-mid);outline:none;resize:vertical;min-height:44px;user-select:text;-webkit-user-select:text;}
+
+/* ── CASIO CALCULATOR MODAL ── */
+.calc-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:2000;align-items:flex-end;justify-content:center;padding-bottom:16px;}
+.calc-overlay.open{display:flex;}
+.casio-calc{background:var(--casio-body);border-radius:20px 20px 16px 16px;width:100%;max-width:340px;padding:16px 14px 20px;box-shadow:0 -4px 32px rgba(0,0,0,0.5);border:3px solid #1A3A1A;}
+.casio-top-label{text-align:center;margin-bottom:8px;}
+.casio-brand{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:#90C870;letter-spacing:0.08em;}
+.casio-model{font-size:10px;color:#70A050;letter-spacing:0.06em;margin-top:1px;}
+.casio-screen-wrap{background:#1A2A1A;border-radius:10px;padding:10px 12px;margin-bottom:12px;border:2px solid #0D1A0D;}
+.casio-screen-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+.casio-mode-label{font-size:9px;color:#80B060;font-family:'JetBrains Mono',monospace;letter-spacing:0.06em;}
+.casio-deg-label{font-size:9px;color:#80B060;font-family:'JetBrains Mono',monospace;}
+.casio-expression{font-family:'JetBrains Mono',monospace;font-size:11px;color:#80B060;min-height:16px;word-break:break-all;text-align:right;margin-bottom:4px;opacity:0.8;}
+.casio-display{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;color:var(--casio-screen);text-align:right;min-height:36px;word-break:break-all;letter-spacing:0.02em;}
+.casio-keypad{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;}
+.c-key{border:none;border-radius:6px;padding:9px 2px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;cursor:pointer;text-align:center;line-height:1.2;transition:opacity 0.1s,transform 0.08s;color:var(--casio-btn-text);}
+.c-key:active{opacity:0.7;transform:scale(0.94);}
+.c-key.num{background:#2A3E2A;font-size:14px;}
+.c-key.op{background:#1A3A1A;}
+.c-key.fn{background:var(--casio-btn);font-size:9px;}
+.c-key.blue{background:var(--casio-btn-blue);font-size:9px;}
+.c-key.orange{background:var(--casio-btn-orange);}
+.c-key.eq{background:#8B1A00;font-size:16px;font-weight:800;}
+.c-key.wide{grid-column:span 2;}
+.c-key-top{font-size:8px;color:#80C0FF;display:block;font-weight:400;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:0;}
+.calc-close{width:100%;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:8px;color:white;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;cursor:pointer;margin-top:10px;}
+.deg-rad-toggle{display:flex;gap:4px;margin-bottom:8px;}
+.deg-rad-btn{flex:1;padding:5px;border-radius:6px;border:1px solid #2A4A2A;background:#1A2A1A;color:#80B060;font-family:'JetBrains Mono',monospace;font-size:10px;cursor:pointer;text-align:center;}
+.deg-rad-btn.active{background:#2A5A2A;color:var(--casio-screen);border-color:#4A8A4A;}
+
+/* ── FORMULA PANEL ── */
+.formula-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1900;overflow-y:auto;}
+.formula-overlay.open{display:block;}
+.formula-panel{background:white;margin:16px;border-radius:16px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.3);}
+.formula-header{background:linear-gradient(135deg,var(--teal-dark),var(--teal-mid));padding:14px 16px;display:flex;justify-content:space-between;align-items:center;}
+.formula-header h3{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:white;}
+.formula-close{background:rgba(255,255,255,0.15);border:none;border-radius:8px;padding:6px 12px;color:white;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;cursor:pointer;}
+.formula-body{padding:16px;}
+.formula-section{margin-bottom:16px;}
+.formula-section-title{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--teal-dark);margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid var(--border);}
+.formula-item{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;background:var(--off-white);border-radius:7px;margin-bottom:5px;}
+.formula-name{font-size:11px;color:var(--text-muted);min-width:80px;flex-shrink:0;font-weight:600;}
+.formula-expr{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--teal-dark);font-weight:600;}
+
+/* ── LOG TABLES PANEL ── */
+.tables-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1800;overflow-y:auto;}
+.tables-overlay.open{display:block;}
+.tables-panel{background:white;margin:16px;border-radius:16px;overflow:hidden;}
+.tables-header{background:linear-gradient(135deg,#5A4A00,#8A7000);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;}
+.tables-header h3{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:white;}
+.tables-close{background:rgba(255,255,255,0.15);border:none;border-radius:8px;padding:6px 12px;color:white;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;cursor:pointer;}
+.tables-body{padding:16px;}
+.tables-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;}
+.table-tab{padding:6px 12px;border-radius:8px;border:1.5px solid var(--border);background:var(--off-white);font-size:12px;font-weight:600;cursor:pointer;color:var(--text-muted);}
+.table-tab.active{background:var(--teal-mid);border-color:var(--teal-mid);color:white;}
+.math-table{width:100%;border-collapse:collapse;font-family:'JetBrains Mono',monospace;font-size:11px;overflow-x:auto;display:block;}
+.math-table th{background:var(--teal-dark);color:white;padding:6px 8px;text-align:center;font-size:10px;}
+.math-table td{border:1px solid var(--border);padding:5px 7px;text-align:center;color:var(--text-dark);}
+.math-table tr:nth-child(even) td{background:var(--off-white);}
+.math-table tr:hover td{background:#D4EEEF;}
+
+/* ── VIOL BAR & SUBMIT ── */
+.submit-wrap{margin-top:28px;}
+.viol-bar{background:#FEE;border:1px solid #F5C6C6;border-radius:10px;padding:9px 13px;font-size:13px;color:var(--red);margin-bottom:12px;display:none;}
+
+/* ── RESULT ── */
+.result-hero{text-align:center;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:16px;}
+.result-emoji{font-size:50px;margin-bottom:10px;}
+.result-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:3px;}
+.result-student{font-size:12px;color:var(--text-muted);}
+.score-big{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:var(--teal-dark);line-height:1;margin:12px 0 3px;}
+.score-sub{font-size:13px;color:var(--text-muted);}
+.breakdown-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0;}
+.bk-item{background:var(--off-white);border:1px solid var(--border);border-radius:10px;padding:10px;}
+.bk-lbl{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:3px;}
+.bk-val{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--teal-dark);}
+.topic-breakdown{margin:16px 0;}
+.topic-breakdown-title{font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:var(--teal-dark);margin-bottom:10px;}
+.topic-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.topic-name{font-size:12px;font-weight:600;color:var(--text-mid);min-width:100px;}
+.topic-bar-bg{flex:1;height:8px;background:#E0E0E0;border-radius:4px;overflow:hidden;}
+.topic-bar-fill{height:100%;border-radius:4px;transition:width 1s ease;}
+.topic-score{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;color:var(--text-muted);min-width:36px;text-align:right;}
+.weak-area-box{background:#FFF8E8;border:1px solid var(--gold);border-radius:10px;padding:12px;margin:12px 0;}
+.weak-area-title{font-size:11px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;}
+.weak-area-item{font-size:13px;color:var(--text-dark);margin-bottom:4px;}
+.confidence-summary{background:var(--off-white);border:1px solid var(--border);border-radius:10px;padding:12px;margin:12px 0;}
+.conf-sum-title{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--teal-dark);margin-bottom:8px;}
+.conf-sum-row{display:flex;gap:8px;}
+.conf-sum-item{flex:1;text-align:center;padding:8px;border-radius:8px;font-size:11px;font-weight:700;}
+.conf-sure{background:#D6F0E0;color:var(--green-ok);}
+.conf-unsure{background:#FFF8E8;color:var(--amber);}
+.conf-guessing{background:#FDDEDE;color:var(--red);}
+.btn-print{width:100%;background:var(--off-white);border:1.5px solid var(--border);border-radius:12px;padding:12px;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;cursor:pointer;color:var(--teal-dark);margin-top:4px;}
+
+/* ── REVIEW ── */
+.review-intro{background:linear-gradient(135deg,var(--teal-dark),var(--teal-mid));border-radius:13px;padding:16px;margin-bottom:18px;text-align:center;}
+.review-intro h2{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;color:white;margin-bottom:3px;}
+.review-intro p{font-size:12px;color:rgba(255,255,255,0.72);}
+.review-card{border:1.5px solid var(--border);border-radius:12px;padding:16px;margin-bottom:10px;background:white;}
+.review-card.correct{border-color:var(--green-ok);background:#F0FBF4;}
+.review-card.wrong{border-color:var(--red);background:#FDF3F3;}
+.review-card.skipped{border-color:var(--amber);background:#FFFBF0;}
+.review-q-label{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:5px;}
+.review-card.correct .review-q-label{color:var(--green-ok);}
+.review-card.wrong .review-q-label{color:var(--red);}
+.review-card.skipped .review-q-label{color:var(--amber);}
+.review-q-text{font-size:13px;font-weight:600;color:var(--text-dark);line-height:1.5;margin-bottom:10px;}
+.review-answer-row{display:flex;flex-direction:column;gap:6px;}
+.review-opt{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border-radius:8px;font-size:12px;line-height:1.4;border:1.5px solid transparent;}
+.review-opt.correct-ans{background:#D6F0E0;border-color:var(--green-ok);font-weight:600;color:var(--green-ok);}
+.review-opt.wrong-ans{background:#FDDEDE;border-color:var(--red);font-weight:600;color:var(--red);}
+.review-opt.neutral{background:var(--off-white);border-color:var(--border);color:var(--text-muted);}
+.review-opt-letter{flex-shrink:0;width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:9px;font-weight:800;}
+.review-opt.correct-ans .review-opt-letter{background:var(--green-ok);color:white;}
+.review-opt.wrong-ans .review-opt-letter{background:var(--red);color:white;}
+.review-opt.neutral .review-opt-letter{background:#DDD;color:var(--text-muted);}
+.tf-review-row{display:flex;gap:7px;margin-top:9px;}
+.tf-review-chip{flex:1;padding:9px;border-radius:8px;font-family:'Syne',sans-serif;font-weight:700;font-size:12px;text-align:center;border:1.5px solid transparent;}
+.tf-review-chip.correct-ans{background:#D6F0E0;border-color:var(--green-ok);color:var(--green-ok);}
+.tf-review-chip.wrong-ans{background:#FDDEDE;border-color:var(--red);color:var(--red);}
+.tf-review-chip.neutral{background:var(--off-white);border-color:var(--border);color:var(--text-muted);}
+.sa-review-box{background:var(--off-white);border:1.5px solid var(--border);border-radius:8px;padding:11px;margin-top:9px;font-size:12px;color:var(--text-mid);line-height:1.6;user-select:text;-webkit-user-select:text;}
+.sa-label{font-size:10px;font-weight:700;color:var(--teal-mid);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;}
+.review-section-hdr{background:linear-gradient(135deg,var(--teal-dark),var(--teal-mid));border-radius:10px;padding:12px 15px;margin:22px 0 12px;}
+.review-section-hdr .rsh-tag{font-size:10px;font-weight:700;color:var(--gold-light);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:2px;}
+.review-section-hdr .rsh-title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:white;}
+.btn-back-result{width:100%;background:var(--off-white);border:1.5px solid var(--border);border-radius:12px;padding:12px;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;cursor:pointer;color:var(--teal-dark);margin-bottom:9px;}
+.review-verdict{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-bottom:9px;}
+.verdict-correct{background:#D6F0E0;color:var(--green-ok);}
+.verdict-wrong{background:#FDDEDE;color:var(--red);}
+.verdict-skipped{background:#FFF0CC;color:var(--amber);}
+.conf-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:600;padding:2px 7px;border-radius:8px;margin-left:6px;}
+.conf-badge.sure{background:#D6F0E0;color:var(--green-ok);}
+.conf-badge.unsure{background:#FFF8E8;color:var(--amber);}
+.conf-badge.guessing{background:#FDDEDE;color:var(--red);}
+
+/* ── ATTEMPTED ── */
+#attempted-screen{display:none;}
+.attempted-icon{text-align:center;font-size:60px;margin-bottom:12px;}
+.attempted-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;text-align:center;color:var(--red);margin-bottom:5px;}
+.attempted-sub{text-align:center;font-size:13px;color:var(--text-muted);line-height:1.6;margin-bottom:20px;}
+.admin-reset-wrap{margin-top:14px;}
+.btn-admin-reset{width:100%;background:linear-gradient(135deg,var(--teal-mid),var(--teal-dark));border:none;border-radius:12px;padding:13px;color:var(--white);font-family:'Syne',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:opacity 0.2s;}
+.admin-pw-wrap{margin-top:11px;display:none;}
+
+/* ── MODAL ── */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:9999;align-items:center;justify-content:center;padding:20px;}
+.modal-box{background:white;border-radius:16px;padding:24px;max-width:360px;width:100%;text-align:center;}
+.modal-box h3{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--red);margin:9px 0 6px;}
+.modal-box p{font-size:13px;color:var(--text-muted);line-height:1.6;}
+.modal-count{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--red);margin:9px 0;}
+.modal-dismiss{background:var(--red);border:none;border-radius:8px;padding:9px 24px;color:white;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;cursor:pointer;margin-top:9px;}
+
+.exam-footer{text-align:center;padding:12px 20px;font-size:11px;color:rgba(255,255,255,0.45);letter-spacing:0.04em;}
+
+@media print{
+  .brand-header,.exam-footer,.flag-strip,.floating-toolbar{display:none !important;}
+  .main-card{margin:0;padding:16px;border-radius:0;box-shadow:none;}
+  #pw-screen,#cover-screen,#mcq-screen,#written-screen,#attempted-screen{display:none !important;}
+  #result-screen,#review-screen{display:block !important;}
+  .btn-print,.btn-back-result,.btn-primary,.btn-admin-reset{display:none;}
+  .review-card{break-inside:avoid;}
+  .calc-overlay,.formula-overlay,.tables-overlay,.modal-ov{display:none !important;}
+}
+</style>
+</head>
+<body oncontextmenu="return false">
+<div class="flag-strip"></div>
+<div class="brand-header">
+  <div class="brand-logo-row">
+    <div class="brand-logo-circle">📚</div>
+    <div>
+      <div class="brand-name">HangOut Publications</div>
+      <div class="brand-tagline">UPSA · Academic Excellence</div>
+    </div>
+  </div>
+  <div class="exam-title-main">🇬🇭 Additional Mathematics Exam 2025</div>
+  <div class="exam-subtitle">Paper 1 &amp; 2 · SHS 1 – SHS 2 First Semester · NaCCA / WAEC</div>
+  <div class="pill-row">
+    <div class="pill">📐 SHS Elective</div>
+    <div class="pill gold">⏱ 90 Minutes</div>
+    <div class="pill">🧮 Casio fx-991ES</div>
+  </div>
+</div>
+
+<div class="main-card">
+
+  <!-- PASSWORD -->
+  <div id="pw-screen">
+    <div class="pw-icon">🔒</div>
+    <div class="pw-title">Exam Access</div>
+    <div class="pw-sub">Enter the exam password provided by your teacher to unlock this examination.</div>
+    <div class="pw-error" id="pw-error">❌ Incorrect password. Please try again.</div>
+    <label class="form-label">Exam Password</label>
+    <input class="form-input" type="password" id="pw-input" placeholder="Enter password..." autocomplete="off" onkeydown="if(event.key==='Enter')checkPW()">
+    <button class="btn-primary" onclick="checkPW()">Unlock Exam →</button>
+    <div class="quote-box"><p>🦅 "Woforo dua pa a, na yepia wo."</p><span>Akan — When you climb a good tree, you are given a push.</span></div>
+    <div class="savage-box">
+      <div class="sb-label">🔥 Pre-Exam Reality Check</div>
+      <p>"You chose Additional Mathematics — that already separates you. The Casio is ready. The formula sheet is ready. The only question left is: are YOU ready?"</p>
+      <span>— HangOut Publications · No excuses. No shortcuts.</span>
+    </div>
+  </div>
+
+  <!-- COVER -->
+  <div id="cover-screen">
+    <div class="info-grid">
+      <div class="info-box"><div class="info-box-val">90 min</div><div class="info-box-lbl">Duration</div></div>
+      <div class="info-box"><div class="info-box-val">100 mks</div><div class="info-box-lbl">Total Marks</div></div>
+      <div class="info-box"><div class="info-box-val">4 Sections</div><div class="info-box-lbl">Sections</div></div>
+      <div class="info-box"><div class="info-box-val">46 Items</div><div class="info-box-lbl">Questions</div></div>
+    </div>
+    <div style="font-size:13px;font-weight:600;color:var(--teal-dark);margin-bottom:6px">📌 Instructions</div>
+    <div class="instructions-box">
+      • Section A: 30 MCQs — one at a time, forward only · Flag questions to revisit<br>
+      • Section B: 10 True/False · Section C: 6 Computation questions<br>
+      • Section D: 2 Essay questions — structured answer booklet provided<br>
+      • 🧮 Tap the green calculator button anytime for your Casio fx-991ES<br>
+      • 📐 Tap the blue formula button for the full formula reference sheet<br>
+      • 📊 Tap the yellow table button for four-figure mathematical tables<br>
+      • Show ALL working for method marks · 3 tab violations = auto-submit
+    </div>
+    <label class="form-label">Full Name</label>
+    <input class="form-input" type="text" id="inp-name" placeholder="e.g. Abena Mensah" autocomplete="off">
+    <label class="form-label">Index / Student Number</label>
+    <input class="form-input" type="text" id="inp-index" placeholder="e.g. 02300015" autocomplete="off">
+    <label class="form-label">Class / Form</label>
+    <input class="form-input" type="text" id="inp-class" placeholder="e.g. SHS 2 Science" autocomplete="off">
+    <div class="savage-box" style="margin-bottom:13px">
+      <div class="sb-label">⚡ Last Warning</div>
+      <p>"Every engineer, every doctor, every pilot — they all had to prove they understood the numbers. This is that moment. The Casio cannot think for you. But YOU can."</p>
+      <span>— HangOut Publications · Built different. Study different.</span>
+    </div>
+    <button class="btn-primary" onclick="startExam()">Begin Examination →</button>
+  </div>
+
+  <!-- MCQ -->
+  <div id="mcq-screen">
+    <div class="mcq-prog-row">
+      <span class="mcq-prog-lbl" id="mcq-prog-lbl">Question 1 of 30</span>
+      <span class="timer-pill" id="timerBadge">90:00</span>
+    </div>
+    <div class="mcq-bar-bg"><div class="mcq-bar-fill" id="mcq-bar" style="width:3.33%"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <div class="section-tag-badge">📝 Section A — Multiple Choice</div>
+      <div style="font-size:11px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;" id="flag-counter">🚩 0 flagged</div>
+    </div>
+    <div class="q-num-tiny" id="mcq-q-num">QUESTION 1 OF 30 · 1 MARK</div>
+    <div class="q-text" id="mcq-q-text"></div>
+    <div class="options-list" id="mcq-opts"></div>
+    <div style="margin-top:10px;">
+      <div style="font-size:10px;color:var(--text-muted);margin-bottom:5px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;">How confident are you?</div>
+      <div class="confidence-row" id="conf-row">
+        <button class="conf-btn" onclick="setConf('sure')" id="conf-sure">😎 Sure</button>
+        <button class="conf-btn" onclick="setConf('unsure')" id="conf-unsure">🤔 Unsure</button>
+        <button class="conf-btn" onclick="setConf('guessing')" id="conf-guessing">🎲 Guessing</button>
+      </div>
+    </div>
+    <div class="mcq-nav">
+      <div class="mcq-nav-left">
+        <button class="btn-flag" id="btn-flag" onclick="toggleFlag()">🚩 Flag</button>
+        <button class="btn-skip" onclick="skipMCQ()">Skip →</button>
+      </div>
+      <button class="btn-next" id="btn-next" onclick="nextMCQ()" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- WRITTEN -->
+  <div id="written-screen">
+    <div class="written-timer-row">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--teal-dark)">Written Sections</div>
+      <span class="timer-pill" id="timerBadge2">90:00</span>
+    </div>
+    <div class="section-celebration">
+      <h3>🎉 Section A Complete!</h3>
+      <p>You're through the MCQs! Stay focused — the written sections earn the most marks. Use your Casio, formula sheet, and show ALL working.</p>
+    </div>
+    <div class="section-hdr"><div class="sh-tag">✔ Section B</div><div class="sh-title">True or False</div><div class="sh-meta">10 questions · 1 mark each · 10 marks total</div></div>
+    <div id="tf-container"></div>
+    <div class="section-hdr" style="margin-top:22px"><div class="sh-tag">✏ Section C</div><div class="sh-title">Short Answer &amp; Computation</div><div class="sh-meta">6 questions · 3 marks each · Show ALL working · 18 marks total</div></div>
+    <div id="short-container"></div>
+    <div class="section-hdr" style="margin-top:22px"><div class="sh-tag">📄 Section D</div><div class="sh-title">Essay / Theory — Answer Booklet</div><div class="sh-meta">2 questions · 21 marks each · Structured sub-questions with graph sheets</div></div>
+    <div id="essay-container"></div>
+    <div class="submit-wrap">
+      <div class="viol-bar" id="viol-bar"></div>
+      <button class="btn-primary" onclick="submitExam()">Submit Examination ✓</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result-screen">
+    <div class="result-hero">
+      <div class="result-emoji" id="r-emoji">🎓</div>
+      <div class="result-title" id="r-title">Well Done!</div>
+      <div class="result-student" id="r-student"></div>
+      <div class="score-big" id="r-score">—</div>
+      <div class="score-sub">out of 40 (objective marks)</div>
+    </div>
+    <div class="breakdown-grid">
+      <div class="bk-item"><div class="bk-lbl">MCQ (30)</div><div class="bk-val" id="bk-mcq">—</div></div>
+      <div class="bk-item"><div class="bk-lbl">True/False (10)</div><div class="bk-val" id="bk-tf">—</div></div>
+      <div class="bk-item"><div class="bk-lbl">Computation</div><div class="bk-val" style="font-size:11px;color:var(--amber)">Teacher-marked</div></div>
+      <div class="bk-item"><div class="bk-lbl">Essay</div><div class="bk-val" style="font-size:11px;color:var(--amber)">Teacher-marked</div></div>
+      <div class="bk-item"><div class="bk-lbl">Violations</div><div class="bk-val" id="bk-viol" style="color:var(--red)">0</div></div>
+      <div class="bk-item"><div class="bk-lbl">Time Used</div><div class="bk-val" id="bk-time" style="color:var(--text-muted)">—</div></div>
+    </div>
+    <!-- Topic Breakdown -->
+    <div class="topic-breakdown">
+      <div class="topic-breakdown-title">📊 Topic Performance</div>
+      <div id="topic-breakdown-rows"></div>
+    </div>
+    <!-- Weak Areas -->
+    <div class="weak-area-box" id="weak-area-box" style="display:none">
+      <div class="weak-area-title">⚠ Areas to Improve</div>
+      <div id="weak-area-items"></div>
+    </div>
+    <!-- Confidence Summary -->
+    <div class="confidence-summary">
+      <div class="conf-sum-title">🎯 Confidence Analysis</div>
+      <div class="conf-sum-row">
+        <div class="conf-sum-item conf-sure"><div id="conf-sure-count">—</div><div>Sure</div></div>
+        <div class="conf-sum-item conf-unsure"><div id="conf-unsure-count">—</div><div>Unsure</div></div>
+        <div class="conf-sum-item conf-guessing"><div id="conf-guessing-count">—</div><div>Guessing</div></div>
+      </div>
+    </div>
+    <div class="motive-box"><p id="r-motive-quote">🌟 "Review your answers, study the solutions, and come back stronger."</p><span>— HangOut Publications © 2026</span></div>
+    <div class="quote-box"><p>🦅 "Nyansa buo mmoden" — Wisdom overtakes speed.</p><span>Review every solution below. Print and study. Keep pushing!</span></div>
+    <button class="btn-primary" onclick="showReview()" style="margin-bottom:8px">📖 View Full Solutions →</button>
+    <button class="btn-print" onclick="window.print()">🖨 Print Result + Report</button>
+  </div>
+
+  <!-- REVIEW -->
+  <div id="review-screen">
+    <button class="btn-back-result" onclick="S('review-screen',0);S('result-screen',1)">← Back to Result</button>
+    <div class="review-intro"><h2>📖 Full Solutions &amp; Answer Key</h2><p>Study every step. Mathematics rewards patience and process.</p></div>
+    <div class="review-section-hdr"><div class="rsh-tag">📝 Section A</div><div class="rsh-title">Multiple Choice — Answer Key</div></div>
+    <div id="review-mcq"></div>
+    <div class="review-section-hdr"><div class="rsh-tag">✔ Section B</div><div class="rsh-title">True or False — Answer Key</div></div>
+    <div id="review-tf"></div>
+    <div class="review-section-hdr"><div class="rsh-tag">✏ Section C</div><div class="rsh-title">Computation — Full Worked Solutions</div></div>
+    <div id="review-short"></div>
+    <div class="review-section-hdr"><div class="rsh-tag">📄 Section D</div><div class="rsh-title">Essay — Full Worked Solutions</div></div>
+    <div id="review-essay"></div>
+    <div class="motive-box" style="margin-top:18px"><p>📐 "Mathematics is not about being smart — it's about being patient enough to work through it step by step. Master the steps and the marks always follow."</p><span>— HangOut Publications · Study hard. Stay humble. Win big.</span></div>
+    <button class="btn-print" onclick="window.print()" style="margin-top:8px">🖨 Print Full Solutions</button>
+    <button class="btn-back-result" onclick="S('review-screen',0);S('result-screen',1)" style="margin-top:8px">← Back to Result</button>
+  </div>
+
+  <!-- ALREADY ATTEMPTED -->
+  <div id="attempted-screen">
+    <div class="attempted-icon">🔒</div>
+    <div class="attempted-title">Already Attempted</div>
+    <div class="attempted-sub">You have already submitted this examination.<br>Each student is allowed only <strong>one attempt</strong>.</div>
+    <div class="quote-box"><p>🦅 "Woforo dua pa a, na yepia wo."</p><span>Akan — When you climb a good tree, you are given a push.</span></div>
+    <div class="admin-reset-wrap">
+      <button class="btn-admin-reset" onclick="showAdminPW()">🔄 Admin Reset</button>
+      <div class="admin-pw-wrap" id="admin-pw-wrap">
+        <label class="form-label" style="margin-top:11px">Admin Password</label>
+        <input class="form-input" type="password" id="admin-pw-input" placeholder="Enter admin password..." autocomplete="off" onkeydown="if(event.key==='Enter')doAdminReset()">
+        <div class="pw-error" id="admin-pw-error">❌ Wrong admin password.</div>
+        <button class="btn-primary" onclick="doAdminReset()">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<div class="exam-footer">HangOut Publications · Add. Maths 2025 | Casio fx-991ES PLUS | 🇬🇭 NaCCA / WAEC Ghana SHS</div>
+
+<!-- FLOATING TOOLBAR -->
+<div class="floating-toolbar" id="floating-toolbar" style="display:none">
+  <button class="fab-btn fab-calc" onclick="openCalc()" title="Casio Calculator">🧮</button>
+  <button class="fab-btn fab-formula" onclick="openFormula()" title="Formula Sheet">📐</button>
+  <button class="fab-btn fab-table" onclick="openTables()" title="Math Tables">📊</button>
+</div>
+
+<!-- VIOLATION MODAL -->
+<div class="modal-ov" id="viol-modal">
+  <div class="modal-box">
+    <div style="font-size:36px">⚠️</div>
+    <h3>Integrity Violation</h3>
+    <p>You left the exam window. This action has been recorded.</p>
+    <div class="modal-count" id="viol-count">1 / 3</div>
+    <p>3 violations = <strong>automatic submission</strong></p>
+    <button class="modal-dismiss" onclick="dismissViol()">Return to Exam</button>
+  </div>
+</div>
+
+<!-- CASIO CALCULATOR -->
+<div class="calc-overlay" id="calc-overlay">
+  <div class="casio-calc">
+    <div class="casio-top-label">
+      <div class="casio-brand">CASIO</div>
+      <div class="casio-model">fx-991ES PLUS · NATURAL-V.P.A.M.</div>
+    </div>
+    <div class="casio-screen-wrap">
+      <div class="casio-screen-top">
+        <span class="casio-mode-label" id="calc-mode">COMP</span>
+        <span class="casio-deg-label" id="calc-angle-label">DEG</span>
+      </div>
+      <div class="casio-expression" id="calc-expr"></div>
+      <div class="casio-display" id="calc-display">0</div>
+    </div>
+    <div class="deg-rad-toggle">
+      <button class="deg-rad-btn active" id="btn-deg" onclick="setAngle('DEG')">DEG</button>
+      <button class="deg-rad-btn" id="btn-rad" onclick="setAngle('RAD')">RAD</button>
+    </div>
+    <div class="casio-keypad">
+      <!-- Row 1: shift/alpha/mode functions -->
+      <button class="c-key fn" onclick="calcFn('shift')">SHIFT</button>
+      <button class="c-key fn" onclick="calcFn('alpha')">ALPHA</button>
+      <button class="c-key fn" onclick="calcFn('mode')">MODE</button>
+      <button class="c-key fn" onclick="calcFn('setup')">SETUP</button>
+      <button class="c-key orange" onclick="calcAC()">AC</button>
+      <!-- Row 2: math functions -->
+      <button class="c-key blue" onclick="calcFn('x²')">x²</button>
+      <button class="c-key blue" onclick="calcFn('√')">√</button>
+      <button class="c-key blue" onclick="calcFn('xⁿ')">xⁿ</button>
+      <button class="c-key blue" onclick="calcFn('log')">log</button>
+      <button class="c-key blue" onclick="calcFn('ln')">ln</button>
+      <!-- Row 3: trig -->
+      <button class="c-key fn" onclick="calcFn('sin')">sin</button>
+      <button class="c-key fn" onclick="calcFn('cos')">cos</button>
+      <button class="c-key fn" onclick="calcFn('tan')">tan</button>
+      <button class="c-key fn" onclick="calcFn('sin⁻¹')">sin⁻¹</button>
+      <button class="c-key fn" onclick="calcFn('cos⁻¹')">cos⁻¹</button>
+      <!-- Row 4: more functions -->
+      <button class="c-key fn" onclick="calcFn('tan⁻¹')">tan⁻¹</button>
+      <button class="c-key fn" onclick="calcFn('(')"> ( </button>
+      <button class="c-key fn" onclick="calcFn(')')"> ) </button>
+      <button class="c-key fn" onclick="calcFn('π')">π</button>
+      <button class="c-key fn" onclick="calcDel()">DEL</button>
+      <!-- Row 5: numbers 7 8 9 -->
+      <button class="c-key num" onclick="calcNum('7')">7</button>
+      <button class="c-key num" onclick="calcNum('8')">8</button>
+      <button class="c-key num" onclick="calcNum('9')">9</button>
+      <button class="c-key op" onclick="calcOp('÷')">÷</button>
+      <button class="c-key op" onclick="calcOp('%')">%</button>
+      <!-- Row 6: 4 5 6 -->
+      <button class="c-key num" onclick="calcNum('4')">4</button>
+      <button class="c-key num" onclick="calcNum('5')">5</button>
+      <button class="c-key num" onclick="calcNum('6')">6</button>
+      <button class="c-key op" onclick="calcOp('×')">×</button>
+      <button class="c-key fn" onclick="calcFn('1/x')">1/x</button>
+      <!-- Row 7: 1 2 3 -->
+      <button class="c-key num" onclick="calcNum('1')">1</button>
+      <button class="c-key num" onclick="calcNum('2')">2</button>
+      <button class="c-key num" onclick="calcNum('3')">3</button>
+      <button class="c-key op" onclick="calcOp('−')">−</button>
+      <button class="c-key fn" onclick="calcFn('Ans')">Ans</button>
+      <!-- Row 8: 0 . -->
+      <button class="c-key num wide" onclick="calcNum('0')">0</button>
+      <button class="c-key num" onclick="calcNum('.')">.</button>
+      <button class="c-key op" onclick="calcOp('+')">+</button>
+      <button class="c-key eq" onclick="calcEquals()">=</button>
+    </div>
+    <button class="calc-close" onclick="closeCalc()">✕ Close Calculator</button>
+  </div>
+</div>
+
+<!-- FORMULA PANEL -->
+<div class="formula-overlay" id="formula-overlay">
+  <div class="formula-panel">
+    <div class="formula-header">
+      <h3>📐 Formula Reference Sheet</h3>
+      <button class="formula-close" onclick="closeFormula()">✕ Close</button>
+    </div>
+    <div class="formula-body">
+      <div class="formula-section">
+        <div class="formula-section-title">📘 Algebra & Polynomials</div>
+        <div class="formula-item"><span class="formula-name">Quadratic</span><span class="formula-expr">x = (−b ± √(b²−4ac)) / 2a</span></div>
+        <div class="formula-item"><span class="formula-name">Remainder</span><span class="formula-expr">f(x)÷(x−a) → remainder = f(a)</span></div>
+        <div class="formula-item"><span class="formula-name">Factor Thm</span><span class="formula-expr">(x−a) is factor iff f(a) = 0</span></div>
+        <div class="formula-item"><span class="formula-name">Binomial</span><span class="formula-expr">(a+b)ⁿ = Σ C(n,r)aⁿ⁻ʳbʳ</span></div>
+        <div class="formula-item"><span class="formula-name">C(n,r)</span><span class="formula-expr">n! / (r!(n−r)!)</span></div>
+      </div>
+      <div class="formula-section">
+        <div class="formula-section-title">📗 Sequences & Series</div>
+        <div class="formula-item"><span class="formula-name">AP nth term</span><span class="formula-expr">Tₙ = a + (n−1)d</span></div>
+        <div class="formula-item"><span class="formula-name">AP sum</span><span class="formula-expr">Sₙ = n/2[2a + (n−1)d]</span></div>
+        <div class="formula-item"><span class="formula-name">GP nth term</span><span class="formula-expr">Tₙ = arⁿ⁻¹</span></div>
+        <div class="formula-item"><span class="formula-name">GP sum</span><span class="formula-expr">Sₙ = a(1−rⁿ)/(1−r), r≠1</span></div>
+        <div class="formula-item"><span class="formula-name">GP∞ sum</span><span class="formula-expr">S∞ = a/(1−r), |r|&lt;1</span></div>
+      </div>
+      <div class="formula-section">
+        <div class="formula-section-title">📙 Coordinate Geometry</div>
+        <div class="formula-item"><span class="formula-name">Distance</span><span class="formula-expr">d = √((x₂−x₁)² + (y₂−y₁)²)</span></div>
+        <div class="formula-item"><span class="formula-name">Midpoint</span><span class="formula-expr">M = ((x₁+x₂)/2, (y₁+y₂)/2)</span></div>
+        <div class="formula-item"><span class="formula-name">Gradient</span><span class="formula-expr">m = (y₂−y₁)/(x₂−x₁)</span></div>
+        <div class="formula-item"><span class="formula-name">Line y=mx+c</span><span class="formula-expr">y − y₁ = m(x − x₁)</span></div>
+        <div class="formula-item"><span class="formula-name">Circle</span><span class="formula-expr">(x−a)² + (y−b)² = r²</span></div>
+      </div>
+      <div class="formula-section">
+        <div class="formula-section-title">📒 Trigonometry</div>
+        <div class="formula-item"><span class="formula-name">sin θ</span><span class="formula-expr">Opposite / Hypotenuse</span></div>
+        <div class="formula-item"><span class="formula-name">cos θ</span><span class="formula-expr">Adjacent / Hypotenuse</span></div>
+        <div class="formula-item"><span class="formula-name">tan θ</span><span class="formula-expr">Opposite / Adjacent = sin/cos</span></div>
+        <div class="formula-item"><span class="formula-name">Identity</span><span class="formula-expr">sin²θ + cos²θ = 1</span></div>
+        <div class="formula-item"><span class="formula-name">Sine Rule</span><span class="formula-expr">a/sinA = b/sinB = c/sinC</span></div>
+        <div class="formula-item"><span class="formula-name">Cosine Rule</span><span class="formula-expr">a² = b² + c² − 2bc·cosA</span></div>
+        <div class="formula-item"><span class="formula-name">Area △</span><span class="formula-expr">½ab·sinC</span></div>
+      </div>
+      <div class="formula-section">
+        <div class="formula-section-title">📕 Calculus</div>
+        <div class="formula-item"><span class="formula-name">d/dx(xⁿ)</span><span class="formula-expr">nxⁿ⁻¹</span></div>
+        <div class="formula-item"><span class="formula-name">d/dx(sin x)</span><span class="formula-expr">cos x</span></div>
+        <div class="formula-item"><span class="formula-name">d/dx(cos x)</span><span class="formula-expr">−sin x</span></div>
+        <div class="formula-item"><span class="formula-name">d/dx(eˣ)</span><span class="formula-expr">eˣ</span></div>
+        <div class="formula-item"><span class="formula-name">d/dx(ln x)</span><span class="formula-expr">1/x</span></div>
+        <div class="formula-item"><span class="formula-name">Chain Rule</span><span class="formula-expr">dy/dx = dy/du × du/dx</span></div>
+        <div class="formula-item"><span class="formula-name">∫xⁿ dx</span><span class="formula-expr">xⁿ⁺¹/(n+1) + C, n≠−1</span></div>
+        <div class="formula-item"><span class="formula-name">∫sin x dx</span><span class="formula-expr">−cos x + C</span></div>
+        <div class="formula-item"><span class="formula-name">∫cos x dx</span><span class="formula-expr">sin x + C</span></div>
+        <div class="formula-item"><span class="formula-name">∫eˣ dx</span><span class="formula-expr">eˣ + C</span></div>
+      </div>
+      <div class="formula-section">
+        <div class="formula-section-title">📊 Statistics & Probability</div>
+        <div class="formula-item"><span class="formula-name">Mean (x̄)</span><span class="formula-expr">Σx / n  or  Σfx / Σf</span></div>
+        <div class="formula-item"><span class="formula-name">Variance</span><span class="formula-expr">σ² = Σ(x−x̄)² / n</span></div>
+        <div class="formula-item"><span class="formula-name">Std Dev</span><span class="formula-expr">σ = √(Σ(x−x̄)²/n)</span></div>
+        <div class="formula-item"><span class="formula-name">P(A)</span><span class="formula-expr">n(A) / n(S)</span></div>
+        <div class="formula-item"><span class="formula-name">P(A∪B)</span><span class="formula-expr">P(A) + P(B) − P(A∩B)</span></div>
+        <div class="formula-item"><span class="formula-name">P(A∩B)</span><span class="formula-expr">P(A) × P(B) if independent</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOUR-FIGURE TABLES -->
+<div class="tables-overlay" id="tables-overlay">
+  <div class="tables-panel">
+    <div class="tables-header">
+      <h3>📊 Four-Figure Mathematical Tables</h3>
+      <button class="tables-close" onclick="closeTables()">✕ Close</button>
+    </div>
+    <div class="tables-body">
+      <div class="tables-tabs">
+        <button class="table-tab active" onclick="showTable('log')">Logarithms</button>
+        <button class="table-tab" onclick="showTable('antilog')">Antilogarithms</button>
+        <button class="table-tab" onclick="showTable('sin')">Sines</button>
+        <button class="table-tab" onclick="showTable('cos')">Cosines</button>
+        <button class="table-tab" onclick="showTable('tan')">Tangents</button>
+        <button class="table-tab" onclick="showTable('sqrt')">Square Roots</button>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="math-table" id="math-table-display"></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CONFIG ──────────────────────────────────────────
+const EXAM_PW='AddMath2025', ADMIN_PW='HangOut@Admin', ATTEMPT_KEY='hangout_addmath2025_v2_attempted';
+
+window.addEventListener('DOMContentLoaded',()=>{
+  if(localStorage.getItem(ATTEMPT_KEY)==='true'){S('pw-screen',0);S('attempted-screen',1);}
+  buildLogTable(); // precompute
+});
+
+// ── QUESTIONS ───────────────────────────────────────
+const MCQ=[
+  {q:"The degree of the polynomial 4x³ − 2x² + 7x − 1 is:",opts:["1","2","3","4"],ans:2,topic:"Algebra"},
+  {q:"If f(x) = 2x² − 3x + 1, find f(2).",opts:["3","5","7","9"],ans:0,topic:"Algebra"},
+  {q:"Factorise completely: x² − 5x + 6",opts:["(x−2)(x−3)","(x+2)(x+3)","(x−1)(x−6)","(x+2)(x−3)"],ans:0,topic:"Algebra"},
+  {q:"The remainder when f(x) = x³ − 2x + 5 is divided by (x − 1) is:",opts:["2","4","5","8"],ans:1,topic:"Algebra"},
+  {q:"Solve for x: 2x² − 8 = 0",opts:["x = ±4","x = ±2","x = 2 only","x = 4 only"],ans:1,topic:"Algebra"},
+  {q:"If f(x) = 3x − 2, find f⁻¹(x).",opts:["(x+2)/3","(x−2)/3","3(x+2)","(x+3)/2"],ans:0,topic:"Functions"},
+  {q:"If f(x) = 2x + 1 and g(x) = x², find fg(x).",opts:["2x²+1","(2x+1)²","4x²+1","2x+x²"],ans:0,topic:"Functions"},
+  {q:"A function f is defined by f(x) = x². This function is:",opts:["One-to-one and onto","Many-to-one","One-to-one only","Onto only"],ans:1,topic:"Functions"},
+  {q:"The 5th term of an AP with first term 3 and common difference 4 is:",opts:["15","17","19","21"],ans:2,topic:"Sequences"},
+  {q:"The sum of the first 10 terms of an AP with a = 2 and d = 3 is:",opts:["155","170","185","200"],ans:0,topic:"Sequences"},
+  {q:"In a GP, the first term is 2 and common ratio is 3. The 4th term is:",opts:["18","27","54","162"],ans:2,topic:"Sequences"},
+  {q:"The sum to infinity of a GP with first term 4 and common ratio 1/2 is:",opts:["4","6","8","10"],ans:2,topic:"Sequences"},
+  {q:"Solve: 2x − 3 > 7",opts:["x > 2","x > 5","x > 7","x < 5"],ans:1,topic:"Algebra"},
+  {q:"Which graph represents y = |x − 2|?",opts:["A line through origin","A V-shape with vertex at (2,0)","A parabola","A horizontal line"],ans:1,topic:"Algebra"},
+  {q:"Solve x² − x − 6 = 0",opts:["x=2 or x=−3","x=3 or x=−2","x=6 or x=−1","x=1 or x=−6"],ans:1,topic:"Algebra"},
+  {q:"The distance between A(1,2) and B(4,6) is:",opts:["3","4","5","7"],ans:2,topic:"Coordinate Geometry"},
+  {q:"The gradient of the line joining (2,3) and (5,9) is:",opts:["1","2","3","6"],ans:1,topic:"Coordinate Geometry"},
+  {q:"The equation of a line with gradient 2 passing through (0,−3) is:",opts:["y=2x+3","y=2x−3","y=−2x+3","y=3x−2"],ans:1,topic:"Coordinate Geometry"},
+  {q:"The midpoint of the segment joining (−1,4) and (3,−2) is:",opts:["(1,1)","(2,2)","(1,2)","(2,1)"],ans:0,topic:"Coordinate Geometry"},
+  {q:"The general equation of a circle with centre (a,b) and radius r is:",opts:["(x+a)²+(y+b)²=r²","(x−a)²+(y−b)²=r²","x²+y²=r","ax+by=r²"],ans:1,topic:"Coordinate Geometry"},
+  {q:"sin 30° equals:",opts:["√3/2","1/2","√2/2","1"],ans:1,topic:"Trigonometry"},
+  {q:"The exact value of cos 60° is:",opts:["√3/2","1/2","√2/2","1"],ans:1,topic:"Trigonometry"},
+  {q:"If tan θ = 1 for 0° ≤ θ ≤ 90°, then θ =",opts:["30°","45°","60°","90°"],ans:1,topic:"Trigonometry"},
+  {q:"sin²θ + cos²θ equals:",opts:["0","1","2","tan²θ"],ans:1,topic:"Trigonometry"},
+  {q:"The derivative of f(x) = x⁴ is:",opts:["x³","4x³","4x⁴","3x³"],ans:1,topic:"Calculus"},
+  {q:"If y = 3x² − 5x + 2, then dy/dx is:",opts:["6x−5","3x−5","6x+2","3x²−5"],ans:0,topic:"Calculus"},
+  {q:"The gradient of y = x³ − 2x at x = 2 is:",opts:["8","10","12","14"],ans:1,topic:"Calculus"},
+  {q:"A function has a maximum point when:",opts:["dy/dx>0","dy/dx=0 and d²y/dx²<0","dy/dx=0 and d²y/dx²>0","d²y/dx²=0"],ans:1,topic:"Calculus"},
+  {q:"∫6x² dx equals:",opts:["12x","2x³+C","6x³+C","3x²+C"],ans:1,topic:"Calculus"},
+  {q:"A bag has 3 red and 5 blue balls. P(red) =",opts:["3/8","5/8","3/5","1/3"],ans:0,topic:"Statistics"},
+];
+
+const TF=[
+  {q:"The remainder theorem states that when f(x) is divided by (x−a), the remainder is f(a).",ans:true},
+  {q:"An arithmetic progression has a constant ratio between consecutive terms.",ans:false},
+  {q:"The sum to infinity of a GP only exists if |r| < 1.",ans:true},
+  {q:"The derivative of a constant is 1.",ans:false},
+  {q:"If dy/dx = 0 at a point, that point is necessarily a maximum.",ans:false},
+  {q:"The gradient of y = −3x + 7 is −3.",ans:true},
+  {q:"∫2x dx = x² + C",ans:true},
+  {q:"The probability of an event can be greater than 1.",ans:false},
+  {q:"The midpoint of (x₁,y₁) and (x₂,y₂) is ((x₁+x₂)/2, (y₁+y₂)/2).",ans:true},
+  {q:"f(x) is even if f(−x) = −f(x) for all x.",ans:false},
+];
+
+const SHORT_QS=[
+  "Given f(x) = x³ − 6x² + 11x − 6, use the Factor Theorem to show (x−1) is a factor, then factorise f(x) completely.",
+  "The 3rd term of an AP is 11 and the 7th term is 23. Find: (a) the common difference (b) the first term (c) the sum of the first 15 terms.",
+  "Find the equation of the circle with centre (3,−2) and radius 5. Determine whether the point (6,2) lies inside, on, or outside the circle.",
+  "Differentiate y = 4x³ − 3x² + 2x − 7 and find: (a) the gradient at x = 2 (b) the x-coordinates of stationary points.",
+  "Evaluate: (a) ∫(3x² − 4x + 1)dx (b) ∫₁³ (2x + 1)dx showing all working.",
+  "A fair die is rolled. Find the probability of: (a) a 4 (b) an even number (c) a number greater than 4.",
+];
+
+const ESSAY_QUESTIONS_DATA=[
+  {
+    title:"Question 1 — Polynomials, Binomial Theorem & Series",
+    total:21,
+    subs:[
+      {label:"1(a)",text:"Define a polynomial. State the Remainder Theorem and Factor Theorem.",marks:4,mmarks:"M1, A1 each theorem",steps:["State definition of polynomial","State Remainder Theorem: remainder = f(a)","State Factor Theorem: (x−a) is factor iff f(a)=0"],needsGraph:false},
+      {label:"1(b)(i)",text:"Given f(x) = 2x³ + 3x² − 11x − 6, show that (x−2) is a factor.",marks:2,mmarks:"M1 A1",steps:["Substitute x=2 into f(x)","Show f(2) = 0 to prove (x−2) is factor"],needsGraph:false},
+      {label:"1(b)(ii)",text:"Factorise f(x) = 2x³ + 3x² − 11x − 6 completely.",marks:4,mmarks:"M2, A2",steps:["Perform polynomial long division or synthetic division by (x−2)","Obtain quadratic quotient","Factorise quadratic","Write complete factorisation"],needsGraph:false},
+      {label:"1(b)(iii)",text:"Hence solve f(x) = 0.",marks:2,mmarks:"M1 A1",steps:["Set each factor equal to zero","State all three solutions"],needsGraph:false},
+      {label:"1(c)",text:"Find the first four terms of the binomial expansion of (1+2x)⁵. Hence find an approximate value of (1.02)⁵ correct to 4 decimal places.",marks:9,mmarks:"M3 A3 application M2 A1",steps:["Write binomial expansion formula","Calculate C(5,0), C(5,1), C(5,2), C(5,3)","Substitute to get first 4 terms","Let 2x = 0.02, find x = 0.01","Substitute x = 0.01 into expansion","Sum to get approximation to 4 d.p."],needsGraph:false},
+    ]
+  },
+  {
+    title:"Question 2 — Calculus: Differentiation & Integration",
+    total:21,
+    subs:[
+      {label:"2(a)(i)",text:"Given y = x³ − 6x² + 9x + 2, find dy/dx and d²y/dx².",marks:4,mmarks:"M2, A2",steps:["Differentiate term by term using d/dx(xⁿ) = nxⁿ⁻¹","State dy/dx","Differentiate again for d²y/dx²"],needsGraph:false},
+      {label:"2(a)(ii)",text:"Find the coordinates of the stationary points and determine their nature.",marks:6,mmarks:"M2 A2 nature M2",steps:["Set dy/dx = 0","Solve for x values","Substitute x values to find y coordinates","Use d²y/dx² test: positive = min, negative = max","State nature of each stationary point"],needsGraph:false},
+      {label:"2(a)(iii)",text:"Sketch the curve y = x³ − 6x² + 9x + 2, showing all key features (y-intercept, stationary points, general shape).",marks:4,mmarks:"M2 A2",steps:["Mark y-intercept (0, 2)","Plot stationary points","Draw cubic curve shape","Label all key points"],needsGraph:true,graphLabel:"Sketch: y = x³ − 6x² + 9x + 2"},
+      {label:"2(b)(i)",text:"Evaluate ∫(4x³ − 6x + 5)dx",marks:3,mmarks:"M1 A2",steps:["Apply ∫xⁿ dx = xⁿ⁺¹/(n+1) to each term","Add constant C","Write final answer"],needsGraph:false},
+      {label:"2(b)(ii)",text:"Evaluate ∫₀² (x² + 3x)dx showing full working.",marks:4,mmarks:"M2 A2",steps:["Integrate x² + 3x","Apply limits: substitute x=2, then x=0","Subtract: F(2) − F(0)","State final numerical answer"],needsGraph:false},
+    ]
+  }
+];
+
+const SHORT_ANSWERS=[
+  "Factor Theorem check:\nf(1) = (1)³ − 6(1)² + 11(1) − 6 = 1 − 6 + 11 − 6 = 0 ✔\nSo (x−1) is a factor.\nDivide f(x) by (x−1):\nf(x) = (x−1)(x² − 5x + 6)\nFactorise: x² − 5x + 6 = (x−2)(x−3)\nf(x) = (x−1)(x−2)(x−3) ✔",
+
+  "Let a = first term, d = common difference\na + 2d = 11 ...(i)\na + 6d = 23 ...(ii)\n(ii) − (i): 4d = 12 → d = 3\nFrom (i): a = 11 − 6 = 5\n(a) d = 3\n(b) a = 5\n(c) S₁₅ = 15/2[2(5) + 14(3)] = 15/2[10+42] = 15/2 × 52 = 390",
+
+  "Circle equation: (x−3)² + (y+2)² = 25\nTest (6,2): (6−3)² + (2+2)² = 9 + 16 = 25\nSince result = r² = 25, point (6,2) lies ON the circle.",
+
+  "dy/dx = 12x² − 6x + 2\n(a) At x=2: gradient = 12(4) − 6(2) + 2 = 48 − 12 + 2 = 38\n(b) Stationary points: 12x² − 6x + 2 = 0\nDiscriminant = 36 − 96 = −60 < 0\nNo real stationary points exist.",
+
+  "(a) ∫(3x² − 4x + 1)dx = x³ − 2x² + x + C\n(b) ∫₁³(2x+1)dx = [x²+x]₁³\n= (9+3) − (1+1) = 12 − 2 = 10",
+
+  "S = {1,2,3,4,5,6}, n(S) = 6\n(a) P(4) = 1/6\n(b) Even = {2,4,6} → P = 3/6 = 1/2\n(c) >4 = {5,6} → P = 2/6 = 1/3",
+];
+
+const ESSAY_ANSWERS=[
+  `(a) Polynomial: algebraic expression aₙxⁿ + ... + a₀, n = non-negative integer.
+Remainder Theorem: when f(x) ÷ (x−a), remainder = f(a).
+Factor Theorem: (x−a) is factor of f(x) iff f(a) = 0.
+
+(b)(i) f(2) = 2(8)+3(4)−11(2)−6 = 16+12−22−6 = 0 ✔ So (x−2) is factor.
+
+(b)(ii) f(x) ÷ (x−2) by long division:
+2x³+3x²−11x−6 = (x−2)(2x²+7x+3)
+2x²+7x+3 = (2x+1)(x+3)
+∴ f(x) = (x−2)(2x+1)(x+3)
+
+(b)(iii) f(x)=0: x=2, x=−½, x=−3
+
+(c) (1+2x)⁵ expansion:
+C(5,0)(1)⁵ + C(5,1)(1)⁴(2x) + C(5,2)(1)³(2x)² + C(5,3)(1)²(2x)³
+= 1 + 10x + 40x² + 80x³ + ...
+
+For (1.02)⁵: let 2x=0.02, x=0.01
+≈ 1 + 10(0.01) + 40(0.0001) + 80(0.000001)
+= 1 + 0.1 + 0.004 + 0.00008
+≈ 1.1041 (to 4 d.p.)`,
+
+  `(a)(i) y = x³ − 6x² + 9x + 2
+dy/dx = 3x² − 12x + 9
+d²y/dx² = 6x − 12
+
+(a)(ii) Stationary points: dy/dx = 0
+3x² − 12x + 9 = 0 → x² − 4x + 3 = 0 → (x−1)(x−3) = 0
+x=1: y=1−6+9+2=6 → (1,6), d²y/dx²=6−12=−6<0 → MAXIMUM
+x=3: y=27−54+27+2=2 → (3,2), d²y/dx²=18−12=6>0 → MINIMUM
+
+(a)(iii) Sketch: passes through (0,2), max at (1,6), min at (3,2), rises as x→∞.
+
+(b)(i) ∫(4x³−6x+5)dx = x⁴ − 3x² + 5x + C
+
+(b)(ii) ∫₀²(x²+3x)dx = [x³/3 + 3x²/2]₀²
+= (8/3 + 6) − 0
+= 8/3 + 18/3
+= 26/3 ≈ 8.67`,
+];
+
+// ── TOPIC GROUPING ───────────────────────────────────
+const TOPICS=['Algebra','Functions','Sequences','Coordinate Geometry','Trigonometry','Calculus','Statistics'];
+const TOPIC_COLORS={'Algebra':'#1A7A4A','Functions':'#1A5A8A','Sequences':'#8A5A00','Coordinate Geometry':'#5A1A8A','Trigonometry':'#8A1A1A','Calculus':'#1A5A5A','Statistics':'#5A5A1A'};
+
+// ── STATE ────────────────────────────────────────────
+let sName='',sIndex='',sClass='';
+let violations=0,submitted=false;
+let timerInt=null,timeLeft=90*60,t0=null;
+let curQ=0;
+let mcqAns=new Array(MCQ.length).fill(null);
+let mcqConf=new Array(MCQ.length).fill(null);
+let mcqFlags=new Array(MCQ.length).fill(false);
+let tfAns=new Array(TF.length).fill(null);
+let shuffled=[];
+let calcExpr='',calcAns=0,angleMode='DEG';
+
+// ── PASSWORD ─────────────────────────────────────────
+function checkPW(){
+  const v=document.getElementById('pw-input').value;
+  if(v===EXAM_PW){S('pw-screen',0);S('cover-screen',1);}
+  else{document.getElementById('pw-error').style.display='block';document.getElementById('pw-input').value='';}
+}
+
+// ── START ─────────────────────────────────────────────
+function startExam(){
+  sName=document.getElementById('inp-name').value.trim();
+  sIndex=document.getElementById('inp-index').value.trim();
+  sClass=document.getElementById('inp-class').value.trim();
+  if(!sName||!sIndex){alert('Please enter your full name and index number.');return;}
+  shuffled=MCQ.map(m=>shuffleQ(m.opts,m.ans));
+  S('cover-screen',0);S('mcq-screen',1);
+  document.getElementById('floating-toolbar').style.display='flex';
+  renderQ(0);startTimer();t0=Date.now();
+  try{document.documentElement.requestFullscreen?.();}catch(e){}
+}
+
+function shuffleQ(opts,correct){const a=opts.map((o,i)=>({o,i}));for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]];}return{opts:a.map(x=>x.o),correct:a.findIndex(x=>x.i===correct)};}
+
+// ── RENDER MCQ ────────────────────────────────────────
+function renderQ(idx){
+  const item=shuffled[idx];
+  document.getElementById('mcq-q-num').textContent=`QUESTION ${idx+1} OF ${MCQ.length} · 1 MARK · ${MCQ[idx].topic}`;
+  document.getElementById('mcq-prog-lbl').textContent=`Question ${idx+1} of ${MCQ.length}`;
+  document.getElementById('mcq-bar').style.width=((idx+1)/MCQ.length*100)+'%';
+  document.getElementById('mcq-q-text').textContent=`${idx+1}. ${MCQ[idx].q}`;
+  const flagCount=mcqFlags.filter(Boolean).length;
+  document.getElementById('flag-counter').textContent=`🚩 ${flagCount} flagged`;
+  const c=document.getElementById('mcq-opts');c.innerHTML='';
+  item.opts.forEach((opt,j)=>{
+    const b=document.createElement('button');
+    b.className='opt-btn'+(mcqAns[idx]?.chosen===j?' selected':'');
+    b.innerHTML=`<span class="opt-letter">${'ABCD'[j]}</span><span>${opt}</span>`;
+    b.onclick=()=>{mcqAns[idx]={chosen:j,correct:item.correct};document.querySelectorAll('.opt-btn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');document.getElementById('btn-next').disabled=false;};
+    c.appendChild(b);
+  });
+  const nb=document.getElementById('btn-next');nb.disabled=(mcqAns[idx]===null);nb.textContent=idx===MCQ.length-1?'Finish MCQ →':'Next →';
+  // Flag button
+  const fb=document.getElementById('btn-flag');
+  fb.className='btn-flag'+(mcqFlags[idx]?' flagged':'');
+  fb.textContent=mcqFlags[idx]?'🚩 Flagged':'🚩 Flag';
+  // Confidence
+  const conf=mcqConf[idx];
+  ['sure','unsure','guessing'].forEach(c=>{
+    const el=document.getElementById('conf-'+c);
+    el.className='conf-btn'+(conf===c?' '+c:'');
+  });
+}
+
+function toggleFlag(){
+  mcqFlags[curQ]=!mcqFlags[curQ];
+  renderQ(curQ);
+}
+
+function setConf(level){
+  mcqConf[curQ]=level;
+  ['sure','unsure','guessing'].forEach(c=>{
+    const el=document.getElementById('conf-'+c);
+    el.className='conf-btn'+(level===c?' '+c:'');
+  });
+}
+
+function nextMCQ(){if(curQ<MCQ.length-1){curQ++;renderQ(curQ);}else finishMCQ();}
+function skipMCQ(){if(curQ<MCQ.length-1){curQ++;renderQ(curQ);}else finishMCQ();}
+
+function finishMCQ(){
+  S('mcq-screen',0);S('written-screen',1);
+  buildTF();buildShort();buildEssay();syncT2();
+  window.scrollTo(0,0);
+}
+
+// ── BUILD WRITTEN ─────────────────────────────────────
+function buildTF(){
+  const c=document.getElementById('tf-container');
+  TF.forEach((item,i)=>{
+    const d=document.createElement('div');d.className='q-card';
+    d.innerHTML=`<div class="q-num-tiny">T/F ${i+1} OF ${TF.length} · 1 MARK</div><div class="q-text" style="margin-bottom:0">${i+1}. ${item.q}</div><div class="tf-options"><div class="tf-btn" id="tT${i}" onclick="sTF(${i},true,${item.ans})">✔ TRUE</div><div class="tf-btn" id="tF${i}" onclick="sTF(${i},false,${item.ans})">✘ FALSE</div></div>`;
+    c.appendChild(d);
+  });
+}
+
+function sTF(i,v,correct){tfAns[i]={chosen:v,correct};document.getElementById('tT'+i).className='tf-btn'+(v?' sel-true':'');document.getElementById('tF'+i).className='tf-btn'+(!v?' sel-false':'');}
+
+function buildShort(){
+  const c=document.getElementById('short-container');
+  SHORT_QS.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='q-card';
+    d.innerHTML=`
+      <div class="q-num-tiny">COMPUTATION ${i+1} OF ${SHORT_QS.length} · 3 MARKS · SHOW ALL WORKING</div>
+      <div class="q-text" style="margin-bottom:10px">${i+1}. ${q}</div>
+      <div class="working-prompt">
+        <div class="working-prompt-label">Working Space</div>
+        <div class="working-step"><span class="step-num">1</span><span class="step-label">State formula / theorem used:</span></div>
+        <div class="working-step"><span class="step-num">2</span><span class="step-label">Substitute values / Apply theorem:</span></div>
+        <div class="working-step"><span class="step-num">3</span><span class="step-label">Simplify / Solve:</span></div>
+      </div>
+      <textarea class="answer-area" id="sa${i}" placeholder="Show all working here..." style="min-height:90px"></textarea>
+      <div class="final-answer-box">
+        <div class="final-answer-label">📌 Final Answer</div>
+        <input class="final-answer-input" id="fa${i}" type="text" placeholder="Write final answer here..." autocomplete="off">
+      </div>
+      <div class="scratch-pad">
+        <div class="scratch-label">📋 Rough Work / Scratch</div>
+        <textarea class="scratch-input" placeholder="Scratch calculations..."></textarea>
+      </div>`;
+    c.appendChild(d);
+  });
+}
+
+function buildEssay(){
+  const c=document.getElementById('essay-container');
+  ESSAY_QUESTIONS_DATA.forEach((essay,ei)=>{
+    const bk=document.createElement('div');bk.className='essay-booklet';
+    let html=`<div class="essay-booklet-header"><h4>${essay.title}</h4><span>Total: ${essay.total} marks</span></div>`;
+    essay.subs.forEach((sub,si)=>{
+      const steps=sub.steps.map((s,n)=>`<div class="working-step"><span class="step-num">${n+1}</span><span class="step-label">${s}</span></div>`).join('');
+      const graphSection=sub.needsGraph?`
+        <div class="graph-container" id="gc-${ei}-${si}">
+          <div class="graph-toolbar">
+            <span class="graph-toolbar-title">📐 ${sub.graphLabel||'Graph / Sketch'}</span>
+            <button class="g-tool-btn active" onclick="setTool('${ei}-${si}','draw')">✏ Draw</button>
+            <button class="g-tool-btn" onclick="setTool('${ei}-${si}','erase')">⬜ Erase</button>
+            <button class="g-tool-btn" onclick="setTool('${ei}-${si}','point')">• Point</button>
+            <button class="g-tool-btn" onclick="setTool('${ei}-${si}','line')">╱ Line</button>
+            <button class="g-tool-btn danger" onclick="clearGraph('${ei}-${si}')">🗑 Clear</button>
+          </div>
+          <div class="graph-range-row">
+            <span class="range-label">x:</span>
+            <input class="range-input" id="xmin-${ei}-${si}" type="number" value="-5" placeholder="-5">
+            <span style="font-size:11px;color:var(--text-muted)">to</span>
+            <input class="range-input" id="xmax-${ei}-${si}" type="number" value="5" placeholder="5">
+            <span class="range-label" style="margin-left:6px">y:</span>
+            <input class="range-input" id="ymin-${ei}-${si}" type="number" value="-2" placeholder="-2">
+            <span style="font-size:11px;color:var(--text-muted)">to</span>
+            <input class="range-input" id="ymax-${ei}-${si}" type="number" value="7" placeholder="7">
+            <button class="g-range-btn" onclick="redrawGraph('${ei}-${si}')">Apply</button>
+          </div>
+          <div class="graph-inputs">
+            <span style="font-size:10px;font-weight:700;color:var(--teal-mid);white-space:nowrap">📈 Plot:</span>
+            <input class="g-input" id="eq-${ei}-${si}" type="text" placeholder="y = x³−6x²+9x+2" autocomplete="off">
+            <button class="g-plot-btn" onclick="plotEquation('${ei}-${si}')">Plot Curve</button>
+          </div>
+          <div class="graph-inputs" style="border-top:1px solid var(--border)">
+            <span style="font-size:10px;font-weight:700;color:#8A1A8A;white-space:nowrap">• Point:</span>
+            <input class="g-input" id="px-${ei}-${si}" type="number" placeholder="x" style="max-width:60px">
+            <input class="g-input" id="py-${ei}-${si}" type="number" placeholder="y" style="max-width:60px">
+            <input class="g-input" id="plbl-${ei}-${si}" type="text" placeholder="Label e.g. A, max" style="max-width:90px">
+            <button class="g-plot-btn point" onclick="plotPoint('${ei}-${si}')">Plot Point</button>
+          </div>
+          <div class="graph-canvas-wrap">
+            <canvas class="graph-paper" id="graph-${ei}-${si}"></canvas>
+          </div>
+          <div class="graph-legend" id="legend-${ei}-${si}">Tip: Draw freehand · Plot exact points by coordinates · Plot any equation automatically</div>
+        </div>`:'';
+      html+=`
+        <div class="essay-sub-question">
+          <div class="sub-q-header">
+            <div>
+              <div class="sub-q-label">${sub.label}</div>
+              <div class="mark-type-row">
+                <span class="mark-chip mark-m">M = Method Mark</span>
+                <span class="mark-chip mark-a">A = Accuracy Mark</span>
+                <span class="mark-chip mark-m">${sub.mmarks}</span>
+              </div>
+            </div>
+            <div class="sub-q-marks">${sub.marks} marks</div>
+          </div>
+          <div class="sub-q-text">${sub.text}</div>
+          <div class="working-prompt">
+            <div class="working-prompt-label">Guided Working Steps</div>
+            ${steps}
+          </div>
+          <textarea class="answer-area" id="essay-${ei}-${si}" placeholder="Show ALL working here — method marks are awarded for each correct step..." style="min-height:100px"></textarea>
+          ${graphSection}
+          <div class="final-answer-box">
+            <div class="final-answer-label">📌 Final Answer for ${sub.label}</div>
+            <input class="final-answer-input" id="fa-essay-${ei}-${si}" type="text" placeholder="Final answer..." autocomplete="off">
+          </div>
+          <div class="scratch-pad">
+            <div class="scratch-label">📋 Rough Work</div>
+            <textarea class="scratch-input" placeholder="Scratch calculations..."></textarea>
+          </div>
+        </div>`;
+    });
+    bk.innerHTML=html;c.appendChild(bk);
+  });
+  // Init graph canvases after DOM insert
+  setTimeout(()=>{
+    document.querySelectorAll('.graph-paper').forEach(canvas=>{initGraph(canvas);});
+  },100);
+}
+
+// ── HYBRID GRAPH ENGINE ───────────────────────────────
+const graphStates={};
+
+function getGS(id){return graphStates[id];}
+
+function initGraph(canvas){
+  const id=canvas.id.replace('graph-','');
+  const W=canvas.parentElement?.offsetWidth||320;
+  canvas.width=W; canvas.height=280;
+  graphStates[id]={
+    canvas,tool:'draw',points:[],curves:[],labels:[],
+    xmin:-5,xmax:5,ymin:-2,ymax:7,
+    history:[],lineStart:null
+  };
+  drawGrid(id);
+  bindGraphEvents(id);
+}
+
+function toCanvasX(id,x){
+  const gs=getGS(id),W=gs.canvas.width;
+  return ((x-gs.xmin)/(gs.xmax-gs.xmin))*W;
+}
+function toCanvasY(id,y){
+  const gs=getGS(id),H=gs.canvas.height;
+  return H-((y-gs.ymin)/(gs.ymax-gs.ymin))*H;
+}
+function toMathX(id,cx){
+  const gs=getGS(id),W=gs.canvas.width;
+  return gs.xmin+(cx/W)*(gs.xmax-gs.xmin);
+}
+function toMathY(id,cy){
+  const gs=getGS(id),H=gs.canvas.height;
+  return gs.ymax-((cy/H)*(gs.ymax-gs.ymin));
+}
+
+function drawGrid(id){
+  const gs=getGS(id);
+  if(!gs)return;
+  const {canvas,xmin,xmax,ymin,ymax,points,curves,labels}=gs;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width,H=canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  // Background
+  ctx.fillStyle='#FFFFFF';ctx.fillRect(0,0,W,H);
+
+  // Minor grid
+  ctx.strokeStyle='#F0F0E8';ctx.lineWidth=1;
+  const xRange=xmax-xmin,yRange=ymax-ymin;
+  const xStep=xRange<=10?0.5:xRange<=20?1:2;
+  const yStep=yRange<=10?0.5:yRange<=20?1:2;
+  for(let x=Math.ceil(xmin/xStep)*xStep;x<=xmax;x+=xStep){
+    const cx=toCanvasX(id,x);
+    ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,H);ctx.stroke();
+  }
+  for(let y=Math.ceil(ymin/yStep)*yStep;y<=ymax;y+=yStep){
+    const cy=toCanvasY(id,y);
+    ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.stroke();
+  }
+
+  // Major grid
+  ctx.strokeStyle='#D8D8C8';ctx.lineWidth=1;
+  const mxStep=xRange<=10?1:xRange<=20?2:5;
+  const myStep=yRange<=10?1:yRange<=20?2:5;
+  for(let x=Math.ceil(xmin/mxStep)*mxStep;x<=xmax;x+=mxStep){
+    const cx=toCanvasX(id,x);
+    ctx.beginPath();ctx.moveTo(cx,0);ctx.lineTo(cx,H);ctx.stroke();
+  }
+  for(let y=Math.ceil(ymin/myStep)*myStep;y<=ymax;y+=myStep){
+    const cy=toCanvasY(id,y);
+    ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.stroke();
+  }
+
+  // Axes
+  const ox=toCanvasX(id,0),oy=toCanvasY(id,0);
+  ctx.strokeStyle='#222';ctx.lineWidth=2;
+  if(oy>=0&&oy<=H){ctx.beginPath();ctx.moveTo(0,oy);ctx.lineTo(W,oy);ctx.stroke();}
+  if(ox>=0&&ox<=W){ctx.beginPath();ctx.moveTo(ox,0);ctx.lineTo(ox,H);ctx.stroke();}
+
+  // Axis arrows
+  ctx.fillStyle='#222';
+  if(oy>=0&&oy<=H){
+    ctx.beginPath();ctx.moveTo(W,oy);ctx.lineTo(W-8,oy-4);ctx.lineTo(W-8,oy+4);ctx.fill();
+  }
+  if(ox>=0&&ox<=W){
+    ctx.beginPath();ctx.moveTo(ox,0);ctx.lineTo(ox-4,8);ctx.lineTo(ox+4,8);ctx.fill();
+  }
+
+  // Axis labels
+  ctx.fillStyle='#333';ctx.font='bold 11px JetBrains Mono,monospace';
+  if(oy>=0&&oy<=H){ctx.fillText('x',W-14,oy-6);}
+  if(ox>=0&&ox<=W){ctx.fillText('y',ox+6,12);}
+
+  // Tick marks and numbers
+  ctx.fillStyle='#666';ctx.font='9px JetBrains Mono,monospace';ctx.textAlign='center';
+  for(let x=Math.ceil(xmin/mxStep)*mxStep;x<=xmax;x+=mxStep){
+    if(Math.abs(x)<0.001)continue;
+    const cx=toCanvasX(id,x);
+    const ty=oy>=0&&oy<=H?oy:H/2;
+    ctx.strokeStyle='#555';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(cx,ty-3);ctx.lineTo(cx,ty+3);ctx.stroke();
+    ctx.fillText(x%1===0?x:x.toFixed(1),cx,ty+12);
+  }
+  ctx.textAlign='right';
+  for(let y=Math.ceil(ymin/myStep)*myStep;y<=ymax;y+=myStep){
+    if(Math.abs(y)<0.001)continue;
+    const cy=toCanvasY(id,y);
+    const tx=ox>=0&&ox<=W?ox:W/2;
+    ctx.strokeStyle='#555';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(tx-3,cy);ctx.lineTo(tx+3,cy);ctx.stroke();
+    ctx.fillText(y%1===0?y:y.toFixed(1),tx-5,cy+3);
+  }
+  ctx.textAlign='left';
+
+  // Redraw all curves
+  curves.forEach(curve=>{
+    ctx.strokeStyle=curve.color||'#145C60';ctx.lineWidth=2.5;
+    ctx.setLineDash([]);ctx.beginPath();
+    let started=false;
+    for(let i=0;i<curve.pts.length;i++){
+      const [cx,cy]=curve.pts[i];
+      if(cx===null){started=false;continue;}
+      if(!started){ctx.moveTo(cx,cy);started=true;}
+      else ctx.lineTo(cx,cy);
+    }
+    ctx.stroke();
+    // Curve label
+    if(curve.label&&curve.pts.length>0){
+      const mid=curve.pts[Math.floor(curve.pts.length/2)];
+      if(mid&&mid[0]!==null){
+        ctx.fillStyle=curve.color||'#145C60';ctx.font='bold 10px Plus Jakarta Sans,sans-serif';
+        ctx.fillText(curve.label,mid[0]+4,mid[1]-4);
+      }
+    }
+  });
+
+  // Redraw all points
+  points.forEach(pt=>{
+    const cx=toCanvasX(id,pt.x),cy=toCanvasY(id,pt.y);
+    ctx.fillStyle=pt.color||'#8A1A8A';
+    ctx.beginPath();ctx.arc(cx,cy,5,0,Math.PI*2);ctx.fill();
+    ctx.strokeStyle='white';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.arc(cx,cy,5,0,Math.PI*2);ctx.stroke();
+    if(pt.label){
+      ctx.fillStyle=pt.color||'#8A1A8A';
+      ctx.font='bold 11px Plus Jakarta Sans,sans-serif';
+      ctx.fillText(`${pt.label}(${pt.x},${pt.y})`,cx+7,cy-4);
+    }
+  });
+}
+
+function setTool(id,tool){
+  const gs=getGS(id);if(!gs)return;
+  gs.tool=tool;gs.lineStart=null;
+  const container=document.getElementById('gc-'+id);
+  if(!container)return;
+  container.querySelectorAll('.g-tool-btn').forEach(b=>{
+    b.classList.remove('active');
+    if(b.textContent.toLowerCase().includes(tool))b.classList.add('active');
+  });
+  const canvas=gs.canvas;
+  canvas.style.cursor=tool==='erase'?'cell':tool==='point'?'crosshair':'default';
+}
+
+function clearGraph(id){
+  if(!confirm('Clear the entire graph? This cannot be undone.'))return;
+  const gs=getGS(id);if(!gs)return;
+  gs.points=[];gs.curves=[];gs.labels=[];gs.lineStart=null;
+  drawGrid(id);
+  const legend=document.getElementById('legend-'+id);
+  if(legend)legend.textContent='Graph cleared. Start fresh!';
+}
+
+function redrawGraph(id){
+  const gs=getGS(id);if(!gs)return;
+  const xmin=parseFloat(document.getElementById('xmin-'+id)?.value)||gs.xmin;
+  const xmax=parseFloat(document.getElementById('xmax-'+id)?.value)||gs.xmax;
+  const ymin=parseFloat(document.getElementById('ymin-'+id)?.value)||gs.ymin;
+  const ymax=parseFloat(document.getElementById('ymax-'+id)?.value)||gs.ymax;
+  gs.xmin=xmin;gs.xmax=xmax;gs.ymin=ymin;gs.ymax=ymax;
+  // Recalculate curve canvas coords
+  gs.curves.forEach(curve=>{
+    if(curve.mathPts){
+      curve.pts=curve.mathPts.map(([mx,my])=>{
+        if(mx===null)return[null,null];
+        const cx=toCanvasX(id,mx),cy=toCanvasY(id,my);
+        return[cx,cy];
+      });
+    }
+  });
+  drawGrid(id);
+}
+
+function plotEquation(id){
+  const gs=getGS(id);if(!gs)return;
+  const eqInput=document.getElementById('eq-'+id);
+  if(!eqInput)return;
+  let eqRaw=eqInput.value.trim();
+  if(!eqRaw){alert('Please type an equation first. E.g. y = x²−6x²+9x+2');return;}
+  // Parse: strip "y =" if present
+  let expr=eqRaw.replace(/^y\s*=\s*/i,'').trim();
+  // Replace math notation for JS
+  expr=expr.replace(/\^/g,'**').replace(/(\d)x/g,'$1*x').replace(/x(\d)/g,'x**$1');
+  expr=expr.replace(/²/g,'**2').replace(/³/g,'**3').replace(/⁴/g,'**4');
+  expr=expr.replace(/sin/g,'Math.sin').replace(/cos/g,'Math.cos').replace(/tan/g,'Math.tan');
+  expr=expr.replace(/sqrt/g,'Math.sqrt').replace(/abs/g,'Math.abs').replace(/ln/g,'Math.log');
+  const COLORS=['#145C60','#C0392B','#8A1A8A','#1A5A8A','#5A8A00','#8A5A00'];
+  const color=COLORS[gs.curves.length%COLORS.length];
+  const mathPts=[],canvasPts=[];
+  const steps=400;
+  const xstep=(gs.xmax-gs.xmin)/steps;
+  let prevValid=false;
+  for(let i=0;i<=steps;i++){
+    const mx=gs.xmin+i*xstep;
+    let my;
+    try{my=Function('"use strict";const x='+mx+';return '+expr)();}catch(e){my=NaN;}
+    if(!isFinite(my)||isNaN(my)||Math.abs(my)>1e6){
+      mathPts.push([null,null]);canvasPts.push([null,null]);prevValid=false;
+    } else {
+      mathPts.push([mx,my]);
+      canvasPts.push([toCanvasX(id,mx),toCanvasY(id,my)]);
+      prevValid=true;
+    }
+  }
+  gs.curves.push({pts:canvasPts,mathPts,color,label:eqRaw});
+  drawGrid(id);
+  // Update legend
+  const legend=document.getElementById('legend-'+id);
+  if(legend)legend.textContent='Plotted: '+eqRaw;
+  // Auto-detect and mark key points
+  autoMarkKeyPoints(id,expr,eqRaw,color);
+}
+
+function autoMarkKeyPoints(id,expr,label,color){
+  const gs=getGS(id);if(!gs)return;
+  // Find y-intercept
+  try{
+    const y0=Function('"use strict";const x=0;return '+expr)();
+    if(isFinite(y0)){gs.points.push({x:0,y:parseFloat(y0.toFixed(3)),label:'y-int',color:'#8A5A00'});}
+  }catch(e){}
+  drawGrid(id);
+}
+
+function plotPoint(id){
+  const gs=getGS(id);if(!gs)return;
+  const px=parseFloat(document.getElementById('px-'+id)?.value);
+  const py=parseFloat(document.getElementById('py-'+id)?.value);
+  const lbl=document.getElementById('plbl-'+id)?.value.trim()||'P';
+  if(isNaN(px)||isNaN(py)){alert('Please enter valid x and y coordinates.');return;}
+  const PCOLORS=['#8A1A8A','#C0392B','#1A5A8A','#5A8A00','#8A5A00','#145C60'];
+  const color=PCOLORS[gs.points.length%PCOLORS.length];
+  gs.points.push({x:px,y:py,label:lbl,color});
+  drawGrid(id);
+  const legend=document.getElementById('legend-'+id);
+  if(legend)legend.textContent=`Point plotted: ${lbl}(${px}, ${py})`;
+}
+
+function bindGraphEvents(id){
+  const gs=getGS(id);if(!gs)return;
+  const canvas=gs.canvas;
+  let drawing=false,lastCX=0,lastCY=0;
+  const DRAW_COLOR='#145C60';
+  const ERASE_SIZE=18;
+
+  function startDraw(cx,cy){
+    drawing=true;
+    if(gs.tool==='draw'){
+      lastCX=cx;lastCY=cy;
+      // Push new freehand curve segment
+      gs.curves.push({pts:[[cx,cy]],mathPts:null,color:DRAW_COLOR,label:''});
+    } else if(gs.tool==='line'){
+      gs.lineStart={cx,cy};
+    } else if(gs.tool==='point'){
+      const mx=parseFloat(toMathX(id,cx).toFixed(2));
+      const my=parseFloat(toMathY(id,cy).toFixed(2));
+      const lbl=prompt(`Label for point (${mx}, ${my}):`,'P')||'P';
+      const PCOLORS=['#8A1A8A','#C0392B','#1A5A8A'];
+      gs.points.push({x:mx,y:my,label:lbl,color:PCOLORS[gs.points.length%3]});
+      drawGrid(id);
+    }
+  }
+
+  function moveDraw(cx,cy){
+    if(!drawing)return;
+    if(gs.tool==='draw'){
+      const ctx=canvas.getContext('2d');
+      ctx.strokeStyle=DRAW_COLOR;ctx.lineWidth=2;ctx.setLineDash([]);
+      ctx.beginPath();ctx.moveTo(lastCX,lastCY);ctx.lineTo(cx,cy);ctx.stroke();
+      // Add to last curve
+      if(gs.curves.length>0)gs.curves[gs.curves.length-1].pts.push([cx,cy]);
+      lastCX=cx;lastCY=cy;
+    } else if(gs.tool==='erase'){
+      // Erase freehand
+      const ctx=canvas.getContext('2d');
+      ctx.fillStyle='white';ctx.fillRect(cx-ERASE_SIZE/2,cy-ERASE_SIZE/2,ERASE_SIZE,ERASE_SIZE);
+    } else if(gs.tool==='line'&&gs.lineStart){
+      drawGrid(id);
+      const ctx=canvas.getContext('2d');
+      ctx.strokeStyle=DRAW_COLOR;ctx.lineWidth=2;ctx.setLineDash([4,4]);
+      ctx.beginPath();ctx.moveTo(gs.lineStart.cx,gs.lineStart.cy);ctx.lineTo(cx,cy);ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  }
+
+  function endDraw(cx,cy){
+    if(!drawing)return;
+    drawing=false;
+    if(gs.tool==='line'&&gs.lineStart){
+      const mx1=toMathX(id,gs.lineStart.cx),my1=toMathY(id,gs.lineStart.cy);
+      const mx2=toMathX(id,cx),my2=toMathY(id,cy);
+      const mathPts=[[mx1,my1],[mx2,my2]];
+      const pts=[[gs.lineStart.cx,gs.lineStart.cy],[cx,cy]];
+      gs.curves.push({pts,mathPts,color:DRAW_COLOR,label:''});
+      gs.lineStart=null;
+      drawGrid(id);
+    }
+  }
+
+  canvas.addEventListener('mousedown',e=>{const [cx,cy]=getPos(e,canvas);startDraw(cx,cy);});
+  canvas.addEventListener('mousemove',e=>{const [cx,cy]=getPos(e,canvas);moveDraw(cx,cy);});
+  canvas.addEventListener('mouseup',e=>{const [cx,cy]=getPos(e,canvas);endDraw(cx,cy);});
+  canvas.addEventListener('mouseleave',()=>{drawing=false;});
+  canvas.addEventListener('touchstart',e=>{e.preventDefault();const [cx,cy]=getPos(e.touches[0],canvas);startDraw(cx,cy);},{passive:false});
+  canvas.addEventListener('touchmove',e=>{e.preventDefault();const [cx,cy]=getPos(e.touches[0],canvas);moveDraw(cx,cy);},{passive:false});
+  canvas.addEventListener('touchend',e=>{e.preventDefault();if(e.changedTouches.length>0){const [cx,cy]=getPos(e.changedTouches[0],canvas);endDraw(cx,cy);}drawing=false;},{passive:false});
+}
+
+function getPos(e,canvas){const r=canvas.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top];}
+
+
+// ── TIMER ─────────────────────────────────────────────
+function startTimer(){
+  timerInt=setInterval(()=>{
+    timeLeft--;
+    const m=String(Math.floor(timeLeft/60)).padStart(2,'0'),s=String(timeLeft%60).padStart(2,'0'),txt=`${m}:${s}`;
+    const cls=timeLeft<=60?'timer-pill danger':timeLeft<=300?'timer-pill warn':'timer-pill';
+    ['timerBadge','timerBadge2'].forEach(id=>{const el=document.getElementById(id);if(el){el.textContent=txt;el.className=cls;}});
+    if(timeLeft===2700)showTimeAlert('⏰ 45 minutes remaining. Pace yourself!');
+    if(timeLeft===600)showTimeAlert('⚠️ 10 minutes left! Finish and review.');
+    if(timeLeft<=0){clearInterval(timerInt);submitExam(true);}
+  },1000);
+}
+
+function syncT2(){const m=String(Math.floor(timeLeft/60)).padStart(2,'0'),s=String(timeLeft%60).padStart(2,'0');const el=document.getElementById('timerBadge2');if(el)el.textContent=`${m}:${s}`;}
+
+function showTimeAlert(msg){
+  const el=document.createElement('div');
+  el.style.cssText='position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#0D3B3E;color:white;padding:10px 20px;border-radius:10px;font-family:Syne,sans-serif;font-weight:700;font-size:13px;z-index:5000;box-shadow:0 4px 16px rgba(0,0,0,0.3)';
+  el.textContent=msg;document.body.appendChild(el);
+  setTimeout(()=>el.remove(),4000);
+}
+
+// ── VIOLATIONS ────────────────────────────────────────
+document.addEventListener('visibilitychange',()=>{
+  const inExam=!submitted&&(document.getElementById('mcq-screen').style.display==='block'||document.getElementById('written-screen').style.display==='block');
+  if(document.hidden&&inExam)trigViol();
+});
+function trigViol(){violations++;document.getElementById('viol-count').textContent=`${violations} / 3`;document.getElementById('viol-modal').style.display='flex';const b=document.getElementById('viol-bar');b.style.display='block';b.textContent=`⚠ ${violations} violation(s). ${violations>=3?'Exam auto-submitted.':3-violations+' remaining.'}`;if(violations>=3){dismissViol();submitExam(true);}}
+function dismissViol(){document.getElementById('viol-modal').style.display='none';}
+
+// ── SUBMIT ─────────────────────────────────────────────
+function submitExam(auto=false){
+  if(submitted)return;
+  if(!auto&&!confirm('Submit your examination? This cannot be undone.'))return;
+  submitted=true;clearInterval(timerInt);localStorage.setItem(ATTEMPT_KEY,'true');
+  document.getElementById('floating-toolbar').style.display='none';
+  let ms=0,ts=0;
+  mcqAns.forEach(a=>{if(a&&a.chosen===a.correct)ms++;});
+  tfAns.forEach(a=>{if(a&&a.chosen===a.correct)ts++;});
+  const el=Math.floor((Date.now()-t0)/1000),em=Math.floor(el/60),es=el%60;
+  const total=ms+ts,pass=(total/40)>=0.5;
+  ['mcq-screen','written-screen'].forEach(id=>S(id,0));S('result-screen',1);
+  document.getElementById('r-emoji').textContent=pass?'🎓':'📚';
+  document.getElementById('r-title').textContent=pass?'Excellent Work!':'Keep Studying!';
+  document.getElementById('r-title').style.color=pass?'var(--green-ok)':'var(--red)';
+  document.getElementById('r-student').textContent=`${sName} · ${sIndex} · ${sClass}`;
+  document.getElementById('r-score').textContent=`${total}/40`;
+  document.getElementById('bk-mcq').textContent=`${ms}/30`;
+  document.getElementById('bk-tf').textContent=`${ts}/10`;
+  document.getElementById('bk-viol').textContent=violations;
+  document.getElementById('bk-time').textContent=`${em}m ${es}s`;
+
+  // Topic performance
+  buildTopicBreakdown(ms);
+
+  // Confidence summary
+  let sure=0,unsure=0,guessing=0;
+  mcqConf.forEach(c=>{if(c==='sure')sure++;else if(c==='unsure')unsure++;else if(c==='guessing')guessing++;});
+  document.getElementById('conf-sure-count').textContent=sure;
+  document.getElementById('conf-unsure-count').textContent=unsure;
+  document.getElementById('conf-guessing-count').textContent=guessing;
+
+  const mq={
+    pass:"📐 \"The numbers aligned for you — because you put in the work. The Casio helped, but the understanding was yours. University-level mathematics is next. You're ready.\"",
+    fail:"📐 \"Mathematics is honest. It showed you exactly where your gaps are. Open the full worked solutions below, follow every step, and debug your understanding. Come back next time knowing it all.\""
+  };
+  document.getElementById('r-motive-quote').textContent=pass?mq.pass:mq.fail;
+  try{document.exitFullscreen?.();}catch(e){}
+}
+
+function buildTopicBreakdown(mcqScore){
+  const topicScores={};const topicTotals={};
+  TOPICS.forEach(t=>{topicScores[t]=0;topicTotals[t]=0;});
+  MCQ.forEach((q,i)=>{
+    const t=q.topic;topicTotals[t]++;
+    const shuffItem=shuffled[i];const ans=mcqAns[i];
+    if(ans&&ans.chosen===shuffItem.correct)topicScores[t]++;
+  });
+  const c=document.getElementById('topic-breakdown-rows');c.innerHTML='';
+  const weakTopics=[];
+  TOPICS.forEach(t=>{
+    if(topicTotals[t]===0)return;
+    const score=topicScores[t],total=topicTotals[t],pct=Math.round(score/total*100);
+    const color=TOPIC_COLORS[t]||'var(--teal-mid)';
+    const row=document.createElement('div');row.className='topic-row';
+    row.innerHTML=`<span class="topic-name">${t}</span><div class="topic-bar-bg"><div class="topic-bar-fill" style="width:${pct}%;background:${color}"></div></div><span class="topic-score">${score}/${total}</span>`;
+    c.appendChild(row);
+    if(pct<50)weakTopics.push(t);
+  });
+  if(weakTopics.length>0){
+    const wb=document.getElementById('weak-area-box'),wi=document.getElementById('weak-area-items');
+    wb.style.display='block';wi.innerHTML='';
+    weakTopics.forEach(t=>{
+      const item=document.createElement('div');item.className='weak-area-item';
+      item.textContent=`📌 ${t} — Review the model answers and formula sheet for this topic.`;
+      wi.appendChild(item);
+    });
+  }
+}
+
+// ── REVIEW ─────────────────────────────────────────────
+function showReview(){S('result-screen',0);S('review-screen',1);buildReviewMCQ();buildReviewTF();buildReviewShort();buildReviewEssay();window.scrollTo(0,0);}
+
+function buildReviewMCQ(){
+  const c=document.getElementById('review-mcq');if(c.innerHTML!=='')return;
+  MCQ.forEach((item,i)=>{
+    const ans=mcqAns[i],shuffItem=shuffled[i];
+    let status='skipped';if(ans!==null)status=ans.chosen===shuffItem.correct?'correct':'wrong';
+    const d=document.createElement('div');d.className=`review-card ${status}`;
+    const vc=status==='correct'?'verdict-correct':status==='wrong'?'verdict-wrong':'verdict-skipped';
+    const vt=status==='correct'?'✔ Correct':status==='wrong'?'✘ Wrong':'— Skipped';
+    const conf=mcqConf[i];
+    const confBadge=conf?`<span class="conf-badge ${conf}">${conf==='sure'?'😎 Sure':conf==='unsure'?'🤔 Unsure':'🎲 Guessing'}</span>`:'';
+    const flagBadge=mcqFlags[i]?'<span style="font-size:10px;color:var(--amber);margin-left:6px">🚩 Flagged</span>':'';
+    let oh='';
+    shuffItem.opts.forEach((opt,j)=>{let cls='neutral';if(j===shuffItem.correct)cls='correct-ans';else if(ans&&j===ans.chosen&&ans.chosen!==shuffItem.correct)cls='wrong-ans';oh+=`<div class="review-opt ${cls}"><span class="review-opt-letter">${'ABCD'[j]}</span><span>${opt}${j===shuffItem.correct?' ✔ Correct Answer':''}</span></div>`;});
+    d.innerHTML=`<div class="review-q-label">Q${i+1} · ${item.topic} · 1 Mark</div><div><span class="review-verdict ${vc}">${vt}</span>${confBadge}${flagBadge}</div><div class="review-q-text">${item.q}</div><div class="review-answer-row">${oh}</div>`;
+    c.appendChild(d);
+  });
+}
+
+function buildReviewTF(){
+  const c=document.getElementById('review-tf');if(c.innerHTML!=='')return;
+  TF.forEach((item,i)=>{
+    const ans=tfAns[i];let status='skipped';if(ans!==null)status=ans.chosen===ans.correct?'correct':'wrong';
+    const d=document.createElement('div');d.className=`review-card ${status}`;
+    const vc=status==='correct'?'verdict-correct':status==='wrong'?'verdict-wrong':'verdict-skipped';
+    const vt=status==='correct'?'✔ Correct':status==='wrong'?'✘ Wrong':'— Not Answered';
+    const sa=ans===null?'Not answered':ans.chosen?'TRUE':'FALSE';
+    d.innerHTML=`<div class="review-q-label">T/F ${i+1} · 1 Mark</div><div class="review-verdict ${vc}">${vt}</div><div class="review-q-text">${item.q}</div><div class="tf-review-row"><div class="tf-review-chip ${item.ans?'correct-ans':'neutral'}">✔ TRUE${item.ans?' — Correct Answer':''}</div><div class="tf-review-chip ${!item.ans?'correct-ans':'neutral'}">✘ FALSE${!item.ans?' — Correct Answer':''}</div></div>${ans!==null&&ans.chosen!==ans.correct?`<div style="font-size:11px;color:var(--red);margin-top:7px;font-weight:600">Your answer: ${sa} ✘</div>`:''}`;
+    c.appendChild(d);
+  });
+}
+
+function buildReviewShort(){
+  const c=document.getElementById('review-short');if(c.innerHTML!=='')return;
+  SHORT_QS.forEach((q,i)=>{
+    const sa=(document.getElementById('sa'+i)?.value||'').trim();
+    const fa=(document.getElementById('fa'+i)?.value||'').trim();
+    const d=document.createElement('div');d.className='review-card';
+    d.innerHTML=`<div class="review-q-label">Computation ${i+1} · 3 Marks</div><div class="review-q-text">${q}</div>${sa?`<div class="sa-review-box"><div class="sa-label">Your Working</div>${sa.replace(/\n/g,'<br>')}</div>`:'<div class="sa-review-box" style="color:var(--amber)"><div class="sa-label">Your Working</div>Not answered.</div>'}${fa?`<div class="sa-review-box" style="border-color:var(--teal-mid)"><div class="sa-label">Your Final Answer</div>${fa}</div>`:''}<div class="sa-review-box" style="border-color:var(--green-ok);background:#F0FBF4;margin-top:8px"><div class="sa-label" style="color:var(--green-ok)">✔ Full Solution</div>${SHORT_ANSWERS[i].replace(/\n/g,'<br>')}</div>`;
+    c.appendChild(d);
+  });
+}
+
+function buildReviewEssay(){
+  const c=document.getElementById('review-essay');if(c.innerHTML!=='')return;
+  ESSAY_QUESTIONS_DATA.forEach((essay,ei)=>{
+    essay.subs.forEach((sub,si)=>{
+      const sa=(document.getElementById(`essay-${ei}-${si}`)?.value||'').trim();
+      const fa=(document.getElementById(`fa-essay-${ei}-${si}`)?.value||'').trim();
+      const d=document.createElement('div');d.className='review-card';
+      d.innerHTML=`<div class="review-q-label">${sub.label} · ${sub.marks} Marks</div><div class="review-q-text">${sub.text}</div>${sa?`<div class="sa-review-box"><div class="sa-label">Your Working</div>${sa.replace(/\n/g,'<br>')}</div>`:'<div class="sa-review-box" style="color:var(--amber)"><div class="sa-label">Your Working</div>Not answered.</div>'}${fa?`<div class="sa-review-box" style="border-color:var(--teal-mid)"><div class="sa-label">Your Final Answer</div>${fa}</div>`:''}<div class="sa-review-box" style="border-color:var(--green-ok);background:#F0FBF4;margin-top:8px"><div class="sa-label" style="color:var(--green-ok)">✔ See Full Solution Below (Essay ${ei+1})</div></div>`;
+      c.appendChild(d);
+    });
+    // Full essay solution
+    const sol=document.createElement('div');sol.className='review-card';
+    sol.innerHTML=`<div class="review-q-label" style="color:var(--green-ok)">✔ FULL WORKED SOLUTION — ${essay.title}</div><div class="sa-review-box" style="border-color:var(--green-ok);background:#F0FBF4"><div class="sa-label" style="color:var(--green-ok)">Complete Solution</div>${ESSAY_ANSWERS[ei].replace(/\n/g,'<br>')}</div>`;
+    c.appendChild(sol);
+  });
+}
+
+// ── CASIO CALCULATOR ──────────────────────────────────
+let calcInput='',calcLastResult=0;
+
+function openCalc(){document.getElementById('calc-overlay').classList.add('open');}
+function closeCalc(){document.getElementById('calc-overlay').classList.remove('open');}
+
+function setAngle(mode){
+  angleMode=mode;
+  document.getElementById('calc-angle-label').textContent=mode;
+  document.getElementById('btn-deg').className='deg-rad-btn'+(mode==='DEG'?' active':'');
+  document.getElementById('btn-rad').className='deg-rad-btn'+(mode==='RAD'?' active':'');
+}
+
+function updateCalcDisplay(){
+  const disp=document.getElementById('calc-display');
+  const expr=document.getElementById('calc-expr');
+  disp.textContent=calcInput||'0';
+  expr.textContent='';
+}
+
+function calcNum(n){
+  if(calcInput==='Error')calcInput='';
+  calcInput+=n;updateCalcDisplay();
+}
+
+function calcOp(op){
+  if(calcInput==='Error')calcInput='';
+  const opMap={'÷':'/','×':'*','−':'-','+':'+'};
+  calcInput+=opMap[op]||op;
+  updateCalcDisplay();
+}
+
+function calcFn(fn){
+  if(calcInput==='Error')calcInput='';
+  const fnMap={
+    'x²':'**2','√':'Math.sqrt(','xⁿ':'**','log':'Math.log10(','ln':'Math.log(',
+    'sin':'Math.sin(','cos':'Math.cos(','tan':'Math.tan(',
+    'sin⁻¹':'Math.asin(','cos⁻¹':'Math.acos(','tan⁻¹':'Math.atan(',
+    '(':'(',')'  :')','π':'Math.PI','1/x':'1/(',
+    'Ans':String(calcLastResult),
+    'shift':'','alpha':'','mode':'','setup':''
+  };
+  if(fn==='shift'||fn==='alpha'||fn==='mode'||fn==='setup')return;
+  calcInput+=fnMap[fn]||fn;
+  updateCalcDisplay();
+}
+
+function calcDel(){
+  if(calcInput==='Error'){calcInput='';updateCalcDisplay();return;}
+  calcInput=calcInput.slice(0,-1);updateCalcDisplay();
+}
+
+function calcAC(){calcInput='';document.getElementById('calc-display').textContent='0';document.getElementById('calc-expr').textContent='';}
+
+function calcEquals(){
+  try{
+    let expr=calcInput;
+    // Convert trig based on angle mode
+    if(angleMode==='DEG'){
+      expr=expr.replace(/Math\.sin\(/g,'Math.sin(Math.PI/180*');
+      expr=expr.replace(/Math\.cos\(/g,'Math.cos(Math.PI/180*');
+      expr=expr.replace(/Math\.tan\(/g,'Math.tan(Math.PI/180*');
+      expr=expr.replace(/Math\.asin\(/g,'(180/Math.PI)*Math.asin(');
+      expr=expr.replace(/Math\.acos\(/g,'(180/Math.PI)*Math.acos(');
+      expr=expr.replace(/Math\.atan\(/g,'(180/Math.PI)*Math.atan(');
+    }
+    document.getElementById('calc-expr').textContent=calcInput+' =';
+    const result=Function('"use strict";return ('+expr+')')();
+    const display=isFinite(result)?parseFloat(result.toFixed(10)).toString():'Math Error';
+    calcLastResult=isFinite(result)?result:0;
+    document.getElementById('calc-display').textContent=display;
+    calcInput=String(isFinite(result)?parseFloat(result.toFixed(10)):'');
+  }catch(e){
+    document.getElementById('calc-display').textContent='Syntax Error';
+    calcInput='Error';
+  }
+}
+
+// ── FORMULA / TABLES ──────────────────────────────────
+function openFormula(){document.getElementById('formula-overlay').classList.add('open');}
+function closeFormula(){document.getElementById('formula-overlay').classList.remove('open');}
+function openTables(){document.getElementById('tables-overlay').classList.add('open');showTable('log');}
+function closeTables(){document.getElementById('tables-overlay').classList.remove('open');}
+
+function showTable(type){
+  document.querySelectorAll('.table-tab').forEach(t=>t.classList.remove('active'));
+  event.target.classList.add('active');
+  const tbl=document.getElementById('math-table-display');
+  tbl.innerHTML=generateTable(type);
+}
+
+function generateTable(type){
+  let html='<tr><th>x</th>';
+  const cols=[0,1,2,3,4,5,6,7,8,9];
+  cols.forEach(c=>html+=`<th>.${c}</th>`);
+  html+='</tr>';
+  const rows=type==='antilog'?[...Array(10).keys()].map(i=>(i*0.1).toFixed(1)):
+             type==='sqrt'?[1,1.5,2,2.5,3,3.5,4,4.5,5,6,7,8,9,10]:
+             [...Array(90).keys()].filter((_,i)=>i%5===0&&i>0).map(i=>i);
+  const rowData=type==='log'?
+    [1.0,1.1,1.2,1.3,1.4,1.5,1.6,1.7,1.8,1.9,2.0,2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,2.9,3.0,3.5,4.0,4.5,5.0,5.5,6.0,6.5,7.0,7.5,8.0,8.5,9.0,9.5]:
+    type==='antilog'?[0.0,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9]:
+    type==='sin'?[10,20,30,40,45,50,60,70,80,90]:
+    type==='cos'?[10,20,30,40,45,50,60,70,80,90]:
+    type==='tan'?[10,20,30,40,45,50,60,70,80]:
+    [1,2,3,4,5,6,7,8,9,10,25,49,64,81,100];
+
+  rowData.forEach(x=>{
+    html+=`<tr><td><strong>${x}</strong></td>`;
+    cols.forEach(d=>{
+      let val;
+      const xv=type==='antilog'?x+d*0.01:type==='log'?x+d*0.01:x;
+      if(type==='log')val=(Math.log10(xv)).toFixed(4);
+      else if(type==='antilog')val=Math.pow(10,xv).toFixed(4);
+      else if(type==='sin')val=Math.sin(xv*Math.PI/180).toFixed(4);
+      else if(type==='cos')val=Math.cos(xv*Math.PI/180).toFixed(4);
+      else if(type==='tan')val=Math.tan(xv*Math.PI/180).toFixed(4);
+      else if(type==='sqrt')val=Math.sqrt(xv+d*0.1).toFixed(4);
+      else val='—';
+      html+=`<td>${val}</td>`;
+    });
+    html+='</tr>';
+  });
+  return html;
+}
+
+function buildLogTable(){}// precompute placeholder
+
+// ── ADMIN ──────────────────────────────────────────────
+function showAdminPW(){const w=document.getElementById('admin-pw-wrap');w.style.display=w.style.display==='block'?'none':'block';}
+function doAdminReset(){
+  const v=document.getElementById('admin-pw-input').value;
+  if(v===ADMIN_PW){localStorage.removeItem(ATTEMPT_KEY);S('attempted-screen',0);S('pw-screen',1);document.getElementById('admin-pw-input').value='';document.getElementById('admin-pw-wrap').style.display='none';document.getElementById('admin-pw-error').style.display='none';}
+  else{document.getElementById('admin-pw-error').style.display='block';document.getElementById('admin-pw-input').value='';}
+}
+
+// ── UTIL ───────────────────────────────────────────────
+function S(id,v){document.getElementById(id).style.display=v?'block':'none';}
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey&&'cvusap'.includes(e.key.toLowerCase()))e.preventDefault();
+  if(e.key==='F12')e.preventDefault();
+  if(e.ctrlKey&&e.shiftKey&&'ijc'.includes(e.key.toLowerCase()))e.preventDefault();
+  if(e.key==='PrintScreen')e.preventDefault();
+});
+</script>
+</body>
+</html>

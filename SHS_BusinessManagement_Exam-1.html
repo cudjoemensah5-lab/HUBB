@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Management Exam | SHS 2 | HangOut Publications</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal-dark: #0D3B3E;
+  --teal-mid:  #145C60;
+  --teal-light:#1A7A7F;
+  --gold:      #C9A233;
+  --gold-light:#F0C84A;
+  --amber:     #E8A020;
+  --white:     #FFFFFF;
+  --off-white: #F7F4EE;
+  --card-bg:   #FFFFFF;
+  --text-dark: #1A1A1A;
+  --text-mid:  #444444;
+  --text-muted:#777777;
+  --red:       #C0392B;
+  --green-ok:  #1A7A4A;
+  --border:    #E0D8C8;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(160deg,var(--teal-dark) 0%,var(--teal-mid) 40%,#1A5C30 100%);min-height:100vh;color:var(--text-dark);user-select:none;-webkit-user-select:none;overflow-x:hidden;}
+.flag-strip{height:7px;background:linear-gradient(90deg,#006B3F 0%,#006B3F 20%,#FCD116 20%,#FCD116 40%,#EF3340 40%,#EF3340 60%,#000000 60%,#000000 80%,#006B3F 80% 100%);}
+.brand-header{text-align:center;padding:24px 20px 14px;}
+.brand-logo-row{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px;}
+.brand-logo-circle{width:50px;height:50px;background:linear-gradient(135deg,#C9A233,#8B6E1A);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;box-shadow:0 4px 16px rgba(0,0,0,0.3);}
+.brand-name{font-family:'Syne',sans-serif;font-weight:800;font-size:19px;color:var(--white);}
+.brand-tagline{font-size:10px;color:var(--gold-light);letter-spacing:0.15em;text-transform:uppercase;font-weight:600;}
+.exam-title-main{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(19px,5vw,28px);color:var(--white);margin:10px 0 4px;}
+.exam-subtitle{font-size:13px;color:rgba(255,255,255,0.72);margin-bottom:14px;}
+.pill-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;}
+.pill{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.22);border-radius:20px;padding:4px 13px;font-size:11px;font-weight:600;color:var(--white);}
+.pill.gold{background:rgba(201,162,51,0.22);border-color:var(--gold);color:var(--gold-light);}
+.main-card{background:var(--card-bg);border-radius:20px 20px 0 0;margin:18px 10px 0;padding:26px 18px 44px;min-height:calc(100vh - 210px);box-shadow:0 -4px 32px rgba(0,0,0,0.2);}
+.form-label{display:block;font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;}
+.form-input{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;color:var(--text-dark);background:var(--off-white);outline:none;transition:border-color 0.2s;margin-bottom:13px;user-select:text;-webkit-user-select:text;}
+.form-input:focus{border-color:var(--teal-light);}
+.btn-primary{width:100%;background:linear-gradient(135deg,var(--teal-mid),var(--teal-dark));border:none;border-radius:12px;padding:14px;color:var(--white);font-family:'Syne',sans-serif;font-weight:700;font-size:15px;cursor:pointer;letter-spacing:0.04em;transition:opacity 0.2s,transform 0.1s;margin-top:2px;}
+.btn-primary:hover{opacity:0.9;transform:translateY(-1px);}
+.btn-primary:active{transform:translateY(0);}
+#pw-screen{display:block;}
+.pw-icon{text-align:center;font-size:50px;margin-bottom:14px;}
+.pw-title{font-family:'Syne',sans-serif;font-size:21px;font-weight:800;text-align:center;color:var(--teal-dark);margin-bottom:5px;}
+.pw-sub{text-align:center;font-size:13px;color:var(--text-muted);margin-bottom:22px;}
+.pw-error{background:#FEE;border:1px solid #F5C6C6;border-radius:8px;padding:10px 14px;font-size:13px;color:var(--red);margin-bottom:12px;display:none;}
+.quote-box{background:#FFF8E8;border:1px solid var(--gold);border-radius:12px;padding:14px;text-align:center;margin-top:18px;}
+.quote-box p{font-size:13px;color:var(--teal-dark);font-style:italic;line-height:1.5;}
+.quote-box span{font-size:11px;color:var(--amber);font-weight:700;}
+.savage-box{background:linear-gradient(135deg,#1A0A00,#2E1500);border:1px solid var(--amber);border-radius:12px;padding:16px;margin-top:18px;}
+.savage-box .sb-label{font-size:10px;font-weight:700;color:var(--amber);text-transform:uppercase;letter-spacing:0.12em;margin-bottom:6px;}
+.savage-box p{font-size:14px;color:#FFD080;font-style:italic;line-height:1.55;font-weight:600;}
+.savage-box span{font-size:11px;color:rgba(255,200,100,0.6);font-style:normal;}
+.motive-box{background:linear-gradient(135deg,#0A1F0D,#122A16);border:1px solid var(--green-ok);border-radius:12px;padding:16px;margin:16px 0;}
+.motive-box p{font-size:14px;color:#80FFAA;font-style:italic;line-height:1.55;font-weight:600;}
+.motive-box span{font-size:11px;color:rgba(100,220,130,0.65);font-style:normal;}
+#cover-screen{display:none;}
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:18px;}
+.info-box{background:var(--off-white);border:1px solid var(--border);border-radius:10px;padding:11px;text-align:center;}
+.info-box-val{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--teal-dark);}
+.info-box-lbl{font-size:11px;color:var(--text-muted);text-transform:uppercase;margin-top:2px;}
+.instructions-box{font-size:13px;color:var(--text-muted);line-height:1.75;background:var(--off-white);border-radius:10px;padding:13px;margin-bottom:18px;}
+#mcq-screen{display:none;}
+.mcq-prog-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.mcq-prog-lbl{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:600;color:var(--teal-mid);}
+.timer-pill{background:var(--teal-dark);color:var(--gold-light);border-radius:16px;padding:4px 12px;font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;}
+.timer-pill.warn{background:#8B4000;color:#FFAA44;}
+.timer-pill.danger{background:var(--red);color:white;animation:blink 1s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.5}}
+.mcq-bar-bg{height:6px;background:#E0E0E0;border-radius:6px;overflow:hidden;margin-bottom:18px;}
+.mcq-bar-fill{height:100%;background:linear-gradient(90deg,var(--teal-light),var(--gold));border-radius:6px;transition:width 0.4s ease;}
+.section-tag-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(20,92,96,0.1);border:1px solid rgba(20,92,96,0.2);border-radius:6px;padding:4px 10px;font-size:11px;font-weight:700;color:var(--teal-mid);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;}
+.q-num-tiny{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-muted);margin-bottom:7px;}
+.q-text{font-size:15px;font-weight:600;line-height:1.6;color:var(--text-dark);margin-bottom:18px;}
+.options-list{display:flex;flex-direction:column;gap:9px;}
+.opt-btn{display:flex;align-items:flex-start;gap:11px;background:var(--off-white);border:1.5px solid var(--border);border-radius:12px;padding:13px 15px;cursor:pointer;font-size:14px;line-height:1.45;color:var(--text-dark);transition:all 0.15s;text-align:left;font-family:'Plus Jakarta Sans',sans-serif;width:100%;}
+.opt-btn:hover{border-color:var(--teal-light);background:#EEF8F8;}
+.opt-btn.selected{border-color:var(--teal-mid);background:#D4EEEF;color:var(--teal-dark);font-weight:600;}
+.opt-letter{flex-shrink:0;width:25px;height:25px;background:white;border:1.5px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--text-muted);transition:all 0.15s;}
+.opt-btn.selected .opt-letter{background:var(--teal-mid);border-color:var(--teal-mid);color:white;}
+.mcq-nav{margin-top:22px;display:flex;align-items:center;justify-content:flex-end;gap:4px;}
+.btn-skip{background:none;border:none;font-size:12px;color:var(--text-muted);cursor:pointer;padding:12px 14px;font-family:'Plus Jakarta Sans',sans-serif;text-decoration:underline;}
+.btn-next{background:linear-gradient(135deg,var(--teal-mid),var(--teal-dark));border:none;border-radius:10px;padding:12px 28px;color:white;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;cursor:pointer;letter-spacing:0.04em;transition:opacity 0.2s;}
+.btn-next:disabled{opacity:0.38;cursor:not-allowed;}
+.btn-next:not(:disabled):hover{opacity:0.87;}
+#written-screen{display:none;}
+.written-timer-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.section-hdr{background:linear-gradient(135deg,var(--teal-dark),var(--teal-mid));border-radius:12px;padding:14px 16px;margin-bottom:16px;}
+.section-hdr .sh-tag{font-size:10px;font-weight:700;color:var(--gold-light);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:3px;}
+.section-hdr .sh-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:white;margin-bottom:1px;}
+.section-hdr .sh-meta{font-size:12px;color:rgba(255,255,255,0.68);}
+.q-card{border:1.5px solid var(--border);border-radius:13px;padding:18px;margin-bottom:12px;background:white;}
+.tf-options{display:flex;gap:9px;margin-top:13px;}
+.tf-btn{flex:1;padding:12px;background:var(--off-white);border:1.5px solid var(--border);border-radius:10px;cursor:pointer;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--text-muted);text-align:center;transition:all 0.15s;}
+.tf-btn:hover{border-color:var(--teal-light);}
+.tf-btn.sel-true{border-color:var(--green-ok);background:#D6F0E0;color:var(--green-ok);}
+.tf-btn.sel-false{border-color:var(--red);background:#FDDEDE;color:var(--red);}
+.written-input{width:100%;border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;line-height:1.6;color:var(--text-dark);background:var(--off-white);outline:none;resize:vertical;transition:border-color 0.2s;margin-top:11px;user-select:text;-webkit-user-select:text;}
+.written-input:focus{border-color:var(--teal-light);}
+.written-input.short{min-height:62px;}
+.written-input.essay{min-height:155px;}
+.word-count{font-size:11px;color:var(--text-muted);text-align:right;margin-top:3px;font-family:'JetBrains Mono',monospace;}
+.submit-wrap{margin-top:32px;}
+.viol-bar{background:#FEE;border:1px solid #F5C6C6;border-radius:10px;padding:10px 14px;font-size:13px;color:var(--red);margin-bottom:14px;display:none;}
+#result-screen{display:none;}
+.result-hero{text-align:center;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:18px;}
+.result-emoji{font-size:52px;margin-bottom:10px;}
+.result-title{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;margin-bottom:3px;}
+.result-student{font-size:13px;color:var(--text-muted);}
+.score-big{font-family:'Syne',sans-serif;font-size:50px;font-weight:800;color:var(--teal-dark);line-height:1;margin:14px 0 3px;}
+.score-sub{font-size:13px;color:var(--text-muted);}
+.breakdown-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0;}
+.bk-item{background:var(--off-white);border:1px solid var(--border);border-radius:10px;padding:11px;}
+.bk-lbl{font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:3px;}
+.bk-val{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:var(--teal-dark);}
+.btn-print{width:100%;background:var(--off-white);border:1.5px solid var(--border);border-radius:12px;padding:13px;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;cursor:pointer;color:var(--teal-dark);margin-top:4px;}
+#review-screen{display:none;}
+.review-intro{background:linear-gradient(135deg,var(--teal-dark),var(--teal-mid));border-radius:14px;padding:18px;margin-bottom:20px;text-align:center;}
+.review-intro h2{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:white;margin-bottom:4px;}
+.review-intro p{font-size:13px;color:rgba(255,255,255,0.72);}
+.review-card{border:1.5px solid var(--border);border-radius:13px;padding:18px;margin-bottom:12px;background:white;}
+.review-card.correct{border-color:var(--green-ok);background:#F0FBF4;}
+.review-card.wrong{border-color:var(--red);background:#FDF3F3;}
+.review-card.skipped{border-color:var(--amber);background:#FFFBF0;}
+.review-q-label{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px;}
+.review-card.correct .review-q-label{color:var(--green-ok);}
+.review-card.wrong .review-q-label{color:var(--red);}
+.review-card.skipped .review-q-label{color:var(--amber);}
+.review-q-text{font-size:14px;font-weight:600;color:var(--text-dark);line-height:1.5;margin-bottom:12px;}
+.review-answer-row{display:flex;flex-direction:column;gap:7px;}
+.review-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:9px;font-size:13px;line-height:1.4;border:1.5px solid transparent;}
+.review-opt.correct-ans{background:#D6F0E0;border-color:var(--green-ok);font-weight:600;color:var(--green-ok);}
+.review-opt.wrong-ans{background:#FDDEDE;border-color:var(--red);font-weight:600;color:var(--red);}
+.review-opt.neutral{background:var(--off-white);border-color:var(--border);color:var(--text-muted);}
+.review-opt-letter{flex-shrink:0;width:22px;height:22px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:10px;font-weight:800;}
+.review-opt.correct-ans .review-opt-letter{background:var(--green-ok);color:white;}
+.review-opt.wrong-ans .review-opt-letter{background:var(--red);color:white;}
+.review-opt.neutral .review-opt-letter{background:#DDD;color:var(--text-muted);}
+.tf-review-row{display:flex;gap:8px;margin-top:10px;}
+.tf-review-chip{flex:1;padding:10px;border-radius:9px;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;text-align:center;border:1.5px solid transparent;}
+.tf-review-chip.correct-ans{background:#D6F0E0;border-color:var(--green-ok);color:var(--green-ok);}
+.tf-review-chip.wrong-ans{background:#FDDEDE;border-color:var(--red);color:var(--red);}
+.tf-review-chip.neutral{background:var(--off-white);border-color:var(--border);color:var(--text-muted);}
+.sa-review-box{background:var(--off-white);border:1.5px solid var(--border);border-radius:9px;padding:12px;margin-top:10px;font-size:13px;color:var(--text-mid);line-height:1.6;user-select:text;-webkit-user-select:text;}
+.sa-label{font-size:10px;font-weight:700;color:var(--teal-mid);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;}
+.review-section-hdr{background:linear-gradient(135deg,var(--teal-dark),var(--teal-mid));border-radius:11px;padding:13px 16px;margin:24px 0 14px;}
+.review-section-hdr .rsh-tag{font-size:10px;font-weight:700;color:var(--gold-light);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:2px;}
+.review-section-hdr .rsh-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:white;}
+.btn-back-result{width:100%;background:var(--off-white);border:1.5px solid var(--border);border-radius:12px;padding:13px;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;cursor:pointer;color:var(--teal-dark);margin-bottom:10px;}
+#attempted-screen{display:none;}
+.attempted-icon{text-align:center;font-size:64px;margin-bottom:14px;}
+.attempted-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;text-align:center;color:var(--red);margin-bottom:6px;}
+.attempted-sub{text-align:center;font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:22px;}
+.admin-reset-wrap{margin-top:16px;}
+.btn-admin-reset{width:100%;background:linear-gradient(135deg,var(--teal-mid),var(--teal-dark));border:none;border-radius:12px;padding:14px;color:var(--white);font-family:'Syne',sans-serif;font-weight:700;font-size:15px;cursor:pointer;letter-spacing:0.04em;transition:opacity 0.2s;}
+.btn-admin-reset:hover{opacity:0.88;}
+.admin-pw-wrap{margin-top:12px;display:none;}
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:9999;align-items:center;justify-content:center;padding:20px;}
+.modal-box{background:white;border-radius:16px;padding:26px;max-width:370px;width:100%;text-align:center;}
+.modal-box h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:var(--red);margin:10px 0 7px;}
+.modal-box p{font-size:13px;color:var(--text-muted);line-height:1.6;}
+.modal-count{font-family:'Syne',sans-serif;font-size:30px;font-weight:800;color:var(--red);margin:10px 0;}
+.modal-dismiss{background:var(--red);border:none;border-radius:8px;padding:10px 26px;color:white;font-family:'Syne',sans-serif;font-weight:700;font-size:14px;cursor:pointer;margin-top:10px;}
+.exam-footer{text-align:center;padding:14px 20px;font-size:11px;color:rgba(255,255,255,0.45);letter-spacing:0.04em;}
+@media print{
+  .brand-header,.exam-footer,.flag-strip{display:none !important;}
+  .main-card{margin:0;padding:20px;border-radius:0;box-shadow:none;}
+  #pw-screen,#cover-screen,#mcq-screen,#written-screen,#attempted-screen{display:none !important;}
+  #result-screen,#review-screen{display:block !important;}
+  .btn-print,.btn-back-result,.btn-primary,.btn-admin-reset{display:none;}
+  .review-card{break-inside:avoid;}
+}
+</style>
+</head>
+<body oncontextmenu="return false">
+
+<div class="flag-strip"></div>
+
+<div class="brand-header">
+  <div class="brand-logo-row">
+    <div class="brand-logo-circle">📚</div>
+    <div>
+      <div class="brand-name">HangOut Publications</div>
+      <div class="brand-tagline">UPSA · Academic Excellence</div>
+    </div>
+  </div>
+  <div class="exam-title-main">🇬🇭 Business Management Exam 2025</div>
+  <div class="exam-subtitle">Paper 1 &amp; 2 · Objectives &amp; Theory</div>
+  <div class="pill-row">
+    <div class="pill">📋 SHS Standard</div>
+    <div class="pill gold">⏱ 90 Minutes</div>
+    <div class="pill">🇬🇭 GES Curriculum</div>
+  </div>
+</div>
+
+<div class="main-card">
+
+  <!-- PASSWORD -->
+  <div id="pw-screen">
+    <div class="pw-icon">🔒</div>
+    <div class="pw-title">Exam Access</div>
+    <div class="pw-sub">Enter the exam password provided by your teacher to unlock this examination.</div>
+    <div class="pw-error" id="pw-error">❌ Incorrect password. Please try again.</div>
+    <label class="form-label">Exam Password</label>
+    <input class="form-input" type="password" id="pw-input" placeholder="Enter password..."
+      autocomplete="off" onkeydown="if(event.key==='Enter')checkPW()">
+    <button class="btn-primary" onclick="checkPW()">Unlock Exam →</button>
+    <div class="quote-box">
+      <p>🦅 "Woforo dua pa a, na yepia wo."</p>
+      <span>Akan — When you climb a good tree, you are given a push.</span>
+    </div>
+    <div class="savage-box">
+      <div class="sb-label">🔥 Pre-Exam Reality Check</div>
+      <p>"Every great CEO started exactly where you are — in a classroom, staring at questions they weren't sure about. The difference? They didn't run. They sat down and figured it out. Your move."</p>
+      <span>— HangOut Publications · No excuses. No shortcuts.</span>
+    </div>
+  </div>
+
+  <!-- COVER -->
+  <div id="cover-screen">
+    <div class="info-grid">
+      <div class="info-box"><div class="info-box-val">90 min</div><div class="info-box-lbl">Duration</div></div>
+      <div class="info-box"><div class="info-box-val">100 mks</div><div class="info-box-lbl">Total Marks</div></div>
+      <div class="info-box"><div class="info-box-val">4 Sections</div><div class="info-box-lbl">Sections</div></div>
+      <div class="info-box"><div class="info-box-val">46 Items</div><div class="info-box-lbl">Questions</div></div>
+    </div>
+    <div style="font-size:13px;font-weight:600;color:var(--teal-dark);margin-bottom:6px">📌 Instructions</div>
+    <div class="instructions-box">
+      • Section A: 30 MCQs — one at a time, forward only<br>
+      • Section B: 10 True/False questions<br>
+      • Section C: 6 Short Answer questions<br>
+      • Section D: 2 Essay / Theory questions<br>
+      • Tab switching is recorded as a violation<br>
+      • 3 violations = automatic submission
+    </div>
+    <label class="form-label">Full Name</label>
+    <input class="form-input" type="text" id="inp-name" placeholder="e.g. Kwame Asante" autocomplete="off">
+    <label class="form-label">Index / Student Number</label>
+    <input class="form-input" type="text" id="inp-index" placeholder="e.g. 02300015" autocomplete="off">
+    <label class="form-label">Class / Form</label>
+    <input class="form-input" type="text" id="inp-class" placeholder="e.g. SHS 2 Business" autocomplete="off">
+    <div class="savage-box" style="margin-bottom:14px">
+      <div class="sb-label">⚡ Last Warning</div>
+      <p>"Management is about making decisions under pressure. Congratulations — you're about to do exactly that for 90 minutes. If you didn't study, today will teach you a lesson that no teacher can."</p>
+      <span>— HangOut Publications · Built different. Study different.</span>
+    </div>
+    <button class="btn-primary" onclick="startExam()">Begin Examination →</button>
+  </div>
+
+  <!-- MCQ -->
+  <div id="mcq-screen">
+    <div class="mcq-prog-row">
+      <span class="mcq-prog-lbl" id="mcq-prog-lbl">Question 1 of 30</span>
+      <span class="timer-pill" id="timerBadge">90:00</span>
+    </div>
+    <div class="mcq-bar-bg"><div class="mcq-bar-fill" id="mcq-bar" style="width:3.33%"></div></div>
+    <div class="section-tag-badge">📝 Section A — Multiple Choice</div>
+    <div class="q-num-tiny" id="mcq-q-num">QUESTION 1 OF 30 · 1 MARK</div>
+    <div class="q-text" id="mcq-q-text"></div>
+    <div class="options-list" id="mcq-opts"></div>
+    <div class="mcq-nav">
+      <button class="btn-skip" onclick="skipMCQ()">Skip →</button>
+      <button class="btn-next" id="btn-next" onclick="nextMCQ()" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- WRITTEN -->
+  <div id="written-screen">
+    <div class="written-timer-row">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:var(--teal-dark)">Written Sections</div>
+      <span class="timer-pill" id="timerBadge2">90:00</span>
+    </div>
+    <div class="section-hdr">
+      <div class="sh-tag">✔ Section B</div>
+      <div class="sh-title">True or False</div>
+      <div class="sh-meta">10 questions · 1 mark each · 10 marks total</div>
+    </div>
+    <div id="tf-container"></div>
+    <div class="section-hdr" style="margin-top:26px">
+      <div class="sh-tag">✏ Section C</div>
+      <div class="sh-title">Short Answer</div>
+      <div class="sh-meta">6 questions · 3 marks each · 18 marks total</div>
+    </div>
+    <div id="short-container"></div>
+    <div class="section-hdr" style="margin-top:26px">
+      <div class="sh-tag">📄 Section D</div>
+      <div class="sh-title">Essay / Theory</div>
+      <div class="sh-meta">2 questions · 21 marks each · Teacher-marked</div>
+    </div>
+    <div id="essay-container"></div>
+    <div class="submit-wrap">
+      <div class="viol-bar" id="viol-bar"></div>
+      <button class="btn-primary" onclick="submitExam()">Submit Examination ✓</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result-screen">
+    <div class="result-hero">
+      <div class="result-emoji" id="r-emoji">🎓</div>
+      <div class="result-title" id="r-title">Well Done!</div>
+      <div class="result-student" id="r-student"></div>
+      <div class="score-big" id="r-score">—</div>
+      <div class="score-sub">out of 40 (objective marks)</div>
+    </div>
+    <div class="breakdown-grid">
+      <div class="bk-item"><div class="bk-lbl">MCQ (30)</div><div class="bk-val" id="bk-mcq">—</div></div>
+      <div class="bk-item"><div class="bk-lbl">True/False (10)</div><div class="bk-val" id="bk-tf">—</div></div>
+      <div class="bk-item"><div class="bk-lbl">Short Answer</div><div class="bk-val" style="font-size:12px;color:var(--amber)">Teacher-marked</div></div>
+      <div class="bk-item"><div class="bk-lbl">Essay</div><div class="bk-val" style="font-size:12px;color:var(--amber)">Teacher-marked</div></div>
+      <div class="bk-item"><div class="bk-lbl">Violations</div><div class="bk-val" id="bk-viol" style="color:var(--red)">0</div></div>
+      <div class="bk-item"><div class="bk-lbl">Time Used</div><div class="bk-val" id="bk-time" style="color:var(--text-muted)">—</div></div>
+    </div>
+    <div class="motive-box">
+      <p id="r-motive-quote">🌟 "You came, you fought, you finished. Whatever the score — review your answers, own your mistakes, and come back unbeatable."</p>
+      <span>— HangOut Publications © 2026</span>
+    </div>
+    <div class="quote-box">
+      <p>🦅 "Nyansa buo mmoden" — Wisdom overtakes speed.</p>
+      <span>Review your answers below and print for self-study. Keep pushing, champion!</span>
+    </div>
+    <button class="btn-primary" onclick="showReview()" style="margin-bottom:10px">📖 View Answers &amp; Review →</button>
+    <button class="btn-print" onclick="window.print()">🖨 Print Result Slip</button>
+  </div>
+
+  <!-- ANSWER REVIEW -->
+  <div id="review-screen">
+    <button class="btn-back-result" onclick="S('review-screen',0);S('result-screen',1)">← Back to Result</button>
+    <div class="review-intro">
+      <h2>📖 Answer Review</h2>
+      <p>Study every question carefully. Learn from your mistakes — this is how champions are built.</p>
+    </div>
+    <div class="review-section-hdr"><div class="rsh-tag">📝 Section A</div><div class="rsh-title">Multiple Choice — Answer Key</div></div>
+    <div id="review-mcq"></div>
+    <div class="review-section-hdr"><div class="rsh-tag">✔ Section B</div><div class="rsh-title">True or False — Answer Key</div></div>
+    <div id="review-tf"></div>
+    <div class="review-section-hdr"><div class="rsh-tag">✏ Section C</div><div class="rsh-title">Short Answer — Model Answers</div></div>
+    <div id="review-short"></div>
+    <div class="review-section-hdr"><div class="rsh-tag">📄 Section D</div><div class="rsh-title">Essay — Marking Guide</div></div>
+    <div id="review-essay"></div>
+    <div class="motive-box" style="margin-top:20px">
+      <p>🏆 "A mistake is only a mistake if you refuse to learn from it. Every wrong answer is a lesson. Master the lesson and the marks will follow."</p>
+      <span>— HangOut Publications · Study hard. Stay humble. Win big.</span>
+    </div>
+    <button class="btn-print" onclick="window.print()" style="margin-top:8px">🖨 Print Full Review</button>
+    <button class="btn-back-result" onclick="S('review-screen',0);S('result-screen',1)" style="margin-top:8px">← Back to Result</button>
+  </div>
+
+  <!-- ALREADY ATTEMPTED -->
+  <div id="attempted-screen">
+    <div class="attempted-icon">🔒</div>
+    <div class="attempted-title">Already Attempted</div>
+    <div class="attempted-sub">You have already submitted this examination.<br>Each student is allowed only <strong>one attempt</strong>.</div>
+    <div class="quote-box">
+      <p>🦅 "Woforo dua pa a, na yepia wo."</p>
+      <span>Akan — When you climb a good tree, you are given a push.</span>
+    </div>
+    <div class="admin-reset-wrap">
+      <button class="btn-admin-reset" onclick="showAdminPW()">🔄 Admin Reset</button>
+      <div class="admin-pw-wrap" id="admin-pw-wrap">
+        <label class="form-label" style="margin-top:12px">Admin Password</label>
+        <input class="form-input" type="password" id="admin-pw-input" placeholder="Enter admin password..."
+          autocomplete="off" onkeydown="if(event.key==='Enter')doAdminReset()">
+        <div class="pw-error" id="admin-pw-error">❌ Wrong admin password.</div>
+        <button class="btn-primary" onclick="doAdminReset()">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="exam-footer">HangOut Publications · UPSA | Business Management 2025 | 🇬🇭 Ghana SHS Standard</div>
+
+<!-- VIOLATION MODAL -->
+<div class="modal-ov" id="viol-modal">
+  <div class="modal-box">
+    <div style="font-size:38px">⚠️</div>
+    <h3>Integrity Violation</h3>
+    <p>You left the exam window. This action has been recorded.</p>
+    <div class="modal-count" id="viol-count">1 / 3</div>
+    <p>3 violations = <strong>automatic submission</strong></p>
+    <button class="modal-dismiss" onclick="dismissViol()">Return to Exam</button>
+  </div>
+</div>
+
+<script>
+const EXAM_PW    = "Biz2025";
+const ADMIN_PW   = "HangOut@Admin";
+const ATTEMPT_KEY = "hangout_biz2025_attempted";
+
+window.addEventListener('DOMContentLoaded',()=>{
+  if(localStorage.getItem(ATTEMPT_KEY)==='true'){S('pw-screen',0);S('attempted-screen',1);}
+});
+
+const MCQ=[
+  // Nature & Scope of Business
+  {q:"Business is best defined as:",opts:["Any activity done for pleasure","An organised effort to produce and sell goods and services for profit","A government-run organisation","The process of managing employees"],ans:1},
+  {q:"Which of the following is NOT a factor of production?",opts:["Land","Labour","Money","Capital"],ans:2},
+  {q:"The primary aim of a business organisation is to:",opts:["Employ as many people as possible","Maximise profit and satisfy customer needs","Avoid paying taxes","Produce only luxury goods"],ans:1},
+  {q:"Which of the following best describes the term 'entrepreneur'?",opts:["A government official who regulates business","A person who organises and takes risks in setting up a business","A worker employed by a company","A bank that lends money to businesses"],ans:1},
+  {q:"Commerce can be described as:",opts:["The production of raw materials","All activities that facilitate the buying and selling of goods and services","The process of manufacturing finished goods","Agricultural production only"],ans:1},
+
+  // Forms of Business Ownership
+  {q:"A sole proprietorship is owned and managed by:",opts:["Two or more partners","The government","One person","Shareholders"],ans:2},
+  {q:"Which of the following is a key disadvantage of a sole proprietorship?",opts:["Easy to set up","Full control by owner","Unlimited liability","Owner keeps all profits"],ans:2},
+  {q:"A partnership is defined as a business owned by:",opts:["A minimum of 2 and maximum of 20 persons","One person only","The government","An unlimited number of shareholders"],ans:0},
+  {q:"In a limited liability company, shareholders:",opts:["Are personally liable for all company debts","Can lose only the amount they invested","Must manage the company daily","Cannot receive dividends"],ans:1},
+  {q:"Which type of business organisation issues shares to the general public on the stock exchange?",opts:["Sole proprietorship","Private limited company","Public limited company","Partnership"],ans:2},
+  {q:"A cooperative society is a business organisation owned and run by:",opts:["The government","A single entrepreneur","Members who share benefits equally","Foreign investors"],ans:2},
+  {q:"The main difference between a private limited company (Ltd) and a public limited company (PLC) is that a PLC:",opts:["Has fewer shareholders","Cannot sell shares to the public","Can offer shares to the general public","Is always smaller in size"],ans:2},
+
+  // Business Environment
+  {q:"The business environment refers to:",opts:["The physical location of a business","All internal and external factors that affect business operations","Only the economic conditions in a country","The employees working in a business"],ans:1},
+  {q:"Which of the following is an example of an EXTERNAL factor in the business environment?",opts:["Company culture","Employee motivation","Government taxation policy","Management structure"],ans:2},
+  {q:"PESTLE analysis is used to analyse a firm's:",opts:["Internal strengths and weaknesses","External macro-environment","Financial performance","Human resource needs"],ans:1},
+  {q:"A SWOT analysis involves examining a business's:",opts:["Sales, Wages, Operations, and Tax","Strengths, Weaknesses, Opportunities, and Threats","Systems, Workers, Output, and Technology","Shareholders, Working capital, Operations, and Trade"],ans:1},
+
+  // Management Functions
+  {q:"The four main functions of management are:",opts:["Buying, Selling, Producing, Distributing","Planning, Organising, Leading, Controlling","Hiring, Training, Paying, Firing","Marketing, Finance, HR, Operations"],ans:1},
+  {q:"Planning in management involves:",opts:["Assigning tasks to employees","Setting objectives and deciding how to achieve them","Checking that work has been done correctly","Motivating employees to work harder"],ans:1},
+  {q:"Organising as a management function means:",opts:["Setting the goals of the business","Arranging resources and tasks to achieve objectives","Evaluating performance of workers","Communicating with customers"],ans:1},
+  {q:"Which management function involves monitoring performance and taking corrective action?",opts:["Planning","Organising","Leading","Controlling"],ans:3},
+  {q:"Leadership in management primarily involves:",opts:["Setting budgets","Designing organisational charts","Motivating and directing employees toward achieving goals","Purchasing raw materials"],ans:2},
+
+  // Organisational Structure
+  {q:"An organisational chart shows:",opts:["The financial position of a business","The formal relationships and reporting lines within an organisation","The marketing strategy of the firm","The production process of goods"],ans:1},
+  {q:"A flat organisational structure has:",opts:["Many levels of management and a narrow span of control","Few levels of management and a wide span of control","No managers at all","Only one employee per department"],ans:1},
+  {q:"The span of control refers to:",opts:["The number of employees a manager directly supervises","The total number of employees in an organisation","The distance between headquarters and branches","The level of authority of a CEO"],ans:0},
+  {q:"Delegation means:",opts:["A manager doing all work themselves","Passing authority and responsibility to a subordinate","Dismissing an employee","Promoting a worker to a higher position"],ans:1},
+  {q:"Centralisation means that decision-making authority is:",opts:["Spread across all levels of the organisation","Concentrated at the top level of management","Given entirely to employees","Shared with external consultants"],ans:1},
+
+  // Human Resource Management
+  {q:"Human Resource Management (HRM) is primarily concerned with:",opts:["Managing the finances of a business","Managing the people within an organisation","Producing goods efficiently","Selling products to customers"],ans:1},
+  {q:"The process of finding and selecting the right candidate for a job is called:",opts:["Training","Appraisal","Recruitment and Selection","Redundancy"],ans:2},
+  {q:"On-the-job training means the employee is trained:",opts:["At a college outside the workplace","While performing their actual job at the workplace","Online using video tutorials","Only during their first week of employment"],ans:1},
+  {q:"Employee motivation is important because motivated employees are more likely to:",opts:["Leave the organisation quickly","Be productive and contribute to business success","Demand higher salaries only","Reduce the quality of output"],ans:1},
+];
+
+const TF=[
+  {q:"A sole trader has limited liability for business debts.",ans:false},
+  {q:"In a partnership, all partners share profits and losses according to their agreement.",ans:true},
+  {q:"A public limited company (PLC) can sell its shares on the stock exchange.",ans:true},
+  {q:"Planning is the management function that involves monitoring and correcting performance.",ans:false},
+  {q:"The span of control refers to the number of employees a manager directly supervises.",ans:true},
+  {q:"Delegation involves a manager passing authority to a subordinate to carry out specific tasks.",ans:true},
+  {q:"A flat organisational structure has many levels of management.",ans:false},
+  {q:"The business environment includes both internal and external factors that affect a business.",ans:true},
+  {q:"Human Resource Management is only concerned with hiring and firing employees.",ans:false},
+  {q:"A cooperative society is owned and run by its members for their mutual benefit.",ans:true},
+];
+
+const SHORT_QS=[
+  "Define 'business' and explain THREE objectives a business organisation may pursue.",
+  "State FOUR differences between a sole proprietorship and a private limited company.",
+  "Explain the term 'business environment' and state TWO examples each of internal and external environmental factors.",
+  "Explain the four main functions of management, giving a brief description of each.",
+  "Define 'organisational structure' and explain the difference between a tall and a flat organisational structure.",
+  "Explain the term 'Human Resource Management' and state THREE functions of an HR department.",
+];
+
+const ESSAY_QS=[
+  "(a) Explain FOUR forms of business ownership available to entrepreneurs in Ghana, stating ONE advantage and ONE disadvantage of each form. (12 marks)\n(b) Discuss FOUR factors an entrepreneur should consider before choosing a suitable form of business ownership. (9 marks)",
+  "(a) Explain the concept of management and discuss the four functions of management with relevant examples. (12 marks)\n(b) What is an organisational structure? Compare and contrast a centralised and a decentralised organisational structure, stating TWO advantages and TWO disadvantages of each. (9 marks)",
+];
+
+const SHORT_ANSWERS=[
+  "Business is an organised economic activity in which individuals or organisations produce, buy, sell, or exchange goods and services to satisfy human needs and make profit.\nThree objectives:\n1. Profit maximisation — earning maximum financial returns for owners.\n2. Growth and expansion — increasing market share and operations over time.\n3. Social responsibility — contributing positively to society and the environment (e.g. CSR projects in Ghana).",
+  "Sole Proprietorship vs Private Limited Company:\n1. Ownership: Sole trader = 1 owner; Ltd = 2–50 shareholders.\n2. Liability: Sole trader = unlimited liability; Ltd = limited liability.\n3. Capital: Sole trader raises limited capital personally; Ltd can raise more from multiple shareholders.\n4. Continuity: Sole trader ceases if owner dies; Ltd has perpetual succession — it continues regardless of member changes.",
+  "The business environment refers to all internal and external factors that influence how a business operates and achieves its objectives.\nInternal factors: (1) Management/leadership style. (2) Employee skills and motivation.\nExternal factors: (1) Government policies and taxation (e.g. VAT in Ghana). (2) Economic conditions (e.g. inflation, exchange rates affecting imports).",
+  "Four functions of management:\n1. Planning — setting objectives and deciding how to achieve them (e.g. annual sales target).\n2. Organising — arranging resources and assigning tasks to achieve the plan (e.g. creating departments).\n3. Leading — motivating, directing, and influencing employees to work toward goals.\n4. Controlling — monitoring actual performance against set standards and taking corrective action.",
+  "Organisational structure is the formal system that defines how activities, roles, responsibilities, and authority are coordinated within an organisation.\nTall structure: many levels of management, narrow span of control, slow communication, clear chain of command.\nFlat structure: few levels of management, wide span of control, faster communication, employees have more autonomy.",
+  "Human Resource Management (HRM) is the strategic function responsible for managing people in an organisation to maximise their performance and contribution to business goals.\nThree HRM functions:\n1. Recruitment and selection — attracting and choosing suitable candidates for jobs.\n2. Training and development — improving employee skills and knowledge.\n3. Performance appraisal — evaluating employee performance and identifying areas for improvement.",
+];
+
+const ESSAY_ANSWERS=[
+  `(a) Four Forms of Business Ownership in Ghana:
+
+1. Sole Proprietorship — owned and managed by one person.
+Advantage: Easy to set up and full control by owner.
+Disadvantage: Unlimited liability — owner is personally responsible for all debts.
+
+2. Partnership — owned by 2–20 persons.
+Advantage: More capital can be raised; shared responsibilities and skills.
+Disadvantage: Unlimited liability (for general partners); disagreements between partners can harm the business.
+
+3. Private Limited Company (Ltd) — owned by 2–50 shareholders.
+Advantage: Limited liability protects shareholders' personal assets.
+Disadvantage: Shares cannot be sold to the general public; more complex to set up.
+
+4. Public Limited Company (PLC) — shares offered to general public.
+Advantage: Can raise large amounts of capital through the stock exchange.
+Disadvantage: Must publish financial accounts publicly; risk of hostile takeovers.
+
+(b) Four factors to consider when choosing a form of business ownership:
+1. Liability — whether the owner wants limited or unlimited liability.
+2. Capital requirements — how much startup and operational capital is needed.
+3. Degree of control — how much control the entrepreneur wants over decision-making.
+4. Size and nature of the business — a large operation may need a company structure while a small one can operate as a sole trader.`,
+
+  `(a) Management is the process of planning, organising, leading and controlling the resources of an organisation to achieve set objectives efficiently and effectively.
+
+Four Functions of Management:
+1. Planning — setting organisational goals and determining the best way to achieve them. Example: a Ghanaian supermarket planning its annual sales target.
+2. Organising — arranging and allocating resources, tasks, and authority to achieve the plan. Example: creating sales, accounts, and logistics departments.
+3. Leading — motivating, directing, and communicating with employees to inspire them to achieve goals. Example: a manager holding weekly team motivation meetings.
+4. Controlling — comparing actual results with set targets, identifying deviations, and taking corrective action. Example: reviewing monthly sales figures against targets.
+
+(b) Organisational structure is the system that defines roles, responsibilities, authority, and reporting relationships within an organisation.
+
+Centralised Structure: decision-making is concentrated at the top (senior management).
+Advantages: (1) Consistent decisions across the organisation. (2) Senior managers have full control and oversight.
+Disadvantages: (1) Slow decision-making — everything must go to the top. (2) Lower-level employees feel demotivated with no authority.
+
+Decentralised Structure: decision-making authority is distributed to lower levels.
+Advantages: (1) Faster decisions — managers at branch level can act quickly. (2) Motivates employees by giving them responsibility.
+Disadvantages: (1) Risk of inconsistent decisions across different departments. (2) May require more highly skilled and expensive staff at all levels.`,
+];
+
+// STATE
+let sName='',sIndex='',sClass='';
+let violations=0,submitted=false;
+let timerInt=null,timeLeft=90*60,t0=null;
+let curQ=0;
+let mcqAns=new Array(MCQ.length).fill(null);
+let tfAns=new Array(TF.length).fill(null);
+let shuffled=[];
+
+// PASSWORD
+function checkPW(){
+  const v=document.getElementById('pw-input').value;
+  if(v===EXAM_PW){S('pw-screen',0);S('cover-screen',1);}
+  else{document.getElementById('pw-error').style.display='block';document.getElementById('pw-input').value='';}
+}
+
+// START
+function startExam(){
+  sName=document.getElementById('inp-name').value.trim();
+  sIndex=document.getElementById('inp-index').value.trim();
+  sClass=document.getElementById('inp-class').value.trim();
+  if(!sName||!sIndex){alert('Please enter your full name and index number.');return;}
+  shuffled=MCQ.map(m=>shuffleQ(m.opts,m.ans));
+  S('cover-screen',0);S('mcq-screen',1);
+  renderQ(0);startTimer();t0=Date.now();
+  try{document.documentElement.requestFullscreen?.();}catch(e){}
+}
+
+function shuffleQ(opts,correct){
+  const a=opts.map((o,i)=>({o,i}));
+  for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]];}
+  return{opts:a.map(x=>x.o),correct:a.findIndex(x=>x.i===correct)};
+}
+
+function renderQ(idx){
+  const item=shuffled[idx];
+  document.getElementById('mcq-q-num').textContent=`QUESTION ${idx+1} OF ${MCQ.length} · 1 MARK`;
+  document.getElementById('mcq-prog-lbl').textContent=`Question ${idx+1} of ${MCQ.length}`;
+  document.getElementById('mcq-bar').style.width=((idx+1)/MCQ.length*100)+'%';
+  document.getElementById('mcq-q-text').textContent=`${idx+1}. ${MCQ[idx].q}`;
+  const c=document.getElementById('mcq-opts');c.innerHTML='';
+  item.opts.forEach((opt,j)=>{
+    const b=document.createElement('button');
+    b.className='opt-btn'+(mcqAns[idx]?.chosen===j?' selected':'');
+    b.innerHTML=`<span class="opt-letter">${'ABCD'[j]}</span><span>${opt}</span>`;
+    b.onclick=()=>{mcqAns[idx]={chosen:j,correct:item.correct};document.querySelectorAll('.opt-btn').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');document.getElementById('btn-next').disabled=false;};
+    c.appendChild(b);
+  });
+  const nb=document.getElementById('btn-next');
+  nb.disabled=(mcqAns[idx]===null);
+  nb.textContent=idx===MCQ.length-1?'Finish MCQ →':'Next →';
+}
+
+function nextMCQ(){if(curQ<MCQ.length-1){curQ++;renderQ(curQ);}else finishMCQ();}
+function skipMCQ(){if(curQ<MCQ.length-1){curQ++;renderQ(curQ);}else finishMCQ();}
+
+function finishMCQ(){S('mcq-screen',0);S('written-screen',1);buildTF();buildShort();buildEssay();syncT2();}
+
+function buildTF(){
+  const c=document.getElementById('tf-container');
+  TF.forEach((item,i)=>{
+    const d=document.createElement('div');d.className='q-card';
+    d.innerHTML=`<div class="q-num-tiny">T/F ${i+1} OF ${TF.length} · 1 MARK</div><div class="q-text" style="margin-bottom:0">${i+1}. ${item.q}</div><div class="tf-options"><div class="tf-btn" id="tT${i}" onclick="sTF(${i},true,${item.ans})">✔ TRUE</div><div class="tf-btn" id="tF${i}" onclick="sTF(${i},false,${item.ans})">✘ FALSE</div></div>`;
+    c.appendChild(d);
+  });
+}
+
+function sTF(i,v,correct){
+  tfAns[i]={chosen:v,correct};
+  document.getElementById('tT'+i).className='tf-btn'+(v?' sel-true':'');
+  document.getElementById('tF'+i).className='tf-btn'+(!v?' sel-false':'');
+}
+
+function buildShort(){
+  const c=document.getElementById('short-container');
+  SHORT_QS.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='q-card';
+    d.innerHTML=`<div class="q-num-tiny">SHORT ANSWER ${i+1} OF ${SHORT_QS.length} · 3 MARKS</div><div class="q-text" style="margin-bottom:0">${i+1}. ${q}</div><textarea class="written-input short" id="sa${i}" placeholder="Write your answer here..."></textarea>`;
+    c.appendChild(d);
+  });
+}
+
+function buildEssay(){
+  const c=document.getElementById('essay-container');
+  ESSAY_QS.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='q-card';
+    d.innerHTML=`<div class="q-num-tiny">ESSAY ${i+1} OF ${ESSAY_QS.length} · 21 MARKS</div><div class="q-text" style="margin-bottom:0">${i+1}. ${q.replace(/\n/g,'<br>')}</div><textarea class="written-input essay" id="es${i}" placeholder="Write your full answer here..." oninput="wc(${i})"></textarea><div class="word-count" id="wc${i}">0 words</div>`;
+    c.appendChild(d);
+  });
+}
+
+function wc(i){const v=document.getElementById('es'+i).value.trim();const n=v?v.split(/\s+/).length:0;document.getElementById('wc'+i).textContent=`${n} word${n!==1?'s':''}`;}
+
+function startTimer(){
+  timerInt=setInterval(()=>{
+    timeLeft--;
+    const m=String(Math.floor(timeLeft/60)).padStart(2,'0'),s=String(timeLeft%60).padStart(2,'0'),txt=`${m}:${s}`;
+    const cls=timeLeft<=60?'timer-pill danger':timeLeft<=300?'timer-pill warn':'timer-pill';
+    ['timerBadge','timerBadge2'].forEach(id=>{const el=document.getElementById(id);if(el){el.textContent=txt;el.className=cls;}});
+    if(timeLeft<=0){clearInterval(timerInt);submitExam(true);}
+  },1000);
+}
+
+function syncT2(){const m=String(Math.floor(timeLeft/60)).padStart(2,'0'),s=String(timeLeft%60).padStart(2,'0');const el=document.getElementById('timerBadge2');if(el)el.textContent=`${m}:${s}`;}
+
+document.addEventListener('visibilitychange',()=>{
+  const inExam=!submitted&&(document.getElementById('mcq-screen').style.display==='block'||document.getElementById('written-screen').style.display==='block');
+  if(document.hidden&&inExam)trigViol();
+});
+
+function trigViol(){
+  violations++;
+  document.getElementById('viol-count').textContent=`${violations} / 3`;
+  document.getElementById('viol-modal').style.display='flex';
+  const b=document.getElementById('viol-bar');b.style.display='block';
+  b.textContent=`⚠ ${violations} violation(s). ${violations>=3?'Exam auto-submitted.':3-violations+' remaining.'}`;
+  if(violations>=3){dismissViol();submitExam(true);}
+}
+
+function dismissViol(){document.getElementById('viol-modal').style.display='none';}
+
+function submitExam(auto=false){
+  if(submitted)return;
+  if(!auto&&!confirm('Submit your examination? This cannot be undone.'))return;
+  submitted=true;clearInterval(timerInt);
+  localStorage.setItem(ATTEMPT_KEY,'true');
+  let ms=0,ts=0;
+  mcqAns.forEach(a=>{if(a&&a.chosen===a.correct)ms++;});
+  tfAns.forEach(a=>{if(a&&a.chosen===a.correct)ts++;});
+  const el=Math.floor((Date.now()-t0)/1000),em=Math.floor(el/60),es=el%60;
+  const total=ms+ts,pass=(total/40)>=0.5;
+  ['mcq-screen','written-screen'].forEach(id=>S(id,0));
+  S('result-screen',1);
+  document.getElementById('r-emoji').textContent=pass?'🎓':'📚';
+  document.getElementById('r-title').textContent=pass?'Excellent Work!':'Keep Studying!';
+  document.getElementById('r-title').style.color=pass?'var(--green-ok)':'var(--red)';
+  document.getElementById('r-student').textContent=`${sName} · ${sIndex} · ${sClass}`;
+  document.getElementById('r-score').textContent=`${total}/40`;
+  document.getElementById('bk-mcq').textContent=`${ms}/30`;
+  document.getElementById('bk-tf').textContent=`${ts}/10`;
+  document.getElementById('bk-viol').textContent=violations;
+  document.getElementById('bk-time').textContent=`${em}m ${es}s`;
+  const mq={pass:"🏆 \"You did it! The boardroom awaits students like you — ones who show up prepared, stay focused under pressure, and finish what they start. Keep this energy!\"",fail:"💪 \"Every great business leader has failed before they succeeded. Open the review section, study every wrong answer like it's a case study, and come back with a strategy. That's what managers do.\""};
+  document.getElementById('r-motive-quote').textContent=pass?mq.pass:mq.fail;
+  try{document.exitFullscreen?.();}catch(e){}
+}
+
+function showReview(){
+  S('result-screen',0);S('review-screen',1);
+  buildReviewMCQ();buildReviewTF();buildReviewShort();buildReviewEssay();
+  window.scrollTo(0,0);
+}
+
+function buildReviewMCQ(){
+  const c=document.getElementById('review-mcq');if(c.innerHTML!=='')return;
+  MCQ.forEach((item,i)=>{
+    const ans=mcqAns[i],shuffItem=shuffled[i];
+    let status='skipped';if(ans!==null)status=ans.chosen===ans.correct?'correct':'wrong';
+    const d=document.createElement('div');d.className=`review-card ${status}`;
+    const vc=status==='correct'?'verdict-correct':status==='wrong'?'verdict-wrong':'verdict-skipped';
+    const vt=status==='correct'?'✔ Correct':status==='wrong'?'✘ Wrong':'— Skipped';
+    let oh='';
+    shuffItem.opts.forEach((opt,j)=>{let cls='neutral';if(j===shuffItem.correct)cls='correct-ans';else if(ans&&j===ans.chosen&&ans.chosen!==ans.correct)cls='wrong-ans';oh+=`<div class="review-opt ${cls}"><span class="review-opt-letter">${'ABCD'[j]}</span><span>${opt}${j===shuffItem.correct?' ✔ Correct Answer':''}</span></div>`;});
+    d.innerHTML=`<div class="review-q-label">Q${i+1} · MCQ · 1 Mark</div><div class="review-verdict ${vc}">${vt}</div><div class="review-q-text">${item.q}</div><div class="review-answer-row">${oh}</div>`;
+    c.appendChild(d);
+  });
+}
+
+function buildReviewTF(){
+  const c=document.getElementById('review-tf');if(c.innerHTML!=='')return;
+  TF.forEach((item,i)=>{
+    const ans=tfAns[i];let status='skipped';if(ans!==null)status=ans.chosen===ans.correct?'correct':'wrong';
+    const d=document.createElement('div');d.className=`review-card ${status}`;
+    const vc=status==='correct'?'verdict-correct':status==='wrong'?'verdict-wrong':'verdict-skipped';
+    const vt=status==='correct'?'✔ Correct':status==='wrong'?'✘ Wrong':'— Not Answered';
+    const sa=ans===null?'Not answered':ans.chosen?'TRUE':'FALSE';
+    d.innerHTML=`<div class="review-q-label">T/F ${i+1} · 1 Mark</div><div class="review-verdict ${vc}">${vt}</div><div class="review-q-text">${item.q}</div><div class="tf-review-row"><div class="tf-review-chip ${item.ans?'correct-ans':'neutral'}">✔ TRUE${item.ans?' — Correct Answer':''}</div><div class="tf-review-chip ${!item.ans?'correct-ans':'neutral'}">✘ FALSE${!item.ans?' — Correct Answer':''}</div></div>${ans!==null&&ans.chosen!==ans.correct?`<div style="font-size:12px;color:var(--red);margin-top:8px;font-weight:600">Your answer: ${sa} ✘</div>`:''}`;
+    c.appendChild(d);
+  });
+}
+
+function buildReviewShort(){
+  const c=document.getElementById('review-short');if(c.innerHTML!=='')return;
+  SHORT_QS.forEach((q,i)=>{
+    const sa=(document.getElementById('sa'+i)?.value||'').trim();
+    const d=document.createElement('div');d.className='review-card';
+    d.innerHTML=`<div class="review-q-label">Short Answer ${i+1} · 3 Marks · Teacher-marked</div><div class="review-q-text">${q}</div>${sa?`<div class="sa-review-box"><div class="sa-label">Your Answer</div>${sa}</div>`:'<div class="sa-review-box" style="color:var(--amber)"><div class="sa-label">Your Answer</div>Not answered.</div>'}<div class="sa-review-box" style="border-color:var(--green-ok);background:#F0FBF4;margin-top:8px"><div class="sa-label" style="color:var(--green-ok)">✔ Model Answer</div>${SHORT_ANSWERS[i].replace(/\n/g,'<br>')}</div>`;
+    c.appendChild(d);
+  });
+}
+
+function buildReviewEssay(){
+  const c=document.getElementById('review-essay');if(c.innerHTML!=='')return;
+  ESSAY_QS.forEach((q,i)=>{
+    const sa=(document.getElementById('es'+i)?.value||'').trim();
+    const d=document.createElement('div');d.className='review-card';
+    d.innerHTML=`<div class="review-q-label">Essay ${i+1} · 21 Marks · Teacher-marked</div><div class="review-q-text">${q.replace(/\n/g,'<br>')}</div>${sa?`<div class="sa-review-box"><div class="sa-label">Your Answer</div>${sa.replace(/\n/g,'<br>')}</div>`:'<div class="sa-review-box" style="color:var(--amber)"><div class="sa-label">Your Answer</div>Not answered.</div>'}<div class="sa-review-box" style="border-color:var(--green-ok);background:#F0FBF4;margin-top:8px"><div class="sa-label" style="color:var(--green-ok)">✔ Marking Guide / Model Answer</div>${ESSAY_ANSWERS[i].replace(/\n/g,'<br>')}</div>`;
+    c.appendChild(d);
+  });
+}
+
+function showAdminPW(){const w=document.getElementById('admin-pw-wrap');w.style.display=w.style.display==='block'?'none':'block';}
+
+function doAdminReset(){
+  const v=document.getElementById('admin-pw-input').value;
+  if(v===ADMIN_PW){localStorage.removeItem(ATTEMPT_KEY);S('attempted-screen',0);S('pw-screen',1);document.getElementById('admin-pw-input').value='';document.getElementById('admin-pw-wrap').style.display='none';document.getElementById('admin-pw-error').style.display='none';}
+  else{document.getElementById('admin-pw-error').style.display='block';document.getElementById('admin-pw-input').value='';}
+}
+
+function S(id,v){document.getElementById(id).style.display=v?'block':'none';}
+
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey&&'cvusap'.includes(e.key.toLowerCase()))e.preventDefault();
+  if(e.key==='F12')e.preventDefault();
+  if(e.ctrlKey&&e.shiftKey&&'ijc'.includes(e.key.toLowerCase()))e.preventDefault();
+  if(e.key==='PrintScreen')e.preventDefault();
+});
+</script>
+</body>
+</html>

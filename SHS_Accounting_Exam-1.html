@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Accounting Exam | SHS 2 | HangOut Publications</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal-dark: #0D3B3E;
+  --teal-mid:  #145C60;
+  --teal-light:#1A7A7F;
+  --gold:      #C9A233;
+  --gold-light:#F0C84A;
+  --amber:     #E8A020;
+  --white:     #FFFFFF;
+  --off-white: #F7F4EE;
+  --card-bg:   #FFFFFF;
+  --text-dark: #1A1A1A;
+  --text-mid:  #444444;
+  --text-muted:#777777;
+  --red:       #C0392B;
+  --green-ok:  #1A7A4A;
+  --border:    #E0D8C8;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: linear-gradient(160deg, var(--teal-dark) 0%, var(--teal-mid) 40%, #1A5C30 100%);
+  min-height: 100vh;
+  color: var(--text-dark);
+  user-select: none;
+  -webkit-user-select: none;
+  overflow-x: hidden;
+}
+
+.flag-strip {
+  height: 7px;
+  background: linear-gradient(90deg,
+    #006B3F 0%, #006B3F 20%,
+    #FCD116 20%, #FCD116 40%,
+    #EF3340 40%, #EF3340 60%,
+    #000000 60%, #000000 80%,
+    #006B3F 80% 100%);
+}
+
+.brand-header { text-align: center; padding: 24px 20px 14px; }
+
+.brand-logo-row {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  margin-bottom: 8px;
+}
+
+.brand-logo-circle {
+  width: 50px; height: 50px;
+  background: linear-gradient(135deg, #C9A233, #8B6E1A);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.brand-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 19px; color: var(--white); }
+.brand-tagline { font-size: 10px; color: var(--gold-light); letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; }
+
+.exam-title-main {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: clamp(19px, 5vw, 28px); color: var(--white); margin: 10px 0 4px;
+}
+
+.exam-subtitle { font-size: 13px; color: rgba(255,255,255,0.72); margin-bottom: 14px; }
+
+.pill-row { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 7px; }
+
+.pill {
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 20px; padding: 4px 13px;
+  font-size: 11px; font-weight: 600; color: var(--white);
+}
+.pill.gold { background: rgba(201,162,51,0.22); border-color: var(--gold); color: var(--gold-light); }
+
+/* MAIN CARD */
+.main-card {
+  background: var(--card-bg); border-radius: 20px 20px 0 0;
+  margin: 18px 10px 0; padding: 26px 18px 44px;
+  min-height: calc(100vh - 210px);
+  box-shadow: 0 -4px 32px rgba(0,0,0,0.2);
+}
+
+/* SHARED FORM */
+.form-label {
+  display: block; font-size: 11px; font-weight: 700;
+  color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 5px;
+}
+
+.form-input {
+  width: 100%; border: 1.5px solid var(--border); border-radius: 10px;
+  padding: 12px 14px; font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; color: var(--text-dark); background: var(--off-white);
+  outline: none; transition: border-color 0.2s; margin-bottom: 13px;
+  user-select: text; -webkit-user-select: text;
+}
+.form-input:focus { border-color: var(--teal-light); }
+
+.btn-primary {
+  width: 100%; background: linear-gradient(135deg, var(--teal-mid), var(--teal-dark));
+  border: none; border-radius: 12px; padding: 14px; color: var(--white);
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px;
+  cursor: pointer; letter-spacing: 0.04em; transition: opacity 0.2s, transform 0.1s; margin-top: 2px;
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+
+/* PASSWORD */
+#pw-screen { display: block; }
+.pw-icon { text-align: center; font-size: 50px; margin-bottom: 14px; }
+.pw-title { font-family: 'Syne', sans-serif; font-size: 21px; font-weight: 800; text-align: center; color: var(--teal-dark); margin-bottom: 5px; }
+.pw-sub { text-align: center; font-size: 13px; color: var(--text-muted); margin-bottom: 22px; }
+.pw-error { background: #FEE; border: 1px solid #F5C6C6; border-radius: 8px; padding: 10px 14px; font-size: 13px; color: var(--red); margin-bottom: 12px; display: none; }
+
+.quote-box {
+  background: #FFF8E8; border: 1px solid var(--gold);
+  border-radius: 12px; padding: 14px; text-align: center; margin-top: 18px;
+}
+.quote-box p { font-size: 13px; color: var(--teal-dark); font-style: italic; line-height: 1.5; }
+.quote-box span { font-size: 11px; color: var(--amber); font-weight: 700; }
+
+/* COVER */
+#cover-screen { display: none; }
+
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 18px; }
+.info-box { background: var(--off-white); border: 1px solid var(--border); border-radius: 10px; padding: 11px; text-align: center; }
+.info-box-val { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; color: var(--teal-dark); }
+.info-box-lbl { font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; }
+.instructions-box { font-size: 13px; color: var(--text-muted); line-height: 1.75; background: var(--off-white); border-radius: 10px; padding: 13px; margin-bottom: 18px; }
+
+/* MCQ */
+#mcq-screen { display: none; }
+.mcq-prog-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.mcq-prog-lbl { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: var(--teal-mid); }
+.timer-pill { background: var(--teal-dark); color: var(--gold-light); border-radius: 16px; padding: 4px 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; }
+.timer-pill.warn { background: #8B4000; color: #FFAA44; }
+.timer-pill.danger { background: var(--red); color: white; animation: blink 1s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.5} }
+.mcq-bar-bg { height: 6px; background: #E0E0E0; border-radius: 6px; overflow: hidden; margin-bottom: 18px; }
+.mcq-bar-fill { height: 100%; background: linear-gradient(90deg, var(--teal-light), var(--gold)); border-radius: 6px; transition: width 0.4s ease; }
+.section-tag-badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(20,92,96,0.1); border: 1px solid rgba(20,92,96,0.2); border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 700; color: var(--teal-mid); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; }
+.q-num-tiny { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); margin-bottom: 7px; }
+.q-text { font-size: 15px; font-weight: 600; line-height: 1.6; color: var(--text-dark); margin-bottom: 18px; }
+.options-list { display: flex; flex-direction: column; gap: 9px; }
+.opt-btn { display: flex; align-items: flex-start; gap: 11px; background: var(--off-white); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px 15px; cursor: pointer; font-size: 14px; line-height: 1.45; color: var(--text-dark); transition: all 0.15s; text-align: left; font-family: 'Plus Jakarta Sans', sans-serif; width: 100%; }
+.opt-btn:hover { border-color: var(--teal-light); background: #EEF8F8; }
+.opt-btn.selected { border-color: var(--teal-mid); background: #D4EEEF; color: var(--teal-dark); font-weight: 600; }
+.opt-letter { flex-shrink: 0; width: 25px; height: 25px; background: white; border: 1.5px solid var(--border); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; color: var(--text-muted); transition: all 0.15s; }
+.opt-btn.selected .opt-letter { background: var(--teal-mid); border-color: var(--teal-mid); color: white; }
+.mcq-nav { margin-top: 22px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+.btn-skip { background: none; border: none; font-size: 12px; color: var(--text-muted); cursor: pointer; padding: 12px 14px; font-family: 'Plus Jakarta Sans', sans-serif; text-decoration: underline; }
+.btn-next { background: linear-gradient(135deg, var(--teal-mid), var(--teal-dark)); border: none; border-radius: 10px; padding: 12px 28px; color: white; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; letter-spacing: 0.04em; transition: opacity 0.2s; }
+.btn-next:disabled { opacity: 0.38; cursor: not-allowed; }
+.btn-next:not(:disabled):hover { opacity: 0.87; }
+
+/* WRITTEN */
+#written-screen { display: none; }
+.written-timer-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.section-hdr { background: linear-gradient(135deg, var(--teal-dark), var(--teal-mid)); border-radius: 12px; padding: 14px 16px; margin-bottom: 16px; }
+.section-hdr .sh-tag { font-size: 10px; font-weight: 700; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px; }
+.section-hdr .sh-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 800; color: white; margin-bottom: 1px; }
+.section-hdr .sh-meta { font-size: 12px; color: rgba(255,255,255,0.68); }
+.q-card { border: 1.5px solid var(--border); border-radius: 13px; padding: 18px; margin-bottom: 12px; background: white; }
+.tf-options { display: flex; gap: 9px; margin-top: 13px; }
+.tf-btn { flex: 1; padding: 12px; background: var(--off-white); border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; color: var(--text-muted); text-align: center; transition: all 0.15s; }
+.tf-btn:hover { border-color: var(--teal-light); }
+.tf-btn.sel-true { border-color: var(--green-ok); background: #D6F0E0; color: var(--green-ok); }
+.tf-btn.sel-false { border-color: var(--red); background: #FDDEDE; color: var(--red); }
+.written-input { width: 100%; border: 1.5px solid var(--border); border-radius: 10px; padding: 12px 14px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; line-height: 1.6; color: var(--text-dark); background: var(--off-white); outline: none; resize: vertical; transition: border-color 0.2s; margin-top: 11px; user-select: text; -webkit-user-select: text; }
+.written-input:focus { border-color: var(--teal-light); }
+.written-input.short { min-height: 62px; }
+.written-input.essay { min-height: 155px; }
+.word-count { font-size: 11px; color: var(--text-muted); text-align: right; margin-top: 3px; font-family: 'JetBrains Mono', monospace; }
+.submit-wrap { margin-top: 32px; }
+.viol-bar { background: #FEE; border: 1px solid #F5C6C6; border-radius: 10px; padding: 10px 14px; font-size: 13px; color: var(--red); margin-bottom: 14px; display: none; }
+
+/* RESULT */
+#result-screen { display: none; }
+.result-hero { text-align: center; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+.result-emoji { font-size: 52px; margin-bottom: 10px; }
+.result-title { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; margin-bottom: 3px; }
+.result-student { font-size: 13px; color: var(--text-muted); }
+.score-big { font-family: 'Syne', sans-serif; font-size: 50px; font-weight: 800; color: var(--teal-dark); line-height: 1; margin: 14px 0 3px; }
+.score-sub { font-size: 13px; color: var(--text-muted); }
+.breakdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 18px 0; }
+.bk-item { background: var(--off-white); border: 1px solid var(--border); border-radius: 10px; padding: 11px; }
+.bk-lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 3px; }
+.bk-val { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--teal-dark); }
+.btn-print { width: 100%; background: var(--off-white); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; color: var(--teal-dark); margin-top: 4px; }
+
+/* SAVAGE QUOTE */
+.savage-box { background: linear-gradient(135deg, #1A0A00, #2E1500); border: 1px solid var(--amber); border-radius: 12px; padding: 16px; margin-top: 18px; }
+.savage-box .sb-label { font-size: 10px; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 6px; }
+.savage-box p { font-size: 14px; color: #FFD080; font-style: italic; line-height: 1.55; font-weight: 600; }
+.savage-box span { font-size: 11px; color: rgba(255,200,100,0.6); font-style: normal; }
+
+/* MOTIVATIONAL QUOTE */
+.motive-box { background: linear-gradient(135deg, #0A1F0D, #122A16); border: 1px solid var(--green-ok); border-radius: 12px; padding: 16px; margin: 16px 0; }
+.motive-box p { font-size: 14px; color: #80FFAA; font-style: italic; line-height: 1.55; font-weight: 600; }
+.motive-box span { font-size: 11px; color: rgba(100,220,130,0.65); font-style: normal; }
+
+/* ANSWER REVIEW */
+#review-screen { display: none; }
+.review-intro { background: linear-gradient(135deg, var(--teal-dark), var(--teal-mid)); border-radius: 14px; padding: 18px; margin-bottom: 20px; text-align: center; }
+.review-intro h2 { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: white; margin-bottom: 4px; }
+.review-intro p { font-size: 13px; color: rgba(255,255,255,0.72); }
+.review-card { border: 1.5px solid var(--border); border-radius: 13px; padding: 18px; margin-bottom: 12px; background: white; }
+.review-card.correct { border-color: var(--green-ok); background: #F0FBF4; }
+.review-card.wrong { border-color: var(--red); background: #FDF3F3; }
+.review-card.skipped { border-color: var(--amber); background: #FFFBF0; }
+.review-q-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+.review-card.correct .review-q-label { color: var(--green-ok); }
+.review-card.wrong .review-q-label { color: var(--red); }
+.review-card.skipped .review-q-label { color: var(--amber); }
+.review-q-text { font-size: 14px; font-weight: 600; color: var(--text-dark); line-height: 1.5; margin-bottom: 12px; }
+.review-answer-row { display: flex; flex-direction: column; gap: 7px; }
+.review-opt { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 9px; font-size: 13px; line-height: 1.4; border: 1.5px solid transparent; }
+.review-opt.correct-ans { background: #D6F0E0; border-color: var(--green-ok); font-weight: 600; color: var(--green-ok); }
+.review-opt.wrong-ans { background: #FDDEDE; border-color: var(--red); font-weight: 600; color: var(--red); }
+.review-opt.neutral { background: var(--off-white); border-color: var(--border); color: var(--text-muted); }
+.review-opt-letter { flex-shrink: 0; width: 22px; height: 22px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 800; }
+.review-opt.correct-ans .review-opt-letter { background: var(--green-ok); color: white; }
+.review-opt.wrong-ans .review-opt-letter { background: var(--red); color: white; }
+.review-opt.neutral .review-opt-letter { background: #DDD; color: var(--text-muted); }
+.tf-review-row { display: flex; gap: 8px; margin-top: 10px; }
+.tf-review-chip { flex: 1; padding: 10px; border-radius: 9px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; text-align: center; border: 1.5px solid transparent; }
+.tf-review-chip.correct-ans { background: #D6F0E0; border-color: var(--green-ok); color: var(--green-ok); }
+.tf-review-chip.wrong-ans { background: #FDDEDE; border-color: var(--red); color: var(--red); }
+.tf-review-chip.neutral { background: var(--off-white); border-color: var(--border); color: var(--text-muted); }
+.sa-review-box { background: var(--off-white); border: 1.5px solid var(--border); border-radius: 9px; padding: 12px; margin-top: 10px; font-size: 13px; color: var(--text-mid); line-height: 1.6; user-select: text; -webkit-user-select: text; }
+.sa-label { font-size: 10px; font-weight: 700; color: var(--teal-mid); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.review-section-hdr { background: linear-gradient(135deg, var(--teal-dark), var(--teal-mid)); border-radius: 11px; padding: 13px 16px; margin: 24px 0 14px; }
+.review-section-hdr .rsh-tag { font-size: 10px; font-weight: 700; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2px; }
+.review-section-hdr .rsh-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; color: white; }
+.btn-back-result { width: 100%; background: var(--off-white); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; color: var(--teal-dark); margin-bottom: 10px; }
+
+/* ALREADY ATTEMPTED */
+#attempted-screen { display: none; }
+.attempted-icon { text-align: center; font-size: 64px; margin-bottom: 14px; }
+.attempted-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; text-align: center; color: var(--red); margin-bottom: 6px; }
+.attempted-sub { text-align: center; font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 22px; }
+.admin-reset-wrap { margin-top: 16px; }
+.btn-admin-reset { width: 100%; background: linear-gradient(135deg, var(--teal-mid), var(--teal-dark)); border: none; border-radius: 12px; padding: 14px; color: var(--white); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; cursor: pointer; letter-spacing: 0.04em; transition: opacity 0.2s; }
+.btn-admin-reset:hover { opacity: 0.88; }
+.admin-pw-wrap { margin-top: 12px; display: none; }
+
+/* VIOLATION MODAL */
+.modal-ov { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 9999; align-items: center; justify-content: center; padding: 20px; }
+.modal-box { background: white; border-radius: 16px; padding: 26px; max-width: 370px; width: 100%; text-align: center; }
+.modal-box h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 800; color: var(--red); margin: 10px 0 7px; }
+.modal-box p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.modal-count { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 800; color: var(--red); margin: 10px 0; }
+.modal-dismiss { background: var(--red); border: none; border-radius: 8px; padding: 10px 26px; color: white; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 10px; }
+
+.exam-footer { text-align: center; padding: 14px 20px; font-size: 11px; color: rgba(255,255,255,0.45); letter-spacing: 0.04em; }
+
+@media print {
+  .brand-header, .exam-footer, .flag-strip { display: none !important; }
+  .main-card { margin: 0; padding: 20px; border-radius: 0; box-shadow: none; }
+  #pw-screen, #cover-screen, #mcq-screen, #written-screen, #attempted-screen { display: none !important; }
+  #result-screen, #review-screen { display: block !important; }
+  .btn-print, .btn-back-result, .btn-primary, .btn-admin-reset { display: none; }
+  .review-card { break-inside: avoid; }
+}
+</style>
+</head>
+<body oncontextmenu="return false">
+
+<div class="flag-strip"></div>
+
+<div class="brand-header">
+  <div class="brand-logo-row">
+    <div class="brand-logo-circle">📚</div>
+    <div>
+      <div class="brand-name">HangOut Publications</div>
+      <div class="brand-tagline">UPSA · Academic Excellence</div>
+    </div>
+  </div>
+  <div class="exam-title-main">🇬🇭 Financial Accounting Exam 2025</div>
+  <div class="exam-subtitle">Paper 1 &amp; 2 · Objectives &amp; Theory</div>
+  <div class="pill-row">
+    <div class="pill">📋 SHS Standard</div>
+    <div class="pill gold">⏱ 90 Minutes</div>
+    <div class="pill">🇬🇭 GES Curriculum</div>
+  </div>
+</div>
+
+<div class="main-card">
+
+  <!-- PASSWORD -->
+  <div id="pw-screen">
+    <div class="pw-icon">🔒</div>
+    <div class="pw-title">Exam Access</div>
+    <div class="pw-sub">Enter the exam password provided by your teacher to unlock this examination.</div>
+    <div class="pw-error" id="pw-error">❌ Incorrect password. Please try again.</div>
+    <label class="form-label">Exam Password</label>
+    <input class="form-input" type="password" id="pw-input" placeholder="Enter password..."
+      autocomplete="off" onkeydown="if(event.key==='Enter')checkPW()">
+    <button class="btn-primary" onclick="checkPW()">Unlock Exam →</button>
+    <div class="quote-box">
+      <p>🦅 "Woforo dua pa a, na yepia wo."</p>
+      <span>Akan — When you climb a good tree, you are given a push.</span>
+    </div>
+    <div class="savage-box">
+      <div class="sb-label">🔥 Pre-Exam Reality Check</div>
+      <p>"Accounting is not hard — laziness is hard. The debits and credits don't care about your excuses. Either you balanced the books or you didn't. Time to find out."</p>
+      <span>— HangOut Publications · No excuses. No shortcuts.</span>
+    </div>
+  </div>
+
+  <!-- COVER -->
+  <div id="cover-screen">
+    <div class="info-grid">
+      <div class="info-box"><div class="info-box-val">90 min</div><div class="info-box-lbl">Duration</div></div>
+      <div class="info-box"><div class="info-box-val">100 mks</div><div class="info-box-lbl">Total Marks</div></div>
+      <div class="info-box"><div class="info-box-val">4 Sections</div><div class="info-box-lbl">Sections</div></div>
+      <div class="info-box"><div class="info-box-val">46 Items</div><div class="info-box-lbl">Questions</div></div>
+    </div>
+    <div style="font-size:13px;font-weight:600;color:var(--teal-dark);margin-bottom:6px">📌 Instructions</div>
+    <div class="instructions-box">
+      • Section A: 30 MCQs — one at a time, forward only<br>
+      • Section B: 10 True/False questions<br>
+      • Section C: 6 Short Answer questions<br>
+      • Section D: 2 Essay / Theory questions<br>
+      • Tab switching is recorded as a violation<br>
+      • 3 violations = automatic submission
+    </div>
+    <label class="form-label">Full Name</label>
+    <input class="form-input" type="text" id="inp-name" placeholder="e.g. Ama Asante" autocomplete="off">
+    <label class="form-label">Index / Student Number</label>
+    <input class="form-input" type="text" id="inp-index" placeholder="e.g. 02300015" autocomplete="off">
+    <label class="form-label">Class / Form</label>
+    <input class="form-input" type="text" id="inp-class" placeholder="e.g. SHS 2 Business" autocomplete="off">
+    <div class="savage-box" style="margin-bottom:14px">
+      <div class="sb-label">⚡ Last Warning</div>
+      <p>"Assets on the left, liabilities on the right — just like effort and results. You put nothing in, you get nothing out. The exam clock is ticking. What did you actually study?"</p>
+      <span>— HangOut Publications · Built different. Study different.</span>
+    </div>
+    <button class="btn-primary" onclick="startExam()">Begin Examination →</button>
+  </div>
+
+  <!-- MCQ -->
+  <div id="mcq-screen">
+    <div class="mcq-prog-row">
+      <span class="mcq-prog-lbl" id="mcq-prog-lbl">Question 1 of 30</span>
+      <span class="timer-pill" id="timerBadge">90:00</span>
+    </div>
+    <div class="mcq-bar-bg"><div class="mcq-bar-fill" id="mcq-bar" style="width:3.33%"></div></div>
+    <div class="section-tag-badge">📝 Section A — Multiple Choice</div>
+    <div class="q-num-tiny" id="mcq-q-num">QUESTION 1 OF 30 · 1 MARK</div>
+    <div class="q-text" id="mcq-q-text"></div>
+    <div class="options-list" id="mcq-opts"></div>
+    <div class="mcq-nav">
+      <button class="btn-skip" onclick="skipMCQ()">Skip →</button>
+      <button class="btn-next" id="btn-next" onclick="nextMCQ()" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- WRITTEN -->
+  <div id="written-screen">
+    <div class="written-timer-row">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:var(--teal-dark)">Written Sections</div>
+      <span class="timer-pill" id="timerBadge2">90:00</span>
+    </div>
+
+    <div class="section-hdr">
+      <div class="sh-tag">✔ Section B</div>
+      <div class="sh-title">True or False</div>
+      <div class="sh-meta">10 questions · 1 mark each · 10 marks total</div>
+    </div>
+    <div id="tf-container"></div>
+
+    <div class="section-hdr" style="margin-top:26px">
+      <div class="sh-tag">✏ Section C</div>
+      <div class="sh-title">Short Answer</div>
+      <div class="sh-meta">6 questions · 3 marks each · 18 marks total</div>
+    </div>
+    <div id="short-container"></div>
+
+    <div class="section-hdr" style="margin-top:26px">
+      <div class="sh-tag">📄 Section D</div>
+      <div class="sh-title">Essay / Theory</div>
+      <div class="sh-meta">2 questions · 21 marks each · Teacher-marked</div>
+    </div>
+    <div id="essay-container"></div>
+
+    <div class="submit-wrap">
+      <div class="viol-bar" id="viol-bar"></div>
+      <button class="btn-primary" onclick="submitExam()">Submit Examination ✓</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result-screen">
+    <div class="result-hero">
+      <div class="result-emoji" id="r-emoji">🎓</div>
+      <div class="result-title" id="r-title">Well Done!</div>
+      <div class="result-student" id="r-student"></div>
+      <div class="score-big" id="r-score">—</div>
+      <div class="score-sub">out of 40 (objective marks)</div>
+    </div>
+    <div class="breakdown-grid">
+      <div class="bk-item"><div class="bk-lbl">MCQ (30)</div><div class="bk-val" id="bk-mcq">—</div></div>
+      <div class="bk-item"><div class="bk-lbl">True/False (10)</div><div class="bk-val" id="bk-tf">—</div></div>
+      <div class="bk-item"><div class="bk-lbl">Short Answer</div><div class="bk-val" style="font-size:12px;color:var(--amber)">Teacher-marked</div></div>
+      <div class="bk-item"><div class="bk-lbl">Essay</div><div class="bk-val" style="font-size:12px;color:var(--amber)">Teacher-marked</div></div>
+      <div class="bk-item"><div class="bk-lbl">Violations</div><div class="bk-val" id="bk-viol" style="color:var(--red)">0</div></div>
+      <div class="bk-item"><div class="bk-lbl">Time Used</div><div class="bk-val" id="bk-time" style="color:var(--text-muted)">—</div></div>
+    </div>
+    <div class="motive-box">
+      <p id="r-motive-quote">🌟 "You came, you fought, you finished. Whatever the score — you showed up when it mattered. Now learn from every mistake and come back stronger."</p>
+      <span>— HangOut Publications © 2026</span>
+    </div>
+    <div class="quote-box">
+      <p>🦅 "Nyansa buo mmoden" — Wisdom overtakes speed.</p>
+      <span>Review your answers below and print for self-study. Keep pushing, champion!</span>
+    </div>
+    <button class="btn-primary" onclick="showReview()" style="margin-bottom:10px">📖 View Answers &amp; Review →</button>
+    <button class="btn-print" onclick="window.print()">🖨 Print Result Slip</button>
+  </div>
+
+  <!-- ANSWER REVIEW -->
+  <div id="review-screen">
+    <button class="btn-back-result" onclick="S('review-screen',0);S('result-screen',1)">← Back to Result</button>
+    <div class="review-intro">
+      <h2>📖 Answer Review</h2>
+      <p>Study every question carefully. Learn from your mistakes — this is how champions are built.</p>
+    </div>
+    <div class="review-section-hdr">
+      <div class="rsh-tag">📝 Section A</div>
+      <div class="rsh-title">Multiple Choice — Answer Key</div>
+    </div>
+    <div id="review-mcq"></div>
+    <div class="review-section-hdr">
+      <div class="rsh-tag">✔ Section B</div>
+      <div class="rsh-title">True or False — Answer Key</div>
+    </div>
+    <div id="review-tf"></div>
+    <div class="review-section-hdr">
+      <div class="rsh-tag">✏ Section C</div>
+      <div class="rsh-title">Short Answer — Model Answers</div>
+    </div>
+    <div id="review-short"></div>
+    <div class="review-section-hdr">
+      <div class="rsh-tag">📄 Section D</div>
+      <div class="rsh-title">Essay — Marking Guide</div>
+    </div>
+    <div id="review-essay"></div>
+    <div class="motive-box" style="margin-top:20px">
+      <p>🏆 "A mistake is only a mistake if you refuse to learn from it. Every wrong answer is a lesson. Master the lesson and the marks will follow."</p>
+      <span>— HangOut Publications · Study hard. Stay humble. Win big.</span>
+    </div>
+    <button class="btn-print" onclick="window.print()" style="margin-top:8px">🖨 Print Full Review</button>
+    <button class="btn-back-result" onclick="S('review-screen',0);S('result-screen',1)" style="margin-top:8px">← Back to Result</button>
+  </div>
+
+  <!-- ALREADY ATTEMPTED -->
+  <div id="attempted-screen">
+    <div class="attempted-icon">🔒</div>
+    <div class="attempted-title">Already Attempted</div>
+    <div class="attempted-sub">
+      You have already submitted this examination.<br>
+      Each student is allowed only <strong>one attempt</strong>.
+    </div>
+    <div class="quote-box">
+      <p>🦅 "Woforo dua pa a, na yepia wo."</p>
+      <span>Akan — When you climb a good tree, you are given a push.</span>
+    </div>
+    <div class="admin-reset-wrap">
+      <button class="btn-admin-reset" onclick="showAdminPW()">🔄 Admin Reset</button>
+      <div class="admin-pw-wrap" id="admin-pw-wrap">
+        <label class="form-label" style="margin-top:12px">Admin Password</label>
+        <input class="form-input" type="password" id="admin-pw-input" placeholder="Enter admin password..."
+          autocomplete="off" onkeydown="if(event.key==='Enter')doAdminReset()">
+        <div class="pw-error" id="admin-pw-error">❌ Wrong admin password.</div>
+        <button class="btn-primary" onclick="doAdminReset()">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main-card -->
+
+<div class="exam-footer">HangOut Publications · UPSA | Financial Accounting 2025 | 🇬🇭 Ghana SHS Standard</div>
+
+<!-- VIOLATION MODAL -->
+<div class="modal-ov" id="viol-modal">
+  <div class="modal-box">
+    <div style="font-size:38px">⚠️</div>
+    <h3>Integrity Violation</h3>
+    <p>You left the exam window. This action has been recorded.</p>
+    <div class="modal-count" id="viol-count">1 / 3</div>
+    <p>3 violations = <strong>automatic submission</strong></p>
+    <button class="modal-dismiss" onclick="dismissViol()">Return to Exam</button>
+  </div>
+</div>
+
+<script>
+// ─── CONFIG ──────────────────────────────────────────────────
+const EXAM_PW    = "Acct2025";
+const ADMIN_PW   = "HangOut@Admin";
+const ATTEMPT_KEY = "hangout_acct2025_attempted";
+
+// ─── ON LOAD: CHECK IF ALREADY ATTEMPTED ─────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  if (localStorage.getItem(ATTEMPT_KEY) === 'true') {
+    S('pw-screen', 0);
+    S('attempted-screen', 1);
+  }
+});
+
+// ─── QUESTIONS ───────────────────────────────────────────────
+const MCQ = [
+  // SHS 1 — Introduction to Accounting
+  {q:"Financial Accounting is primarily concerned with:",opts:["Recording financial transactions of a business","Manufacturing processes","Marketing products","Managing human resources"],ans:0},
+  {q:"Which of the following best describes the accounting equation?",opts:["Assets = Liabilities + Owner's Equity","Assets + Liabilities = Owner's Equity","Assets = Owner's Equity – Liabilities","Liabilities = Assets + Owner's Equity"],ans:0},
+  {q:"A liability is best defined as:",opts:["Resources owned by a business","Amounts owed by a business to outsiders","The owner's investment in the business","Revenue earned by the business"],ans:1},
+  {q:"Which of the following is an example of a fixed (non-current) asset?",opts:["Cash at bank","Trade debtors","Motor vehicle","Stock of goods"],ans:2},
+  {q:"The concept that requires a business to be treated as separate from its owner is called:",opts:["Going concern concept","Consistency concept","Business entity concept","Accruals concept"],ans:2},
+  {q:"The going concern concept assumes that:",opts:["A business will cease operations soon","A business will continue to operate for the foreseeable future","Assets must be recorded at market value","Revenue must be recorded when cash is received"],ans:1},
+
+  // SHS 1 — Books of Original Entry
+  {q:"The book of original entry used to record credit sales is the:",opts:["Cash book","Purchases journal","Sales journal","General journal"],ans:2},
+  {q:"Which journal is used to record the return of goods by customers?",opts:["Sales returns journal","Purchases returns journal","Cash book","General journal"],ans:0},
+  {q:"A petty cash book is used to record:",opts:["Large capital expenditures","Small everyday cash payments","Credit purchases","Bank transactions only"],ans:1},
+  {q:"The source document used for recording credit purchases is a:",opts:["Receipt","Invoice received","Debit note","Bank statement"],ans:1},
+  {q:"The cash book serves as both a book of original entry and a:",opts:["Nominal ledger account","Bank ledger account","Real ledger account","Personal ledger account"],ans:1},
+
+  // SHS 1 — Ledger Accounts
+  {q:"The double entry principle states that every transaction affects at least:",opts:["One account","Two accounts","Three accounts","Four accounts"],ans:1},
+  {q:"When a business purchases goods on credit, the correct double entry is:",opts:["Debit Purchases, Credit Cash","Debit Purchases, Credit Creditor","Debit Creditor, Credit Purchases","Debit Cash, Credit Purchases"],ans:1},
+  {q:"A debtor is a person who:",opts:["Owes money to the business","Is owed money by the business","Supplies goods to the business","Manages the business"],ans:0},
+  {q:"Which of the following accounts would appear in the nominal (general) ledger?",opts:["Debtors account","Creditors account","Rent expense account","Capital account"],ans:2},
+  {q:"The balance on a sales account is normally a:",opts:["Debit balance","Credit balance","Nil balance","Contra balance"],ans:1},
+
+  // SHS 1 — Trial Balance
+  {q:"A trial balance is prepared to:",opts:["Show the profit of a business","Check the arithmetic accuracy of ledger entries","Calculate the value of assets","Record all transactions"],ans:1},
+  {q:"Which of the following errors would NOT be detected by a trial balance?",opts:["Error of transposition","Error of omission","Error of commission","Casting error"],ans:1},
+  {q:"If total debits equal total credits in a trial balance, it means:",opts:["The accounts are definitely correct","The arithmetic of the double entry is likely correct","There are no errors of any kind","The business has made a profit"],ans:1},
+  {q:"An error of principle occurs when:",opts:["A transaction is recorded in the wrong class of account","A transaction is omitted entirely","The wrong amount is entered on both sides","A transaction is recorded twice"],ans:0},
+
+  // SHS 1–2 — Bank Reconciliation
+  {q:"Bank reconciliation is prepared to:",opts:["Calculate the bank loan balance","Reconcile the cash book balance with the bank statement balance","Record new bank transactions","Correct errors in the sales ledger"],ans:1},
+  {q:"An unpresented cheque is one that has been:",opts:["Issued by the business but not yet presented to the bank","Received by the business but not deposited","Cancelled by the bank","Returned due to insufficient funds"],ans:0},
+  {q:"Outstanding lodgements (deposits in transit) are amounts:",opts:["Paid into the bank but not yet on the bank statement","On the bank statement but not in the cash book","Debited by the bank without notice","Credited in the cash book in error"],ans:0},
+  {q:"A bank overdraft means:",opts:["The business has excess funds in the bank","The business owes money to the bank","The business has received a loan","The bank has made an error"],ans:1},
+
+  // SHS 2 — Final Accounts (Sole Trader)
+  {q:"The Trading Account is prepared primarily to determine:",opts:["Net profit","Gross profit","Owner's equity","Total assets"],ans:1},
+  {q:"Gross profit is calculated as:",opts:["Net Sales – Cost of Goods Sold","Net Sales – All Expenses","Net Sales – Purchases","Revenue – Net Profit"],ans:0},
+  {q:"Which of the following would appear in the Profit and Loss Account?",opts:["Cost of goods sold","Closing stock","Rent expense","Motor vehicle"],ans:2},
+  {q:"The balance sheet shows:",opts:["Revenue and expenses for a period","Assets, liabilities and owner's equity at a specific date","The flow of cash in and out of a business","The gross profit of the business"],ans:1},
+  {q:"Closing stock is shown in the Trading Account as a:",opts:["Debit entry only","Credit entry and on the balance sheet as a current asset","Debit entry and as a fixed asset","Credit entry only in the P&L account"],ans:1},
+  {q:"Depreciation is best described as:",opts:["The loss on sale of an asset","The allocation of cost of a fixed asset over its useful life","The market value of an asset","The maintenance cost of an asset"],ans:1},
+];
+
+const TF = [
+  {q:"The accounting equation must always remain in balance after every transaction.",ans:true},
+  {q:"The sales journal is used to record cash sales only.",ans:false},
+  {q:"A credit balance in a personal account means the account holder owes money to the business.",ans:false},
+  {q:"A trial balance that balances proves there are absolutely no errors in the accounts.",ans:false},
+  {q:"Unpresented cheques cause the cash book balance to be higher than the bank statement balance.",ans:true},
+  {q:"Gross profit is calculated by subtracting all business expenses from net sales.",ans:false},
+  {q:"The balance sheet is also known as the Statement of Financial Position.",ans:true},
+  {q:"Depreciation reduces the book value of a fixed asset over time.",ans:true},
+  {q:"A debtor is someone who owes money to the business.",ans:true},
+  {q:"The going concern concept means a business must record assets at their selling price.",ans:false},
+];
+
+const SHORT_QS = [
+  "State the accounting equation and explain each component with an example.",
+  "Explain TWO differences between a Sales Journal and a Cash Book.",
+  "What is a Trial Balance? State TWO errors that are NOT revealed by a trial balance.",
+  "Define 'bank reconciliation' and state TWO reasons why the cash book balance may differ from the bank statement balance.",
+  "Distinguish between 'gross profit' and 'net profit' and state where each appears in the final accounts.",
+  "Define 'depreciation' and state TWO methods used to calculate it.",
+];
+
+const ESSAY_QS = [
+  "(a) Explain the concept of double entry bookkeeping and state its importance to a business. (5 marks)\n(b) The following transactions took place for Kwame Traders in January 2025:\n   i. Started business with GH₵5,000 cash\n   ii. Purchased goods on credit from Asante Suppliers GH₵2,000\n   iii. Sold goods for cash GH₵1,500\n   iv. Paid rent GH₵300 by cash\n   v. Returned goods worth GH₵200 to Asante Suppliers\nRecord the above transactions in the relevant ledger accounts and extract a Trial Balance. (16 marks)",
+  "(a) Explain THREE accounting concepts that guide the preparation of final accounts. (6 marks)\n(b) From the following information, prepare a Trading and Profit & Loss Account for Adwoa Enterprises for the year ended 31 December 2024, and a Balance Sheet as at that date. (15 marks)\n   Opening Stock: GH₵3,000 | Purchases: GH₵18,000 | Sales: GH₵28,000\n   Closing Stock: GH₵4,000 | Wages: GH₵2,500 | Rent: GH₵1,200\n   Motor Vehicle: GH₵10,000 | Debtors: GH₵2,800 | Cash: GH₵1,500\n   Capital: GH₵15,000 | Creditors: GH₵3,000 | Bank Loan: GH₵5,000",
+];
+
+// ─── STATE ───────────────────────────────────────────────────
+let sName='', sIndex='', sClass='';
+let violations=0, submitted=false;
+let timerInt=null, timeLeft=90*60, t0=null;
+let curQ=0;
+let mcqAns=new Array(MCQ.length).fill(null);
+let tfAns=new Array(TF.length).fill(null);
+let shuffled=[];
+
+// ─── PASSWORD ────────────────────────────────────────────────
+function checkPW(){
+  const v=document.getElementById('pw-input').value;
+  if(v===EXAM_PW){ S('pw-screen',0); S('cover-screen',1); }
+  else { document.getElementById('pw-error').style.display='block'; document.getElementById('pw-input').value=''; }
+}
+
+// ─── START ───────────────────────────────────────────────────
+function startExam(){
+  sName=document.getElementById('inp-name').value.trim();
+  sIndex=document.getElementById('inp-index').value.trim();
+  sClass=document.getElementById('inp-class').value.trim();
+  if(!sName||!sIndex){alert('Please enter your full name and index number.');return;}
+  shuffled=MCQ.map(m=>shuffleQ(m.opts,m.ans));
+  S('cover-screen',0); S('mcq-screen',1);
+  renderQ(0); startTimer(); t0=Date.now();
+  try{document.documentElement.requestFullscreen?.();}catch(e){}
+}
+
+function shuffleQ(opts,correct){
+  const a=opts.map((o,i)=>({o,i}));
+  for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]];}
+  return{opts:a.map(x=>x.o),correct:a.findIndex(x=>x.i===correct)};
+}
+
+// ─── RENDER MCQ ───────────────────────────────────────────────
+function renderQ(idx){
+  const item=shuffled[idx];
+  document.getElementById('mcq-q-num').textContent=`QUESTION ${idx+1} OF ${MCQ.length} · 1 MARK`;
+  document.getElementById('mcq-prog-lbl').textContent=`Question ${idx+1} of ${MCQ.length}`;
+  document.getElementById('mcq-bar').style.width=((idx+1)/MCQ.length*100)+'%';
+  document.getElementById('mcq-q-text').textContent=`${idx+1}. ${MCQ[idx].q}`;
+  const c=document.getElementById('mcq-opts');
+  c.innerHTML='';
+  item.opts.forEach((opt,j)=>{
+    const b=document.createElement('button');
+    b.className='opt-btn'+(mcqAns[idx]?.chosen===j?' selected':'');
+    b.innerHTML=`<span class="opt-letter">${'ABCD'[j]}</span><span>${opt}</span>`;
+    b.onclick=()=>{
+      mcqAns[idx]={chosen:j,correct:item.correct};
+      document.querySelectorAll('.opt-btn').forEach(x=>x.classList.remove('selected'));
+      b.classList.add('selected');
+      document.getElementById('btn-next').disabled=false;
+    };
+    c.appendChild(b);
+  });
+  const nb=document.getElementById('btn-next');
+  nb.disabled=(mcqAns[idx]===null);
+  nb.textContent=idx===MCQ.length-1?'Finish MCQ →':'Next →';
+}
+
+function nextMCQ(){ if(curQ<MCQ.length-1){curQ++;renderQ(curQ);}else finishMCQ(); }
+function skipMCQ(){ if(curQ<MCQ.length-1){curQ++;renderQ(curQ);}else finishMCQ(); }
+
+function finishMCQ(){
+  S('mcq-screen',0); S('written-screen',1);
+  buildTF(); buildShort(); buildEssay(); syncT2();
+}
+
+// ─── BUILD WRITTEN ────────────────────────────────────────────
+function buildTF(){
+  const c=document.getElementById('tf-container');
+  TF.forEach((item,i)=>{
+    const d=document.createElement('div');
+    d.className='q-card';
+    d.innerHTML=`<div class="q-num-tiny">T/F ${i+1} OF ${TF.length} · 1 MARK</div>
+      <div class="q-text" style="margin-bottom:0">${i+1}. ${item.q}</div>
+      <div class="tf-options">
+        <div class="tf-btn" id="tT${i}" onclick="sTF(${i},true,${item.ans})">✔ TRUE</div>
+        <div class="tf-btn" id="tF${i}" onclick="sTF(${i},false,${item.ans})">✘ FALSE</div>
+      </div>`;
+    c.appendChild(d);
+  });
+}
+
+function sTF(i,v,correct){
+  tfAns[i]={chosen:v,correct};
+  document.getElementById('tT'+i).className='tf-btn'+(v?' sel-true':'');
+  document.getElementById('tF'+i).className='tf-btn'+(!v?' sel-false':'');
+}
+
+function buildShort(){
+  const c=document.getElementById('short-container');
+  SHORT_QS.forEach((q,i)=>{
+    const d=document.createElement('div');
+    d.className='q-card';
+    d.innerHTML=`<div class="q-num-tiny">SHORT ANSWER ${i+1} OF ${SHORT_QS.length} · 3 MARKS</div>
+      <div class="q-text" style="margin-bottom:0">${i+1}. ${q}</div>
+      <textarea class="written-input short" id="sa${i}" placeholder="Write your answer here..."></textarea>`;
+    c.appendChild(d);
+  });
+}
+
+function buildEssay(){
+  const c=document.getElementById('essay-container');
+  ESSAY_QS.forEach((q,i)=>{
+    const d=document.createElement('div');
+    d.className='q-card';
+    d.innerHTML=`<div class="q-num-tiny">ESSAY ${i+1} OF ${ESSAY_QS.length} · 21 MARKS</div>
+      <div class="q-text" style="margin-bottom:0">${i+1}. ${q.replace(/\n/g,'<br>')}</div>
+      <textarea class="written-input essay" id="es${i}" placeholder="Write your full answer here..." oninput="wc(${i})"></textarea>
+      <div class="word-count" id="wc${i}">0 words</div>`;
+    c.appendChild(d);
+  });
+}
+
+function wc(i){
+  const v=document.getElementById('es'+i).value.trim();
+  const n=v?v.split(/\s+/).length:0;
+  document.getElementById('wc'+i).textContent=`${n} word${n!==1?'s':''}`;
+}
+
+// ─── TIMER ───────────────────────────────────────────────────
+function startTimer(){
+  timerInt=setInterval(()=>{
+    timeLeft--;
+    const m=String(Math.floor(timeLeft/60)).padStart(2,'0');
+    const s=String(timeLeft%60).padStart(2,'0');
+    const txt=`${m}:${s}`;
+    const cls=timeLeft<=60?'timer-pill danger':timeLeft<=300?'timer-pill warn':'timer-pill';
+    ['timerBadge','timerBadge2'].forEach(id=>{
+      const el=document.getElementById(id);
+      if(el){el.textContent=txt;el.className=cls;}
+    });
+    if(timeLeft<=0){clearInterval(timerInt);submitExam(true);}
+  },1000);
+}
+
+function syncT2(){
+  const m=String(Math.floor(timeLeft/60)).padStart(2,'0');
+  const s=String(timeLeft%60).padStart(2,'0');
+  const el=document.getElementById('timerBadge2');
+  if(el)el.textContent=`${m}:${s}`;
+}
+
+// ─── VIOLATIONS ──────────────────────────────────────────────
+document.addEventListener('visibilitychange',()=>{
+  const inExam=!submitted&&(
+    document.getElementById('mcq-screen').style.display==='block'||
+    document.getElementById('written-screen').style.display==='block'
+  );
+  if(document.hidden&&inExam)trigViol();
+});
+
+function trigViol(){
+  violations++;
+  document.getElementById('viol-count').textContent=`${violations} / 3`;
+  document.getElementById('viol-modal').style.display='flex';
+  const b=document.getElementById('viol-bar');
+  b.style.display='block';
+  b.textContent=`⚠ ${violations} violation(s). ${violations>=3?'Exam auto-submitted.':3-violations+' remaining.'}`;
+  if(violations>=3){dismissViol();submitExam(true);}
+}
+
+function dismissViol(){document.getElementById('viol-modal').style.display='none';}
+
+// ─── SUBMIT ───────────────────────────────────────────────────
+function submitExam(auto=false){
+  if(submitted)return;
+  if(!auto&&!confirm('Submit your examination? This cannot be undone.'))return;
+  submitted=true; clearInterval(timerInt);
+  localStorage.setItem(ATTEMPT_KEY,'true');
+  let ms=0,ts=0;
+  mcqAns.forEach(a=>{if(a&&a.chosen===a.correct)ms++;});
+  tfAns.forEach(a=>{if(a&&a.chosen===a.correct)ts++;});
+  const el=Math.floor((Date.now()-t0)/1000);
+  const em=Math.floor(el/60),es=el%60;
+  const total=ms+ts, pass=(total/40)>=0.5;
+  ['mcq-screen','written-screen'].forEach(id=>S(id,0));
+  S('result-screen',1);
+  document.getElementById('r-emoji').textContent=pass?'🎓':'📚';
+  document.getElementById('r-title').textContent=pass?'Excellent Work!':'Keep Studying!';
+  document.getElementById('r-title').style.color=pass?'var(--green-ok)':'var(--red)';
+  document.getElementById('r-student').textContent=`${sName} · ${sIndex} · ${sClass}`;
+  document.getElementById('r-score').textContent=`${total}/40`;
+  document.getElementById('bk-mcq').textContent=`${ms}/30`;
+  document.getElementById('bk-tf').textContent=`${ts}/10`;
+  document.getElementById('bk-viol').textContent=violations;
+  document.getElementById('bk-time').textContent=`${em}m ${es}s`;
+  try{document.exitFullscreen?.();}catch(e){}
+}
+
+// ─── MODEL ANSWERS ────────────────────────────────────────────
+const SHORT_ANSWERS = [
+  "The Accounting Equation is: Assets = Liabilities + Owner's Equity.\nAssets are resources owned by the business (e.g. cash, motor vehicle). Liabilities are amounts owed to outsiders (e.g. bank loan, creditors). Owner's Equity (Capital) is the owner's investment/stake in the business. The equation must always balance after every transaction.",
+  "Sales Journal: (1) Records credit sales only — cash sales are not entered here. (2) The source document is a sales invoice sent to the customer.\nCash Book: (1) Records both cash receipts and payments, including cash sales. (2) Acts as both a book of original entry and a ledger account for cash and bank.",
+  "A Trial Balance is a list of all ledger account balances at a given date, showing debit and credit balances, used to check arithmetic accuracy of double entry.\nTwo errors NOT revealed: (1) Error of omission — a transaction completely left out of the books. (2) Error of commission — a transaction posted to the correct type of account but the wrong person's account (e.g. Kofi's account instead of Kojo's).",
+  "Bank Reconciliation is the process of comparing and explaining the difference between the cash book balance and the bank statement balance.\nTwo reasons for difference: (1) Unpresented cheques — cheques written in the cash book but not yet cleared by the bank. (2) Outstanding lodgements — deposits recorded in the cash book but not yet reflected on the bank statement.",
+  "Gross Profit is the profit made from buying and selling goods before deducting operating expenses. It appears in the Trading Account.\nNet Profit is gross profit minus all operating expenses (e.g. rent, wages, depreciation). It appears in the Profit and Loss Account.",
+  "Depreciation is the systematic allocation of the cost of a fixed (non-current) asset over its useful economic life.\nTwo methods: (1) Straight Line Method — equal amount depreciated each year (Cost − Residual Value ÷ Useful Life). (2) Reducing Balance Method — a fixed percentage applied to the reducing book value each year.",
+];
+
+const ESSAY_ANSWERS = [
+  `(a) Double Entry Bookkeeping is a system where every financial transaction affects at least two accounts — one account is debited and another is credited by the same amount. Importance: ensures the accounting equation remains balanced; helps detect errors; provides a complete record of all transactions; makes it easier to prepare final accounts accurately.
+
+(b) Ledger Accounts:
+Cash Account: Dr 5,000 (Capital); Dr 1,500 (Sales); Cr 300 (Rent); Balance c/d Dr 6,200
+Capital Account: Cr 5,000 (Cash)
+Purchases Account: Dr 2,000 (Asante Suppliers)
+Asante Suppliers Account: Cr 2,000 (Purchases); Dr 200 (Returns Outwards); Balance Cr 1,800
+Sales Account: Cr 1,500 (Cash)
+Rent Account: Dr 300 (Cash)
+Returns Outwards Account: Cr 200 (Asante Suppliers)
+
+Trial Balance:
+Dr side: Cash 6,200 | Purchases 2,000 | Rent 300 | Total Dr: 8,500
+Cr side: Capital 5,000 | Asante Suppliers 1,800 | Sales 1,500 | Returns Outwards 200 | Total Cr: 8,500 ✔`,
+
+  `(a) Three accounting concepts:
+1. Business Entity Concept — the business is treated as separate from its owner. Only business transactions are recorded.
+2. Going Concern Concept — assumes the business will continue to operate for the foreseeable future; assets are not valued at liquidation price.
+3. Accruals (Matching) Concept — revenues and expenses are recorded in the period they are earned/incurred, not when cash is received/paid.
+
+(b) Trading and Profit & Loss Account for Adwoa Enterprises — Year ended 31 Dec 2024:
+Sales: 28,000
+Less Cost of Goods Sold: Opening Stock 3,000 + Purchases 18,000 − Closing Stock 4,000 = 17,000
+Gross Profit: 11,000
+Less Expenses: Wages 2,500 + Rent 1,200 = 3,700
+Net Profit: 7,300
+
+Balance Sheet as at 31 Dec 2024:
+Fixed Assets: Motor Vehicle 10,000
+Current Assets: Closing Stock 4,000 + Debtors 2,800 + Cash 1,500 = 8,300
+Total Assets: 18,300
+Capital: 15,000 + Net Profit 7,300 = 22,300... (adjusted for liabilities)
+Current Liabilities: Creditors 3,000
+Long-term Liabilities: Bank Loan 5,000
+Total Capital & Liabilities: 18,300 ✔`,
+];
+
+// ─── SHOW REVIEW ─────────────────────────────────────────────
+function showReview(){
+  S('result-screen',0); S('review-screen',1);
+  buildReviewMCQ();
+  buildReviewTF();
+  buildReviewShort();
+  buildReviewEssay();
+  window.scrollTo(0,0);
+}
+
+function buildReviewMCQ(){
+  const c=document.getElementById('review-mcq');
+  if(c.innerHTML!=='')return;
+  MCQ.forEach((item,i)=>{
+    const ans=mcqAns[i];
+    const shuffItem=shuffled[i];
+    let status='skipped';
+    if(ans!==null) status=ans.chosen===ans.correct?'correct':'wrong';
+    const d=document.createElement('div');
+    d.className=`review-card ${status}`;
+    const verdictCls=status==='correct'?'verdict-correct':status==='wrong'?'verdict-wrong':'verdict-skipped';
+    const verdictTxt=status==='correct'?'✔ Correct':status==='wrong'?'✘ Wrong':'— Skipped';
+    let optsHtml='';
+    shuffItem.opts.forEach((opt,j)=>{
+      let cls='neutral';
+      if(j===shuffItem.correct) cls='correct-ans';
+      else if(ans&&j===ans.chosen&&ans.chosen!==ans.correct) cls='wrong-ans';
+      optsHtml+=`<div class="review-opt ${cls}"><span class="review-opt-letter">${'ABCD'[j]}</span><span>${opt}${j===shuffItem.correct?' ✔ Correct Answer':''}</span></div>`;
+    });
+    d.innerHTML=`
+      <div class="review-q-label">Q${i+1} · MCQ · 1 Mark</div>
+      <div class="review-verdict ${verdictCls}">${verdictTxt}</div>
+      <div class="review-q-text">${item.q}</div>
+      <div class="review-answer-row">${optsHtml}</div>`;
+    c.appendChild(d);
+  });
+}
+
+function buildReviewTF(){
+  const c=document.getElementById('review-tf');
+  if(c.innerHTML!=='')return;
+  TF.forEach((item,i)=>{
+    const ans=tfAns[i];
+    let status='skipped';
+    if(ans!==null) status=ans.chosen===ans.correct?'correct':'wrong';
+    const d=document.createElement('div');
+    d.className=`review-card ${status}`;
+    const verdictCls=status==='correct'?'verdict-correct':status==='wrong'?'verdict-wrong':'verdict-skipped';
+    const verdictTxt=status==='correct'?'✔ Correct':status==='wrong'?'✘ Wrong':'— Not Answered';
+    const studentAns=ans===null?'Not answered':ans.chosen?'TRUE':'FALSE';
+    d.innerHTML=`
+      <div class="review-q-label">T/F ${i+1} · 1 Mark</div>
+      <div class="review-verdict ${verdictCls}">${verdictTxt}</div>
+      <div class="review-q-text">${item.q}</div>
+      <div class="tf-review-row">
+        <div class="tf-review-chip ${item.ans?'correct-ans':'neutral'}">✔ TRUE${item.ans?' — Correct Answer':''}</div>
+        <div class="tf-review-chip ${!item.ans?'correct-ans':'neutral'}">✘ FALSE${!item.ans?' — Correct Answer':''}</div>
+      </div>
+      ${ans!==null&&ans.chosen!==ans.correct?`<div style="font-size:12px;color:var(--red);margin-top:8px;font-weight:600">Your answer: ${studentAns} ✘</div>`:''}`;
+    c.appendChild(d);
+  });
+}
+
+function buildReviewShort(){
+  const c=document.getElementById('review-short');
+  if(c.innerHTML!=='')return;
+  SHORT_QS.forEach((q,i)=>{
+    const studentAns=(document.getElementById('sa'+i)?.value||'').trim();
+    const d=document.createElement('div');
+    d.className='review-card';
+    d.innerHTML=`
+      <div class="review-q-label">Short Answer ${i+1} · 3 Marks · Teacher-marked</div>
+      <div class="review-q-text">${q}</div>
+      ${studentAns?`<div class="sa-review-box"><div class="sa-label">Your Answer</div>${studentAns}</div>`:'<div class="sa-review-box" style="color:var(--amber)"><div class="sa-label">Your Answer</div>Not answered.</div>'}
+      <div class="sa-review-box" style="border-color:var(--green-ok);background:#F0FBF4;margin-top:8px">
+        <div class="sa-label" style="color:var(--green-ok)">✔ Model Answer</div>
+        ${SHORT_ANSWERS[i].replace(/\n/g,'<br>')}
+      </div>`;
+    c.appendChild(d);
+  });
+}
+
+function buildReviewEssay(){
+  const c=document.getElementById('review-essay');
+  if(c.innerHTML!=='')return;
+  ESSAY_QS.forEach((q,i)=>{
+    const studentAns=(document.getElementById('es'+i)?.value||'').trim();
+    const d=document.createElement('div');
+    d.className='review-card';
+    d.innerHTML=`
+      <div class="review-q-label">Essay ${i+1} · 21 Marks · Teacher-marked</div>
+      <div class="review-q-text">${q.replace(/\n/g,'<br>')}</div>
+      ${studentAns?`<div class="sa-review-box"><div class="sa-label">Your Answer</div>${studentAns.replace(/\n/g,'<br>')}</div>`:'<div class="sa-review-box" style="color:var(--amber)"><div class="sa-label">Your Answer</div>Not answered.</div>'}
+      <div class="sa-review-box" style="border-color:var(--green-ok);background:#F0FBF4;margin-top:8px">
+        <div class="sa-label" style="color:var(--green-ok)">✔ Marking Guide / Model Answer</div>
+        ${ESSAY_ANSWERS[i].replace(/\n/g,'<br>')}
+      </div>`;
+    c.appendChild(d);
+  });
+}
+
+// ─── ADMIN RESET ─────────────────────────────────────────────
+function showAdminPW(){
+  const w=document.getElementById('admin-pw-wrap');
+  w.style.display=w.style.display==='block'?'none':'block';
+}
+
+function doAdminReset(){
+  const v=document.getElementById('admin-pw-input').value;
+  if(v===ADMIN_PW){
+    localStorage.removeItem(ATTEMPT_KEY);
+    S('attempted-screen',0); S('pw-screen',1);
+    document.getElementById('admin-pw-input').value='';
+    document.getElementById('admin-pw-wrap').style.display='none';
+    document.getElementById('admin-pw-error').style.display='none';
+  } else {
+    document.getElementById('admin-pw-error').style.display='block';
+    document.getElementById('admin-pw-input').value='';
+  }
+}
+
+// ─── UTIL ─────────────────────────────────────────────────────
+function S(id,v){document.getElementById(id).style.display=v?'block':'none';}
+
+// ─── SECURITY ────────────────────────────────────────────────
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey&&'cvusap'.includes(e.key.toLowerCase()))e.preventDefault();
+  if(e.key==='F12')e.preventDefault();
+  if(e.ctrlKey&&e.shiftKey&&'ijc'.includes(e.key.toLowerCase()))e.preventDefault();
+  if(e.key==='PrintScreen')e.preventDefault();
+});
+</script>
+</body>
+</html>

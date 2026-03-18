@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Economics Exam | SHS 2 | HangOut Publications</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal-dark: #0D3B3E;
+  --teal-mid:  #145C60;
+  --teal-light:#1A7A7F;
+  --gold:      #C9A233;
+  --gold-light:#F0C84A;
+  --amber:     #E8A020;
+  --white:     #FFFFFF;
+  --off-white: #F7F4EE;
+  --card-bg:   #FFFFFF;
+  --text-dark: #1A1A1A;
+  --text-mid:  #444444;
+  --text-muted:#777777;
+  --red:       #C0392B;
+  --green-ok:  #1A7A4A;
+  --border:    #E0D8C8;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: linear-gradient(160deg, var(--teal-dark) 0%, var(--teal-mid) 40%, #1A5C30 100%);
+  min-height: 100vh;
+  color: var(--text-dark);
+  user-select: none;
+  -webkit-user-select: none;
+  overflow-x: hidden;
+}
+
+.flag-strip {
+  height: 7px;
+  background: linear-gradient(90deg,
+    #006B3F 0%, #006B3F 20%,
+    #FCD116 20%, #FCD116 40%,
+    #EF3340 40%, #EF3340 60%,
+    #000000 60%, #000000 80%,
+    #006B3F 80% 100%);
+}
+
+.brand-header {
+  text-align: center;
+  padding: 24px 20px 14px;
+}
+
+.brand-logo-row {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  margin-bottom: 8px;
+}
+
+.brand-logo-circle {
+  width: 50px; height: 50px;
+  background: linear-gradient(135deg, #C9A233, #8B6E1A);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+}
+
+.brand-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800; font-size: 19px;
+  color: var(--white);
+}
+
+.brand-tagline {
+  font-size: 10px;
+  color: var(--gold-light);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.exam-title-main {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: clamp(19px, 5vw, 28px);
+  color: var(--white);
+  margin: 10px 0 4px;
+}
+
+.exam-subtitle {
+  font-size: 13px;
+  color: rgba(255,255,255,0.72);
+  margin-bottom: 14px;
+}
+
+.pill-row {
+  display: flex; align-items: center; justify-content: center;
+  flex-wrap: wrap; gap: 7px;
+}
+
+.pill {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 20px;
+  padding: 4px 13px;
+  font-size: 11px; font-weight: 600;
+  color: var(--white);
+}
+
+.pill.gold {
+  background: rgba(201,162,51,0.22);
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+/* ─── MAIN CARD ─── */
+.main-card {
+  background: var(--card-bg);
+  border-radius: 20px 20px 0 0;
+  margin: 18px 10px 0;
+  padding: 26px 18px 44px;
+  min-height: calc(100vh - 210px);
+  box-shadow: 0 -4px 32px rgba(0,0,0,0.2);
+}
+
+/* ─── SHARED FORM STYLES ─── */
+.form-label {
+  display: block;
+  font-size: 11px; font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 5px;
+}
+
+.form-input {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  color: var(--text-dark);
+  background: var(--off-white);
+  outline: none;
+  transition: border-color 0.2s;
+  margin-bottom: 13px;
+  user-select: text; -webkit-user-select: text;
+}
+
+.form-input:focus { border-color: var(--teal-light); }
+
+.btn-primary {
+  width: 100%;
+  background: linear-gradient(135deg, var(--teal-mid), var(--teal-dark));
+  border: none; border-radius: 12px;
+  padding: 14px;
+  color: var(--white);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700; font-size: 15px;
+  cursor: pointer; letter-spacing: 0.04em;
+  transition: opacity 0.2s, transform 0.1s;
+  margin-top: 2px;
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+
+/* ─── PASSWORD SCREEN ─── */
+#pw-screen { display: block; }
+
+.pw-icon { text-align: center; font-size: 50px; margin-bottom: 14px; }
+
+.pw-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 21px; font-weight: 800;
+  text-align: center; color: var(--teal-dark);
+  margin-bottom: 5px;
+}
+
+.pw-sub {
+  text-align: center; font-size: 13px;
+  color: var(--text-muted); margin-bottom: 22px;
+}
+
+.pw-error {
+  background: #FEE; border: 1px solid #F5C6C6;
+  border-radius: 8px; padding: 10px 14px;
+  font-size: 13px; color: var(--red);
+  margin-bottom: 12px; display: none;
+}
+
+.quote-box {
+  background: #FFF8E8;
+  border: 1px solid var(--gold);
+  border-radius: 12px; padding: 14px;
+  text-align: center; margin-top: 18px;
+}
+.quote-box p { font-size: 13px; color: var(--teal-dark); font-style: italic; line-height: 1.5; }
+.quote-box span { font-size: 11px; color: var(--amber); font-weight: 700; }
+
+/* ─── COVER SCREEN ─── */
+#cover-screen { display: none; }
+
+.info-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 9px; margin-bottom: 18px;
+}
+
+.info-box {
+  background: var(--off-white);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 11px;
+  text-align: center;
+}
+.info-box-val {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700; font-size: 15px;
+  color: var(--teal-dark);
+}
+.info-box-lbl { font-size: 11px; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; }
+
+.instructions-box {
+  font-size: 13px; color: var(--text-muted); line-height: 1.75;
+  background: var(--off-white); border-radius: 10px;
+  padding: 13px; margin-bottom: 18px;
+}
+
+/* ─── MCQ SCREEN ─── */
+#mcq-screen { display: none; }
+
+.mcq-prog-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 6px;
+}
+
+.mcq-prog-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; font-weight: 600; color: var(--teal-mid);
+}
+
+.timer-pill {
+  background: var(--teal-dark); color: var(--gold-light);
+  border-radius: 16px; padding: 4px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px; font-weight: 600;
+}
+.timer-pill.warn { background: #8B4000; color: #FFAA44; }
+.timer-pill.danger { background: var(--red); color: white; animation: blink 1s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+.mcq-bar-bg { height: 6px; background: #E0E0E0; border-radius: 6px; overflow: hidden; margin-bottom: 18px; }
+.mcq-bar-fill { height: 100%; background: linear-gradient(90deg, var(--teal-light), var(--gold)); border-radius: 6px; transition: width 0.4s ease; }
+
+.section-tag-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(20,92,96,0.1);
+  border: 1px solid rgba(20,92,96,0.2);
+  border-radius: 6px; padding: 4px 10px;
+  font-size: 11px; font-weight: 700;
+  color: var(--teal-mid);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.q-num-tiny {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; color: var(--text-muted); margin-bottom: 7px;
+}
+
+.q-text {
+  font-size: 15px; font-weight: 600;
+  line-height: 1.6; color: var(--text-dark);
+  margin-bottom: 18px;
+}
+
+.options-list { display: flex; flex-direction: column; gap: 9px; }
+
+.opt-btn {
+  display: flex; align-items: flex-start; gap: 11px;
+  background: var(--off-white);
+  border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 13px 15px;
+  cursor: pointer; font-size: 14px;
+  line-height: 1.45; color: var(--text-dark);
+  transition: all 0.15s; text-align: left;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  width: 100%;
+}
+.opt-btn:hover { border-color: var(--teal-light); background: #EEF8F8; }
+.opt-btn.selected { border-color: var(--teal-mid); background: #D4EEEF; color: var(--teal-dark); font-weight: 600; }
+
+.opt-letter {
+  flex-shrink: 0;
+  width: 25px; height: 25px;
+  background: white; border: 1.5px solid var(--border);
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
+  color: var(--text-muted); transition: all 0.15s;
+}
+.opt-btn.selected .opt-letter { background: var(--teal-mid); border-color: var(--teal-mid); color: white; }
+
+.mcq-nav {
+  margin-top: 22px;
+  display: flex; align-items: center; justify-content: flex-end; gap: 4px;
+}
+
+.btn-skip {
+  background: none; border: none;
+  font-size: 12px; color: var(--text-muted);
+  cursor: pointer; padding: 12px 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  text-decoration: underline;
+}
+
+.btn-next {
+  background: linear-gradient(135deg, var(--teal-mid), var(--teal-dark));
+  border: none; border-radius: 10px;
+  padding: 12px 28px;
+  color: white;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700; font-size: 14px;
+  cursor: pointer; letter-spacing: 0.04em;
+  transition: opacity 0.2s;
+}
+.btn-next:disabled { opacity: 0.38; cursor: not-allowed; }
+.btn-next:not(:disabled):hover { opacity: 0.87; }
+
+/* ─── WRITTEN SCREEN ─── */
+#written-screen { display: none; }
+
+.written-timer-row {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 18px;
+}
+
+.section-hdr {
+  background: linear-gradient(135deg, var(--teal-dark), var(--teal-mid));
+  border-radius: 12px; padding: 14px 16px; margin-bottom: 16px;
+}
+.section-hdr .sh-tag { font-size: 10px; font-weight: 700; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px; }
+.section-hdr .sh-title { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 800; color: white; margin-bottom: 1px; }
+.section-hdr .sh-meta { font-size: 12px; color: rgba(255,255,255,0.68); }
+
+.q-card {
+  border: 1.5px solid var(--border);
+  border-radius: 13px; padding: 18px;
+  margin-bottom: 12px; background: white;
+}
+
+.tf-options { display: flex; gap: 9px; margin-top: 13px; }
+.tf-btn {
+  flex: 1; padding: 12px;
+  background: var(--off-white); border: 1.5px solid var(--border);
+  border-radius: 10px; cursor: pointer;
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px;
+  color: var(--text-muted); text-align: center; transition: all 0.15s;
+}
+.tf-btn:hover { border-color: var(--teal-light); }
+.tf-btn.sel-true { border-color: var(--green-ok); background: #D6F0E0; color: var(--green-ok); }
+.tf-btn.sel-false { border-color: var(--red); background: #FDDEDE; color: var(--red); }
+
+.written-input {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: 10px; padding: 12px 14px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px; line-height: 1.6;
+  color: var(--text-dark); background: var(--off-white);
+  outline: none; resize: vertical; transition: border-color 0.2s;
+  margin-top: 11px;
+  user-select: text; -webkit-user-select: text;
+}
+.written-input:focus { border-color: var(--teal-light); }
+.written-input.short { min-height: 62px; }
+.written-input.essay { min-height: 155px; }
+
+.word-count {
+  font-size: 11px; color: var(--text-muted);
+  text-align: right; margin-top: 3px;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.submit-wrap { margin-top: 32px; }
+
+.viol-bar {
+  background: #FEE; border: 1px solid #F5C6C6;
+  border-radius: 10px; padding: 10px 14px;
+  font-size: 13px; color: var(--red); margin-bottom: 14px;
+  display: none;
+}
+
+/* ─── RESULT SCREEN ─── */
+#result-screen { display: none; }
+
+.result-hero { text-align: center; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 18px; }
+.result-emoji { font-size: 52px; margin-bottom: 10px; }
+.result-title { font-family: 'Syne', sans-serif; font-size: 24px; font-weight: 800; margin-bottom: 3px; }
+.result-student { font-size: 13px; color: var(--text-muted); }
+.score-big { font-family: 'Syne', sans-serif; font-size: 50px; font-weight: 800; color: var(--teal-dark); line-height: 1; margin: 14px 0 3px; }
+.score-sub { font-size: 13px; color: var(--text-muted); }
+
+.breakdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin: 18px 0; }
+.bk-item { background: var(--off-white); border: 1px solid var(--border); border-radius: 10px; padding: 11px; }
+.bk-lbl { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 3px; }
+.bk-val { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--teal-dark); }
+
+.btn-print {
+  width: 100%;
+  background: var(--off-white); border: 1.5px solid var(--border);
+  border-radius: 12px; padding: 13px;
+  font-family: 'Syne', sans-serif; font-weight: 700;
+  font-size: 14px; cursor: pointer; color: var(--teal-dark);
+  margin-top: 4px;
+}
+
+/* ─── SAVAGE QUOTE ─── */
+.savage-box {
+  background: linear-gradient(135deg, #1A0A00, #2E1500);
+  border: 1px solid var(--amber); border-radius: 12px; padding: 16px; margin-top: 18px;
+}
+.savage-box .sb-label { font-size: 10px; font-weight: 700; color: var(--amber); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 6px; }
+.savage-box p { font-size: 14px; color: #FFD080; font-style: italic; line-height: 1.55; font-weight: 600; }
+.savage-box span { font-size: 11px; color: rgba(255,200,100,0.6); font-style: normal; }
+
+/* ─── MOTIVATIONAL QUOTE ─── */
+.motive-box {
+  background: linear-gradient(135deg, #0A1F0D, #122A16);
+  border: 1px solid var(--green-ok); border-radius: 12px; padding: 16px; margin: 16px 0;
+}
+.motive-box p { font-size: 14px; color: #80FFAA; font-style: italic; line-height: 1.55; font-weight: 600; }
+.motive-box span { font-size: 11px; color: rgba(100,220,130,0.65); font-style: normal; }
+
+/* ─── ANSWER REVIEW ─── */
+#review-screen { display: none; }
+.review-intro { background: linear-gradient(135deg, var(--teal-dark), var(--teal-mid)); border-radius: 14px; padding: 18px; margin-bottom: 20px; text-align: center; }
+.review-intro h2 { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: white; margin-bottom: 4px; }
+.review-intro p { font-size: 13px; color: rgba(255,255,255,0.72); }
+.review-card { border: 1.5px solid var(--border); border-radius: 13px; padding: 18px; margin-bottom: 12px; background: white; }
+.review-card.correct { border-color: var(--green-ok); background: #F0FBF4; }
+.review-card.wrong { border-color: var(--red); background: #FDF3F3; }
+.review-card.skipped { border-color: var(--amber); background: #FFFBF0; }
+.review-q-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+.review-card.correct .review-q-label { color: var(--green-ok); }
+.review-card.wrong .review-q-label { color: var(--red); }
+.review-card.skipped .review-q-label { color: var(--amber); }
+.review-q-text { font-size: 14px; font-weight: 600; color: var(--text-dark); line-height: 1.5; margin-bottom: 12px; }
+.review-answer-row { display: flex; flex-direction: column; gap: 7px; }
+.review-opt { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 9px; font-size: 13px; line-height: 1.4; border: 1.5px solid transparent; }
+.review-opt.correct-ans { background: #D6F0E0; border-color: var(--green-ok); font-weight: 600; color: var(--green-ok); }
+.review-opt.wrong-ans { background: #FDDEDE; border-color: var(--red); font-weight: 600; color: var(--red); }
+.review-opt.neutral { background: var(--off-white); border-color: var(--border); color: var(--text-muted); }
+.review-opt-letter { flex-shrink: 0; width: 22px; height: 22px; border-radius: 5px; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 800; }
+.review-opt.correct-ans .review-opt-letter { background: var(--green-ok); color: white; }
+.review-opt.wrong-ans .review-opt-letter { background: var(--red); color: white; }
+.review-opt.neutral .review-opt-letter { background: #DDD; color: var(--text-muted); }
+.tf-review-row { display: flex; gap: 8px; margin-top: 10px; }
+.tf-review-chip { flex: 1; padding: 10px; border-radius: 9px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; text-align: center; border: 1.5px solid transparent; }
+.tf-review-chip.correct-ans { background: #D6F0E0; border-color: var(--green-ok); color: var(--green-ok); }
+.tf-review-chip.wrong-ans { background: #FDDEDE; border-color: var(--red); color: var(--red); }
+.tf-review-chip.neutral { background: var(--off-white); border-color: var(--border); color: var(--text-muted); }
+.sa-review-box { background: var(--off-white); border: 1.5px solid var(--border); border-radius: 9px; padding: 12px; margin-top: 10px; font-size: 13px; color: var(--text-mid); line-height: 1.6; user-select: text; -webkit-user-select: text; }
+.sa-label { font-size: 10px; font-weight: 700; color: var(--teal-mid); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.review-section-hdr { background: linear-gradient(135deg, var(--teal-dark), var(--teal-mid)); border-radius: 11px; padding: 13px 16px; margin: 24px 0 14px; }
+.review-section-hdr .rsh-tag { font-size: 10px; font-weight: 700; color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 2px; }
+.review-section-hdr .rsh-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; color: white; }
+.btn-back-result { width: 100%; background: var(--off-white); border: 1.5px solid var(--border); border-radius: 12px; padding: 13px; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; color: var(--teal-dark); margin-bottom: 10px; }
+
+/* ─── ALREADY ATTEMPTED SCREEN ─── */
+#attempted-screen { display: none; }
+
+.attempted-icon { text-align: center; font-size: 64px; margin-bottom: 14px; }
+
+.attempted-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px; font-weight: 800;
+  text-align: center; color: var(--red);
+  margin-bottom: 6px;
+}
+
+.attempted-sub {
+  text-align: center; font-size: 14px;
+  color: var(--text-muted); line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.admin-reset-wrap { margin-top: 16px; }
+
+.btn-admin-reset {
+  width: 100%;
+  background: linear-gradient(135deg, var(--teal-mid), var(--teal-dark));
+  border: none; border-radius: 12px;
+  padding: 14px;
+  color: var(--white);
+  font-family: 'Syne', sans-serif;
+  font-weight: 700; font-size: 15px;
+  cursor: pointer; letter-spacing: 0.04em;
+  transition: opacity 0.2s;
+}
+.btn-admin-reset:hover { opacity: 0.88; }
+
+.admin-pw-wrap { margin-top: 12px; display: none; }
+
+/* ─── VIOLATION MODAL ─── */
+.modal-ov {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75); z-index: 9999;
+  align-items: center; justify-content: center; padding: 20px;
+}
+.modal-box {
+  background: white; border-radius: 16px;
+  padding: 26px; max-width: 370px; width: 100%;
+  text-align: center;
+}
+.modal-box h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 800; color: var(--red); margin: 10px 0 7px; }
+.modal-box p { font-size: 13px; color: var(--text-muted); line-height: 1.6; }
+.modal-count { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 800; color: var(--red); margin: 10px 0; }
+.modal-dismiss { background: var(--red); border: none; border-radius: 8px; padding: 10px 26px; color: white; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 10px; }
+
+.exam-footer { text-align: center; padding: 14px 20px; font-size: 11px; color: rgba(255,255,255,0.45); letter-spacing: 0.04em; }
+
+@media print {
+  .brand-header, .exam-footer, .flag-strip { display: none !important; }
+  .main-card { margin: 0; padding: 20px; border-radius: 0; box-shadow: none; }
+  #pw-screen, #cover-screen, #mcq-screen, #written-screen, #attempted-screen { display: none !important; }
+  #result-screen, #review-screen { display: block !important; }
+  .btn-print, .btn-back-result, .btn-primary, .btn-admin-reset { display: none; }
+  .review-card { break-inside: avoid; }
+}
+</style>
+</head>
+<body oncontextmenu="return false">
+
+<div class="flag-strip"></div>
+
+<div class="brand-header">
+  <div class="brand-logo-row">
+    <div class="brand-logo-circle">📚</div>
+    <div>
+      <div class="brand-name">HangOut Publications</div>
+      <div class="brand-tagline">UPSA · Academic Excellence</div>
+    </div>
+  </div>
+  <div class="exam-title-main">🇬🇭 Economics Exam 2025</div>
+  <div class="exam-subtitle">Paper 1 &amp; 2 · Objectives &amp; Theory</div>
+  <div class="pill-row">
+    <div class="pill">📋 SHS Standard</div>
+    <div class="pill gold">⏱ 90 Minutes</div>
+    <div class="pill">🇬🇭 GES Curriculum</div>
+  </div>
+</div>
+
+<div class="main-card">
+
+  <!-- ══ PASSWORD ══ -->
+  <div id="pw-screen">
+    <div class="pw-icon">🔒</div>
+    <div class="pw-title">Exam Access</div>
+    <div class="pw-sub">Enter the exam password provided by your teacher to unlock this examination.</div>
+    <div class="pw-error" id="pw-error">❌ Incorrect password. Please try again.</div>
+    <label class="form-label">Exam Password</label>
+    <input class="form-input" type="password" id="pw-input" placeholder="Enter password..."
+      autocomplete="off" onkeydown="if(event.key==='Enter')checkPW()">
+    <button class="btn-primary" onclick="checkPW()">Unlock Exam →</button>
+    <div class="quote-box">
+      <p>🦅 "Woforo dua pa a, na yepia wo."</p>
+      <span>Akan — When you climb a good tree, you are given a push.</span>
+    </div>
+    <div class="savage-box">
+      <div class="sb-label">🔥 Pre-Exam Reality Check</div>
+      <p>"Your mates are out there studying right now. The question is — are you the one who prepared, or the one who's about to find out what unprepared feels like?"</p>
+      <span>— HangOut Publications · No excuses. No shortcuts.</span>
+    </div>
+  </div>
+
+  <!-- ══ COVER ══ -->
+  <div id="cover-screen">
+    <div class="info-grid">
+      <div class="info-box"><div class="info-box-val">90 min</div><div class="info-box-lbl">Duration</div></div>
+      <div class="info-box"><div class="info-box-val">100 mks</div><div class="info-box-lbl">Total Marks</div></div>
+      <div class="info-box"><div class="info-box-val">4 Sections</div><div class="info-box-lbl">Sections</div></div>
+      <div class="info-box"><div class="info-box-val">46 Items</div><div class="info-box-lbl">Questions</div></div>
+    </div>
+    <div style="font-size:13px;font-weight:600;color:var(--teal-dark);margin-bottom:6px">📌 Instructions</div>
+    <div class="instructions-box">
+      • Section A: 30 MCQs — one at a time, forward only<br>
+      • Section B: 10 True/False questions<br>
+      • Section C: 6 Short Answer questions<br>
+      • Section D: 2 Essay / Theory questions<br>
+      • Tab switching is recorded as a violation<br>
+      • 3 violations = automatic submission
+    </div>
+    <label class="form-label">Full Name</label>
+    <input class="form-input" type="text" id="inp-name" placeholder="e.g. Kofi Mensah" autocomplete="off">
+    <label class="form-label">Index / Student Number</label>
+    <input class="form-input" type="text" id="inp-index" placeholder="e.g. 02300015" autocomplete="off">
+    <label class="form-label">Class / Form</label>
+    <input class="form-input" type="text" id="inp-class" placeholder="e.g. SHS 2 Business" autocomplete="off">
+    <div class="savage-box" style="margin-bottom:14px">
+      <div class="sb-label">⚡ Last Warning</div>
+      <p>"Every second you spend looking at your phone instead of your notes is a second your competition is pulling ahead. The exam starts NOW. Show up or step aside."</p>
+      <span>— HangOut Publications · Built different. Study different.</span>
+    </div>
+    <button class="btn-primary" onclick="startExam()">Begin Examination →</button>
+  </div>
+
+  <!-- ══ MCQ ══ -->
+  <div id="mcq-screen">
+    <div class="mcq-prog-row">
+      <span class="mcq-prog-lbl" id="mcq-prog-lbl">Question 1 of 30</span>
+      <span class="timer-pill" id="timerBadge">90:00</span>
+    </div>
+    <div class="mcq-bar-bg"><div class="mcq-bar-fill" id="mcq-bar" style="width:3.33%"></div></div>
+    <div class="section-tag-badge">📝 Section A — Multiple Choice</div>
+    <div class="q-num-tiny" id="mcq-q-num">QUESTION 1 OF 30 · 1 MARK</div>
+    <div class="q-text" id="mcq-q-text"></div>
+    <div class="options-list" id="mcq-opts"></div>
+    <div class="mcq-nav">
+      <button class="btn-skip" onclick="skipMCQ()">Skip →</button>
+      <button class="btn-next" id="btn-next" onclick="nextMCQ()" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- ══ WRITTEN ══ -->
+  <div id="written-screen">
+    <div class="written-timer-row">
+      <div style="font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:var(--teal-dark)">Written Sections</div>
+      <span class="timer-pill" id="timerBadge2">90:00</span>
+    </div>
+
+    <div class="section-hdr">
+      <div class="sh-tag">✔ Section B</div>
+      <div class="sh-title">True or False</div>
+      <div class="sh-meta">10 questions · 1 mark each · 10 marks total</div>
+    </div>
+    <div id="tf-container"></div>
+
+    <div class="section-hdr" style="margin-top:26px">
+      <div class="sh-tag">✏ Section C</div>
+      <div class="sh-title">Short Answer</div>
+      <div class="sh-meta">6 questions · 3 marks each · 18 marks total</div>
+    </div>
+    <div id="short-container"></div>
+
+    <div class="section-hdr" style="margin-top:26px">
+      <div class="sh-tag">📄 Section D</div>
+      <div class="sh-title">Essay / Theory</div>
+      <div class="sh-meta">2 questions · 21 marks each · Teacher-marked</div>
+    </div>
+    <div id="essay-container"></div>
+
+    <div class="submit-wrap">
+      <div class="viol-bar" id="viol-bar"></div>
+      <button class="btn-primary" onclick="submitExam()">Submit Examination ✓</button>
+    </div>
+  </div>
+
+  <!-- ══ RESULT ══ -->
+  <div id="result-screen">
+    <div class="result-hero">
+      <div class="result-emoji" id="r-emoji">🎓</div>
+      <div class="result-title" id="r-title">Well Done!</div>
+      <div class="result-student" id="r-student"></div>
+      <div class="score-big" id="r-score">—</div>
+      <div class="score-sub">out of 40 (objective marks)</div>
+    </div>
+    <div class="breakdown-grid">
+      <div class="bk-item"><div class="bk-lbl">MCQ (30)</div><div class="bk-val" id="bk-mcq">—</div></div>
+      <div class="bk-item"><div class="bk-lbl">True/False (10)</div><div class="bk-val" id="bk-tf">—</div></div>
+      <div class="bk-item"><div class="bk-lbl">Short Answer</div><div class="bk-val" style="font-size:12px;color:var(--amber)">Teacher-marked</div></div>
+      <div class="bk-item"><div class="bk-lbl">Essay</div><div class="bk-val" style="font-size:12px;color:var(--amber)">Teacher-marked</div></div>
+      <div class="bk-item"><div class="bk-lbl">Violations</div><div class="bk-val" id="bk-viol" style="color:var(--red)">0</div></div>
+      <div class="bk-item"><div class="bk-lbl">Time Used</div><div class="bk-val" id="bk-time" style="color:var(--text-muted)">—</div></div>
+    </div>
+    <div class="motive-box">
+      <p id="r-motive-quote">🌟 "You came, you fought, you finished. Whatever the score — you showed up when it mattered. Now learn from every mistake and come back stronger."</p>
+      <span>— HangOut Publications © 2026</span>
+    </div>
+    <div class="quote-box">
+      <p>🦅 "Nyansa buo mmoden" — Wisdom overtakes speed.</p>
+      <span>Review your answers below and print for self-study. Keep pushing, champion!</span>
+    </div>
+    <button class="btn-primary" onclick="showReview()" style="margin-bottom:10px">📖 View Answers &amp; Review →</button>
+    <button class="btn-print" onclick="window.print()">🖨 Print Result Slip</button>
+  </div>
+
+  <!-- ══ ANSWER REVIEW ══ -->
+  <div id="review-screen">
+    <button class="btn-back-result" onclick="S('review-screen',0);S('result-screen',1)">← Back to Result</button>
+    <div class="review-intro">
+      <h2>📖 Answer Review</h2>
+      <p>Study every question carefully. Learn from your mistakes — this is how champions are built.</p>
+    </div>
+    <div class="review-section-hdr">
+      <div class="rsh-tag">📝 Section A</div>
+      <div class="rsh-title">Multiple Choice — Answer Key</div>
+    </div>
+    <div id="review-mcq"></div>
+    <div class="review-section-hdr">
+      <div class="rsh-tag">✔ Section B</div>
+      <div class="rsh-title">True or False — Answer Key</div>
+    </div>
+    <div id="review-tf"></div>
+    <div class="review-section-hdr">
+      <div class="rsh-tag">✏ Section C</div>
+      <div class="rsh-title">Short Answer — Model Answers</div>
+    </div>
+    <div id="review-short"></div>
+    <div class="review-section-hdr">
+      <div class="rsh-tag">📄 Section D</div>
+      <div class="rsh-title">Essay — Marking Guide</div>
+    </div>
+    <div id="review-essay"></div>
+    <div class="motive-box" style="margin-top:20px">
+      <p>🏆 "A mistake is only a mistake if you refuse to learn from it. Every wrong answer is a lesson. Master the lesson and the marks will follow."</p>
+      <span>— HangOut Publications · Study hard. Stay humble. Win big.</span>
+    </div>
+    <button class="btn-print" onclick="window.print()" style="margin-top:8px">🖨 Print Full Review</button>
+    <button class="btn-back-result" onclick="S('review-screen',0);S('result-screen',1)" style="margin-top:8px">← Back to Result</button>
+  </div>
+
+  <!-- ══ ALREADY ATTEMPTED ══ -->
+  <div id="attempted-screen">
+    <div class="attempted-icon">🔒</div>
+    <div class="attempted-title">Already Attempted</div>
+    <div class="attempted-sub">
+      You have already submitted this examination.<br>
+      Each student is allowed only <strong>one attempt</strong>.
+    </div>
+    <div class="quote-box">
+      <p>🦅 "Woforo dua pa a, na yepia wo."</p>
+      <span>Akan — When you climb a good tree, you are given a push.</span>
+    </div>
+    <div class="admin-reset-wrap">
+      <button class="btn-admin-reset" onclick="showAdminPW()">🔄 Admin Reset</button>
+      <div class="admin-pw-wrap" id="admin-pw-wrap">
+        <label class="form-label" style="margin-top:12px">Admin Password</label>
+        <input class="form-input" type="password" id="admin-pw-input" placeholder="Enter admin password..."
+          autocomplete="off" onkeydown="if(event.key==='Enter')doAdminReset()">
+        <div class="pw-error" id="admin-pw-error" style="display:none">❌ Wrong admin password.</div>
+        <button class="btn-primary" onclick="doAdminReset()">Confirm Reset</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main-card -->
+
+<div class="exam-footer">HangOut Publications · UPSA | Economics 2025 | 🇬🇭 Ghana SHS Standard</div>
+
+<!-- ══ VIOLATION MODAL ══ -->
+<div class="modal-ov" id="viol-modal">
+  <div class="modal-box">
+    <div style="font-size:38px">⚠️</div>
+    <h3>Integrity Violation</h3>
+    <p>You left the exam window. This action has been recorded.</p>
+    <div class="modal-count" id="viol-count">1 / 3</div>
+    <p>3 violations = <strong>automatic submission</strong></p>
+    <button class="modal-dismiss" onclick="dismissViol()">Return to Exam</button>
+  </div>
+</div>
+
+<script>
+// ─── CONFIG ──────────────────────────────────────────────────
+const EXAM_PW = "Econ2025";
+const ADMIN_PW = "HangOut@Admin";
+const ATTEMPT_KEY = "hangout_econ2025_attempted";
+
+// ─── ON LOAD: CHECK IF ALREADY ATTEMPTED ─────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  if (localStorage.getItem(ATTEMPT_KEY) === 'true') {
+    S('pw-screen', 0);
+    S('attempted-screen', 1);
+  }
+});
+
+// ─── QUESTIONS ───────────────────────────────────────────────
+const MCQ = [
+  {q:"Economics is primarily the study of how societies deal with the problem of:",opts:["Poverty and wealth","Scarcity and choice","Supply and demand","Production and consumption"],ans:1},
+  {q:"Which of the following best describes 'opportunity cost'?",opts:["The cost of producing one more unit","The price paid for a good","The value of the next best alternative forgone","The total cost of all goods purchased"],ans:2},
+  {q:"The basic economic problem arises because:",opts:["Governments impose taxes","Human wants are unlimited but resources are scarce","Prices keep rising","Firms make too much profit"],ans:1},
+  {q:"A production possibility curve (PPC) shows:",opts:["The maximum combinations of two goods an economy can produce","The price of goods in the market","How consumers spend their income","The cost of producing goods"],ans:0},
+  {q:"Which of the following is a FREE good?",opts:["Bread","Sunshine","Water from a company","A hospital bed"],ans:1},
+  {q:"The three fundamental economic questions every economy must answer are:",opts:["Who, When, Where","What, How, For Whom","Why, How, How much","Buy, Sell, Trade"],ans:1},
+  {q:"Which factor of production is rewarded with rent?",opts:["Labour","Capital","Land","Enterprise"],ans:2},
+  {q:"The reward for an entrepreneur is:",opts:["Wages","Rent","Interest","Profit"],ans:3},
+  {q:"Capital, as a factor of production, refers to:",opts:["Money in the bank","Man-made resources used in production","Natural resources","Human effort"],ans:1},
+  {q:"Which of the following is an example of human capital?",opts:["A tractor","A factory building","A skilled nurse","A bag of fertilizer"],ans:2},
+  {q:"Mobility of labour refers to:",opts:["The ability of labour to move from one job or place to another","The speed at which workers complete tasks","The number of workers in an economy","The wages paid to workers"],ans:0},
+  {q:"In a free market economy, the price of goods is determined by:",opts:["The government","Demand and supply","Trade unions","International bodies"],ans:1},
+  {q:"A command economy is one in which:",opts:["Consumers decide what to produce","Production decisions are made by the government","Firms compete freely in the market","Prices are set by auction"],ans:1},
+  {q:"Ghana operates mainly as a:",opts:["Command economy","Pure free market economy","Mixed economy","Traditional economy"],ans:2},
+  {q:"Which of the following is a DISADVANTAGE of a free market economy?",opts:["Consumer choice","Profit motive","Income inequality","Competition among firms"],ans:2},
+  {q:"The law of demand states that, all else equal, as price increases:",opts:["Demand increases","Demand decreases","Supply decreases","Supply increases"],ans:1},
+  {q:"Which of the following causes a rightward shift in the demand curve?",opts:["An increase in the price of the good","A fall in consumers' income (normal goods)","An increase in the price of a complement good","An increase in consumers' income (normal goods)"],ans:3},
+  {q:"A substitute good is one that:",opts:["Must be used together with another good","Can replace another good","Has no relationship with another good","Is given free by the government"],ans:1},
+  {q:"The law of supply states that, all else equal, as price rises:",opts:["Supply falls","Supply rises","Demand falls","Demand rises"],ans:1},
+  {q:"Market equilibrium occurs when:",opts:["Supply exceeds demand","Demand exceeds supply","Quantity demanded equals quantity supplied","Price is at its lowest point"],ans:2},
+  {q:"Price Elasticity of Demand (PED) measures:",opts:["The change in supply due to a price change","The responsiveness of quantity demanded to a change in price","How quickly prices change","The total revenue of a firm"],ans:1},
+  {q:"If PED = 0.4, demand is described as:",opts:["Elastic","Inelastic","Perfectly elastic","Unitary elastic"],ans:1},
+  {q:"Which good is MOST likely to have inelastic demand?",opts:["Luxury cars","Designer clothes","Salt","Foreign holidays"],ans:2},
+  {q:"When demand is perfectly elastic, the demand curve is:",opts:["Vertical","Downward sloping","Horizontal","Upward sloping"],ans:2},
+  {q:"The short run in production is defined as a period when:",opts:["All factors are fixed","At least one factor of production is fixed","All factors are variable","Technology does not change"],ans:1},
+  {q:"The Law of Diminishing Returns states that:",opts:["As more units are produced, total output always falls","As variable inputs are added to fixed inputs, marginal product eventually declines","Costs always rise with output","Firms always reduce labour to cut costs"],ans:1},
+  {q:"Total Product (TP), Marginal Product (MP) and Average Product (AP) are all concepts under:",opts:["Cost theory","Price theory","Production theory","National income theory"],ans:2},
+  {q:"Fixed costs are costs that:",opts:["Change with the level of output","Do not change with the level of output","Are always zero in the long run","Equal marginal costs"],ans:1},
+  {q:"Average Total Cost (ATC) is calculated as:",opts:["TC × Q","TC ÷ Q","MC + AFC","FC ÷ Q"],ans:1},
+  {q:"Which of the following best describes 'economies of scale'?",opts:["Falling long-run average costs as output expands","Rising short-run costs due to diminishing returns","Fixed costs spreading over fewer units","A rise in variable costs with increased output"],ans:0},
+];
+
+const TF = [
+  {q:"Scarcity only affects poor countries and individuals.",ans:false},
+  {q:"Land as a factor of production includes all natural resources.",ans:true},
+  {q:"In a command economy, private individuals make all production decisions.",ans:false},
+  {q:"A complement good is one that is used together with another good (e.g. bread and butter).",ans:true},
+  {q:"An increase in the price of a substitute good shifts the demand curve for the original good to the LEFT.",ans:false},
+  {q:"If PED is greater than 1, demand is said to be elastic.",ans:true},
+  {q:"In the long run, all factors of production are variable.",ans:true},
+  {q:"Marginal cost is the cost of producing ALL units of a good.",ans:false},
+  {q:"A monopoly market has only one seller who has significant market power.",ans:true},
+  {q:"The PPC shifts outward when an economy experiences economic growth.",ans:true},
+];
+
+const SHORT_QS = [
+  "Define 'scarcity' and explain why it is considered the central problem of economics.",
+  "State TWO differences between a free market economy and a command economy.",
+  "Explain what happens to equilibrium price and quantity when demand for a good increases while supply remains unchanged.",
+  "Define 'Price Elasticity of Supply' and state TWO factors that determine it.",
+  "Distinguish between 'fixed costs' and 'variable costs', giving ONE example of each.",
+  "State the Law of Diminishing Marginal Returns and explain its significance to a firm's production decisions.",
+];
+
+const ESSAY_QS = [
+  "(a) Explain the concept of 'Demand' and state the Law of Demand. (4 marks)\n(b) Using a well-labelled demand and supply diagram, explain how equilibrium price and quantity are determined in a free market. (8 marks)\n(c) Describe FOUR factors that can cause a shift in the supply curve, giving a real-life example for each factor. (9 marks)",
+  "(a) Distinguish between 'production' and 'productivity'. (4 marks)\n(b) Explain TP, AP, and MP and describe the three stages of the Law of Variable Proportions (Diminishing Returns). (10 marks)\n(c) Explain THREE types of costs a firm incurs in the short run and show how they relate to each other. (7 marks)",
+];
+
+// ─── STATE ───────────────────────────────────────────────────
+let sName='', sIndex='', sClass='';
+let violations=0, submitted=false;
+let timerInt=null, timeLeft=90*60, t0=null;
+let curQ=0;
+let mcqAns=new Array(MCQ.length).fill(null);
+let tfAns=new Array(TF.length).fill(null);
+let shuffled=[];
+
+// ─── PASSWORD ────────────────────────────────────────────────
+function checkPW(){
+  const v=document.getElementById('pw-input').value;
+  if(v===EXAM_PW){
+    S('pw-screen',0); S('cover-screen',1);
+  } else {
+    document.getElementById('pw-error').style.display='block';
+    document.getElementById('pw-input').value='';
+  }
+}
+
+// ─── START ───────────────────────────────────────────────────
+function startExam(){
+  sName=document.getElementById('inp-name').value.trim();
+  sIndex=document.getElementById('inp-index').value.trim();
+  sClass=document.getElementById('inp-class').value.trim();
+  if(!sName||!sIndex){alert('Please enter your full name and index number.');return;}
+  shuffled=MCQ.map(m=>shuffleQ(m.opts,m.ans));
+  S('cover-screen',0); S('mcq-screen',1);
+  renderQ(0); startTimer(); t0=Date.now();
+  try{document.documentElement.requestFullscreen?.();}catch(e){}
+}
+
+function shuffleQ(opts,correct){
+  const a=opts.map((o,i)=>({o,i}));
+  for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]];}
+  return{opts:a.map(x=>x.o),correct:a.findIndex(x=>x.i===correct)};
+}
+
+// ─── RENDER MCQ ───────────────────────────────────────────────
+function renderQ(idx){
+  const item=shuffled[idx];
+  document.getElementById('mcq-q-num').textContent=`QUESTION ${idx+1} OF ${MCQ.length} · 1 MARK`;
+  document.getElementById('mcq-prog-lbl').textContent=`Question ${idx+1} of ${MCQ.length}`;
+  document.getElementById('mcq-bar').style.width=((idx+1)/MCQ.length*100)+'%';
+  document.getElementById('mcq-q-text').textContent=`${idx+1}. ${MCQ[idx].q}`;
+  const c=document.getElementById('mcq-opts');
+  c.innerHTML='';
+  item.opts.forEach((opt,j)=>{
+    const b=document.createElement('button');
+    b.className='opt-btn'+(mcqAns[idx]?.chosen===j?' selected':'');
+    b.innerHTML=`<span class="opt-letter">${'ABCD'[j]}</span><span>${opt}</span>`;
+    b.onclick=()=>{
+      mcqAns[idx]={chosen:j,correct:item.correct};
+      document.querySelectorAll('.opt-btn').forEach(x=>x.classList.remove('selected'));
+      b.classList.add('selected');
+      document.getElementById('btn-next').disabled=false;
+    };
+    c.appendChild(b);
+  });
+  const nb=document.getElementById('btn-next');
+  nb.disabled=(mcqAns[idx]===null);
+  nb.textContent=idx===MCQ.length-1?'Finish MCQ →':'Next →';
+}
+
+function nextMCQ(){
+  if(curQ<MCQ.length-1){curQ++;renderQ(curQ);}
+  else finishMCQ();
+}
+
+function skipMCQ(){
+  if(curQ<MCQ.length-1){curQ++;renderQ(curQ);}
+  else finishMCQ();
+}
+
+function finishMCQ(){
+  S('mcq-screen',0); S('written-screen',1);
+  buildTF(); buildShort(); buildEssay();
+  syncT2();
+}
+
+// ─── BUILD WRITTEN ────────────────────────────────────────────
+function buildTF(){
+  const c=document.getElementById('tf-container');
+  TF.forEach((item,i)=>{
+    const d=document.createElement('div');
+    d.className='q-card';
+    d.innerHTML=`<div class="q-num-tiny">T/F ${i+1} OF ${TF.length} · 1 MARK</div>
+      <div class="q-text" style="margin-bottom:0">${i+1}. ${item.q}</div>
+      <div class="tf-options">
+        <div class="tf-btn" id="tT${i}" onclick="sTF(${i},true,${item.ans})">✔ TRUE</div>
+        <div class="tf-btn" id="tF${i}" onclick="sTF(${i},false,${item.ans})">✘ FALSE</div>
+      </div>`;
+    c.appendChild(d);
+  });
+}
+
+function sTF(i,v,correct){
+  tfAns[i]={chosen:v,correct};
+  document.getElementById('tT'+i).className='tf-btn'+(v?' sel-true':'');
+  document.getElementById('tF'+i).className='tf-btn'+(!v?' sel-false':'');
+}
+
+function buildShort(){
+  const c=document.getElementById('short-container');
+  SHORT_QS.forEach((q,i)=>{
+    const d=document.createElement('div');
+    d.className='q-card';
+    d.innerHTML=`<div class="q-num-tiny">SHORT ANSWER ${i+1} OF ${SHORT_QS.length} · 3 MARKS</div>
+      <div class="q-text" style="margin-bottom:0">${i+1}. ${q}</div>
+      <textarea class="written-input short" id="sa${i}" placeholder="Write your answer here..."></textarea>`;
+    c.appendChild(d);
+  });
+}
+
+function buildEssay(){
+  const c=document.getElementById('essay-container');
+  ESSAY_QS.forEach((q,i)=>{
+    const d=document.createElement('div');
+    d.className='q-card';
+    d.innerHTML=`<div class="q-num-tiny">ESSAY ${i+1} OF ${ESSAY_QS.length} · 21 MARKS</div>
+      <div class="q-text" style="margin-bottom:0">${i+1}. ${q.replace(/\n/g,'<br>')}</div>
+      <textarea class="written-input essay" id="es${i}" placeholder="Write your full answer here..." oninput="wc(${i})"></textarea>
+      <div class="word-count" id="wc${i}">0 words</div>`;
+    c.appendChild(d);
+  });
+}
+
+function wc(i){
+  const v=document.getElementById('es'+i).value.trim();
+  const n=v?v.split(/\s+/).length:0;
+  document.getElementById('wc'+i).textContent=`${n} word${n!==1?'s':''}`;
+}
+
+// ─── TIMER ───────────────────────────────────────────────────
+function startTimer(){
+  timerInt=setInterval(()=>{
+    timeLeft--;
+    const m=String(Math.floor(timeLeft/60)).padStart(2,'0');
+    const s=String(timeLeft%60).padStart(2,'0');
+    const txt=`${m}:${s}`;
+    const cls=timeLeft<=60?'timer-pill danger':timeLeft<=300?'timer-pill warn':'timer-pill';
+    ['timerBadge','timerBadge2'].forEach(id=>{
+      const el=document.getElementById(id);
+      if(el){el.textContent=txt;el.className=cls;}
+    });
+    if(timeLeft<=0){clearInterval(timerInt);submitExam(true);}
+  },1000);
+}
+
+function syncT2(){
+  const m=String(Math.floor(timeLeft/60)).padStart(2,'0');
+  const s=String(timeLeft%60).padStart(2,'0');
+  const el=document.getElementById('timerBadge2');
+  if(el)el.textContent=`${m}:${s}`;
+}
+
+// ─── VIOLATIONS ──────────────────────────────────────────────
+document.addEventListener('visibilitychange',()=>{
+  const inExam=!submitted&&(
+    document.getElementById('mcq-screen').style.display==='block'||
+    document.getElementById('written-screen').style.display==='block'
+  );
+  if(document.hidden&&inExam)trigViol();
+});
+
+function trigViol(){
+  violations++;
+  document.getElementById('viol-count').textContent=`${violations} / 3`;
+  document.getElementById('viol-modal').style.display='flex';
+  const b=document.getElementById('viol-bar');
+  b.style.display='block';
+  b.textContent=`⚠ ${violations} violation(s). ${violations>=3?'Exam auto-submitted.':3-violations+' remaining.'}`;
+  if(violations>=3){dismissViol();submitExam(true);}
+}
+
+function dismissViol(){document.getElementById('viol-modal').style.display='none';}
+
+// ─── SUBMIT ───────────────────────────────────────────────────
+function submitExam(auto=false){
+  if(submitted)return;
+  if(!auto&&!confirm('Submit your examination? This cannot be undone.'))return;
+  submitted=true; clearInterval(timerInt);
+  // ── SET ONE-ATTEMPT LOCK ──
+  localStorage.setItem(ATTEMPT_KEY, 'true');
+  let ms=0,ts=0;
+  mcqAns.forEach(a=>{if(a&&a.chosen===a.correct)ms++;});
+  tfAns.forEach(a=>{if(a&&a.chosen===a.correct)ts++;});
+  const el=Math.floor((Date.now()-t0)/1000);
+  const em=Math.floor(el/60),es=el%60;
+  const total=ms+ts, pass=(total/40)>=0.5;
+  ['mcq-screen','written-screen'].forEach(id=>S(id,0));
+  S('result-screen',1);
+  document.getElementById('r-emoji').textContent=pass?'🎓':'📚';
+  document.getElementById('r-title').textContent=pass?'Excellent Work!':'Keep Studying!';
+  document.getElementById('r-title').style.color=pass?'var(--green-ok)':'var(--red)';
+  document.getElementById('r-student').textContent=`${sName} · ${sIndex} · ${sClass}`;
+  const motiveQuotes = {
+    pass: "🏆 \"You did it! Preparation meets opportunity and YOU showed up ready. This is just the beginning — the A student was always inside you. Keep the momentum going!\"",
+    fail: "💪 \"A setback is a setup for a comeback. Every great student has failed a test before — what separates them is they opened the review section, found their gaps, and came back UNBEATABLE. Your turn.\""
+  };
+  document.getElementById('r-motive-quote').textContent = pass ? motiveQuotes.pass : motiveQuotes.fail;
+  document.getElementById('r-score').textContent=`${total}/40`;
+  document.getElementById('bk-mcq').textContent=`${ms}/30`;
+  document.getElementById('bk-tf').textContent=`${ts}/10`;
+  document.getElementById('bk-viol').textContent=violations;
+  document.getElementById('bk-time').textContent=`${em}m ${es}s`;
+  try{document.exitFullscreen?.();}catch(e){}
+}
+
+// ─── MODEL ANSWERS ────────────────────────────────────────────
+const SHORT_ANSWERS = [
+  "Scarcity means that resources (land, labour, capital, enterprise) are limited while human wants are unlimited. It is the central problem because it forces individuals, firms and governments to make choices about how to allocate limited resources to satisfy the most pressing needs.",
+  "Free Market Economy: (1) Production decisions are made by private individuals/firms through the price mechanism. (2) There is no government intervention in resource allocation.\nCommand Economy: (1) Production decisions are made by the central government. (2) The government owns most resources and determines what, how, and for whom to produce.",
+  "When demand increases (demand curve shifts right) while supply remains unchanged, there is excess demand at the original price. This creates upward pressure on price. As price rises, quantity demanded falls and quantity supplied increases until a new higher equilibrium price and higher equilibrium quantity are established.",
+  "Price Elasticity of Supply (PES) measures the responsiveness of quantity supplied to a change in price.\nFactors: (1) Time period — supply is more elastic in the long run when producers can adjust capacity. (2) Availability of factors of production — if resources are easily available, supply is more elastic.",
+  "Fixed Costs: Costs that do not change with the level of output. Example: rent of factory premises.\nVariable Costs: Costs that change directly with the level of output. Example: raw materials used in production.",
+  "The Law of Diminishing Marginal Returns states that as more units of a variable input (e.g. labour) are added to a fixed input (e.g. land/capital), the marginal product of the variable input will eventually decrease.\nSignificance: It explains why a firm's short-run marginal and average variable costs eventually rise as output increases, helping firms decide the optimal level of inputs to employ.",
+];
+
+const ESSAY_ANSWERS = [
+  `(a) Demand refers to the quantity of a good or service that consumers are willing and able to purchase at various prices over a given time period. The Law of Demand states that, all else being equal, as the price of a good rises, the quantity demanded falls, and as price falls, quantity demanded rises. This gives the demand curve its downward slope.
+
+(b) Equilibrium is determined where the demand curve (DD) and supply curve (SS) intersect. At this point, quantity demanded = quantity supplied. Price above equilibrium creates excess supply, pushing price down. Price below equilibrium creates excess demand, pushing price up. The market naturally moves toward equilibrium.
+
+(c) Four factors that shift the supply curve:
+1. Cost of production — A rise in wages increases production costs, reducing supply (curve shifts left). E.g. Ghana's fuel price increase raises transport costs for farmers.
+2. Technology — Improved technology reduces production costs and increases supply (curve shifts right). E.g. use of combine harvesters by Ghanaian cocoa farmers.
+3. Number of producers — More firms entering the market increases market supply. E.g. more sachet water companies in Accra increasing total water supply.
+4. Government policy — Subsidies increase supply; taxes reduce supply. E.g. government subsidising fertilizers shifts the supply of food crops rightward.`,
+
+  `(a) Demand: quantity of a good consumers are willing and able to buy at various prices. Law of Demand: as price rises, quantity demanded falls (inverse relationship).
+
+(b) Equilibrium — draw DD downward sloping, SS upward sloping. Intersection gives equilibrium price (Pe) and equilibrium quantity (Qe). Above Pe: excess supply forces price down. Below Pe: excess demand pushes price up.
+
+(c) FOUR factors causing supply shift:
+1. Cost of inputs — higher input costs reduce supply (shift left)
+2. Technology improvements — increase supply (shift right)
+3. Number of sellers — more sellers increase market supply
+4. Government subsidies/taxes — subsidy shifts right; tax shifts left`,
+];
+
+// ─── SHOW REVIEW ─────────────────────────────────────────────
+function showReview(){
+  S('result-screen',0); S('review-screen',1);
+  buildReviewMCQ();
+  buildReviewTF();
+  buildReviewShort();
+  buildReviewEssay();
+  window.scrollTo(0,0);
+}
+
+function buildReviewMCQ(){
+  const c=document.getElementById('review-mcq');
+  if(c.innerHTML!=='')return;
+  MCQ.forEach((item,i)=>{
+    const ans=mcqAns[i];
+    const shuffItem=shuffled[i];
+    let status='skipped';
+    if(ans!==null) status=ans.chosen===ans.correct?'correct':'wrong';
+    const d=document.createElement('div');
+    d.className=`review-card ${status}`;
+    const verdictCls=status==='correct'?'verdict-correct':status==='wrong'?'verdict-wrong':'verdict-skipped';
+    const verdictTxt=status==='correct'?'✔ Correct':status==='wrong'?'✘ Wrong':'— Skipped';
+    let optsHtml='';
+    shuffItem.opts.forEach((opt,j)=>{
+      let cls='neutral';
+      if(j===shuffItem.correct) cls='correct-ans';
+      else if(ans&&j===ans.chosen&&ans.chosen!==ans.correct) cls='wrong-ans';
+      const icons={'correct-ans':'✔','wrong-ans':'✘','neutral':''};
+      optsHtml+=`<div class="review-opt ${cls}"><span class="review-opt-letter">${'ABCD'[j]}</span><span>${opt}${j===shuffItem.correct?' ✔ Correct Answer':''}</span></div>`;
+    });
+    d.innerHTML=`
+      <div class="review-q-label">Q${i+1} · MCQ · 1 Mark</div>
+      <div class="review-verdict ${verdictCls}">${verdictTxt}</div>
+      <div class="review-q-text">${item.q}</div>
+      <div class="review-answer-row">${optsHtml}</div>`;
+    c.appendChild(d);
+  });
+}
+
+function buildReviewTF(){
+  const c=document.getElementById('review-tf');
+  if(c.innerHTML!=='')return;
+  TF.forEach((item,i)=>{
+    const ans=tfAns[i];
+    let status='skipped';
+    if(ans!==null) status=ans.chosen===ans.correct?'correct':'wrong';
+    const d=document.createElement('div');
+    d.className=`review-card ${status}`;
+    const verdictCls=status==='correct'?'verdict-correct':status==='wrong'?'verdict-wrong':'verdict-skipped';
+    const verdictTxt=status==='correct'?'✔ Correct':status==='wrong'?'✘ Wrong':'— Not Answered';
+    const correctAns=item.ans?'TRUE':'FALSE';
+    const studentAns=ans===null?'Not answered':ans.chosen?'TRUE':'FALSE';
+    d.innerHTML=`
+      <div class="review-q-label">T/F ${i+1} · 1 Mark</div>
+      <div class="review-verdict ${verdictCls}">${verdictTxt}</div>
+      <div class="review-q-text">${item.q}</div>
+      <div class="tf-review-row">
+        <div class="tf-review-chip ${item.ans?'correct-ans':'neutral'}">✔ TRUE${item.ans?' — Correct Answer':''}</div>
+        <div class="tf-review-chip ${!item.ans?'correct-ans':'neutral'}">✘ FALSE${!item.ans?' — Correct Answer':''}</div>
+      </div>
+      ${ans!==null&&ans.chosen!==ans.correct?`<div style="font-size:12px;color:var(--red);margin-top:8px;font-weight:600">Your answer: ${studentAns} ✘</div>`:''}`;
+    c.appendChild(d);
+  });
+}
+
+function buildReviewShort(){
+  const c=document.getElementById('review-short');
+  if(c.innerHTML!=='')return;
+  SHORT_QS.forEach((q,i)=>{
+    const studentAns=(document.getElementById('sa'+i)?.value||'').trim();
+    const d=document.createElement('div');
+    d.className='review-card';
+    d.innerHTML=`
+      <div class="review-q-label">Short Answer ${i+1} · 3 Marks · Teacher-marked</div>
+      <div class="review-q-text">${q}</div>
+      ${studentAns?`<div class="sa-review-box"><div class="sa-label">Your Answer</div>${studentAns}</div>`:'<div class="sa-review-box" style="color:var(--amber)"><div class="sa-label">Your Answer</div>Not answered.</div>'}
+      <div class="sa-review-box" style="border-color:var(--green-ok);background:#F0FBF4;margin-top:8px">
+        <div class="sa-label" style="color:var(--green-ok)">✔ Model Answer</div>
+        ${SHORT_ANSWERS[i].replace(/\n/g,'<br>')}
+      </div>`;
+    c.appendChild(d);
+  });
+}
+
+function buildReviewEssay(){
+  const c=document.getElementById('review-essay');
+  if(c.innerHTML!=='')return;
+  ESSAY_QS.forEach((q,i)=>{
+    const studentAns=(document.getElementById('es'+i)?.value||'').trim();
+    const d=document.createElement('div');
+    d.className='review-card';
+    d.innerHTML=`
+      <div class="review-q-label">Essay ${i+1} · 21 Marks · Teacher-marked</div>
+      <div class="review-q-text">${q.replace(/\n/g,'<br>')}</div>
+      ${studentAns?`<div class="sa-review-box"><div class="sa-label">Your Answer</div>${studentAns.replace(/\n/g,'<br>')}</div>`:'<div class="sa-review-box" style="color:var(--amber)"><div class="sa-label">Your Answer</div>Not answered.</div>'}
+      <div class="sa-review-box" style="border-color:var(--green-ok);background:#F0FBF4;margin-top:8px">
+        <div class="sa-label" style="color:var(--green-ok)">✔ Marking Guide / Model Answer</div>
+        ${ESSAY_ANSWERS[i].replace(/\n/g,'<br>')}
+      </div>`;
+    c.appendChild(d);
+  });
+}
+
+// ─── ADMIN RESET ─────────────────────────────────────────────
+function showAdminPW(){
+  const wrap = document.getElementById('admin-pw-wrap');
+  wrap.style.display = wrap.style.display === 'block' ? 'none' : 'block';
+}
+
+function doAdminReset(){
+  const v = document.getElementById('admin-pw-input').value;
+  if(v === ADMIN_PW){
+    localStorage.removeItem(ATTEMPT_KEY);
+    S('attempted-screen', 0);
+    S('pw-screen', 1);
+    document.getElementById('admin-pw-input').value = '';
+    document.getElementById('admin-pw-wrap').style.display = 'none';
+    document.getElementById('admin-pw-error').style.display = 'none';
+  } else {
+    document.getElementById('admin-pw-error').style.display = 'block';
+    document.getElementById('admin-pw-input').value = '';
+  }
+}
+
+// ─── UTIL ─────────────────────────────────────────────────────
+function S(id,v){document.getElementById(id).style.display=v?'block':'none';}
+
+// ─── SECURITY ────────────────────────────────────────────────
+document.addEventListener('keydown',e=>{
+  if(e.ctrlKey&&'cvusap'.includes(e.key.toLowerCase()))e.preventDefault();
+  if(e.key==='F12')e.preventDefault();
+  if(e.ctrlKey&&e.shiftKey&&'ijc'.includes(e.key.toLowerCase()))e.preventDefault();
+  if(e.key==='PrintScreen')e.preventDefault();
+});
+</script>
+</body>
+</html>

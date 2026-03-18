@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHS Examination Hub | HangOut Publications</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal-dark: #0D3B3E;
+  --teal-mid: #145C60;
+  --teal-light: #1A7A7F;
+  --gold: #C9A233;
+  --gold-light: #F0C84A;
+  --amber: #E8A020;
+  --white: #FFFFFF;
+  --off-white: #F7F4EE;
+  --text-dark: #1A1A1A;
+  --text-mid: #444;
+  --text-muted: #777;
+  --red: #C0392B;
+  --green-ok: #1A7A4A;
+  --border: #E0D8C8;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: linear-gradient(160deg, #0D3B3E 0%, #145C60 30%, #1A5C30 70%, #0A3318 100%);
+  min-height: 100vh;
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+.kente-strip {
+  height: 10px;
+  background: repeating-linear-gradient(90deg,
+    #EF3340 0px,#EF3340 14px,
+    #FCD116 14px,#FCD116 28px,
+    #006B3F 28px,#006B3F 42px,
+    #000 42px,#000 56px,
+    #E8A020 56px,#E8A020 70px,
+    #1A7A7F 70px,#1A7A7F 84px,
+    #FCD116 84px,#FCD116 98px,
+    #EF3340 98px,#EF3340 112px);
+}
+.brand-header { text-align:center; padding:28px 20px 20px; }
+.brand-logo-row { display:flex; align-items:center; justify-content:center; gap:14px; margin-bottom:10px; }
+.logo-circle {
+  width:68px; height:68px;
+  background:linear-gradient(145deg,#D4A843,#A67C1A);
+  border-radius:50%; display:flex; align-items:center; justify-content:center;
+  font-size:34px; flex-shrink:0;
+  box-shadow:0 6px 24px rgba(0,0,0,0.35),0 2px 8px rgba(201,162,51,0.4);
+}
+.brand-text { text-align:left; }
+.brand-name { font-family:'Syne',sans-serif; font-weight:900; font-size:24px; color:#fff; line-height:1.1; text-shadow:0 2px 8px rgba(0,0,0,0.3); }
+.brand-tagline { font-size:11px; font-weight:700; color:var(--gold-light); letter-spacing:0.18em; text-transform:uppercase; margin-top:3px; }
+.hub-title { font-family:'Syne',sans-serif; font-weight:900; font-size:clamp(22px,6vw,34px); color:#fff; margin:16px 0 4px; text-shadow:0 2px 12px rgba(0,0,0,0.3); }
+.hub-sub { font-size:13px; color:rgba(255,255,255,0.65); font-weight:500; margin-bottom:14px; }
+.pill-row { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:6px; }
+.pill { display:flex; align-items:center; gap:5px; background:rgba(0,0,0,0.25); border:1.5px solid rgba(255,255,255,0.2); border-radius:20px; padding:5px 14px; font-size:12px; font-weight:700; color:#fff; letter-spacing:0.03em; }
+.pill.gold { background:rgba(201,162,51,0.2); border-color:var(--gold); color:var(--gold-light); }
+.main-card { background:#fff; border-radius:28px 28px 0 0; margin:20px 10px 0; padding:28px 16px 50px; min-height:calc(100vh - 280px); box-shadow:0 -6px 40px rgba(0,0,0,0.25); }
+.stats-row { display:flex; justify-content:center; background:var(--off-white); border:1.5px solid var(--border); border-radius:16px; overflow:hidden; margin-bottom:28px; }
+.stat-item { flex:1; padding:14px 8px; text-align:center; border-right:1px solid var(--border); }
+.stat-item:last-child { border-right:none; }
+.stat-num { font-family:'Syne',sans-serif; font-weight:900; font-size:22px; color:var(--teal-mid); line-height:1; }
+.stat-label { font-size:9.5px; color:var(--text-muted); font-weight:700; letter-spacing:0.08em; text-transform:uppercase; margin-top:3px; }
+.notice-box { background:#FFF8E8; border:1.5px solid var(--gold); border-radius:14px; padding:14px 16px; display:flex; gap:12px; align-items:flex-start; margin-bottom:24px; }
+.notice-icon { font-size:20px; flex-shrink:0; margin-top:1px; }
+.notice-title { font-family:'Syne',sans-serif; font-weight:800; font-size:12px; color:var(--teal-dark); margin-bottom:4px; text-transform:uppercase; letter-spacing:0.08em; }
+.notice-text { font-size:12px; color:var(--text-mid); line-height:1.6; }
+.section-divider { display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+.divider-line { flex:1; height:1.5px; background:var(--border); }
+.divider-label { font-family:'Syne',sans-serif; font-size:11px; font-weight:800; color:var(--text-muted); letter-spacing:0.14em; text-transform:uppercase; }
+.cards-list { display:flex; flex-direction:column; gap:16px; }
+@media(min-width:600px){ .cards-list{ display:grid; grid-template-columns:repeat(2,1fr); } .card-wide{ grid-column:span 2; } }
+.exam-card { border-radius:18px; border:1.5px solid var(--border); overflow:hidden; text-decoration:none; display:flex; flex-direction:column; background:#fff; box-shadow:0 4px 20px rgba(0,0,0,0.08); transition:transform 0.25s cubic-bezier(.2,.8,.4,1),box-shadow 0.25s; cursor:pointer; }
+.exam-card:hover { transform:translateY(-5px); box-shadow:0 12px 40px rgba(0,0,0,0.15); }
+.exam-card:active { transform:translateY(-2px); }
+.card-top-band { height:6px; width:100%; }
+.card-inner { padding:18px 18px 16px; flex:1; display:flex; flex-direction:column; }
+.card-head { display:flex; align-items:center; gap:12px; margin-bottom:12px; }
+.card-icon-wrap { width:50px; height:50px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0; }
+.card-title-col { flex:1; }
+.card-subject-name { font-family:'Syne',sans-serif; font-weight:800; font-size:15.5px; color:var(--text-dark); line-height:1.2; }
+.card-badge { display:inline-block; font-size:10px; font-weight:700; padding:3px 9px; border-radius:20px; margin-top:4px; letter-spacing:0.05em; text-transform:uppercase; font-family:'JetBrains Mono',monospace; }
+.card-desc { font-size:12.5px; color:var(--text-muted); line-height:1.6; flex:1; margin-bottom:14px; }
+.card-tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+.tag { font-size:10.5px; font-weight:600; color:var(--text-muted); background:var(--off-white); border:1px solid var(--border); border-radius:8px; padding:3px 9px; }
+.card-btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:12px; border-radius:12px; border:none; font-family:'Syne',sans-serif; font-weight:800; font-size:13px; cursor:pointer; text-decoration:none; color:#fff; letter-spacing:0.05em; text-transform:uppercase; transition:opacity 0.2s; }
+.card-btn:hover { opacity:0.88; }
+/* Themes */
+.math .card-top-band { background:linear-gradient(90deg,#1A7A7F,#0D3B3E); }
+.math .card-icon-wrap { background:#E6F7F8; }
+.math .card-badge { background:#E6F7F8; color:#145C60; }
+.math .card-btn { background:linear-gradient(135deg,#1A7A7F,#0D3B3E); }
+.ict .card-top-band { background:linear-gradient(90deg,#6B3FA0,#3D1A6B); }
+.ict .card-icon-wrap { background:#F2EBF9; }
+.ict .card-badge { background:#F2EBF9; color:#6B3FA0; }
+.ict .card-btn { background:linear-gradient(135deg,#6B3FA0,#3D1A6B); }
+.biz .card-top-band { background:linear-gradient(90deg,#C9A233,#7A5500); }
+.biz .card-icon-wrap { background:#FDF6E3; }
+.biz .card-badge { background:#FDF6E3; color:#8B6E1A; }
+.biz .card-btn { background:linear-gradient(135deg,#C9A233,#7A5500); }
+.acc .card-top-band { background:linear-gradient(90deg,#1A7A4A,#0A3E25); }
+.acc .card-icon-wrap { background:#E6F5ED; }
+.acc .card-badge { background:#E6F5ED; color:#1A7A4A; }
+.acc .card-btn { background:linear-gradient(135deg,#1A7A4A,#0A3E25); }
+.econ .card-top-band { background:linear-gradient(90deg,#C0392B,#7A1A10); }
+.econ .card-icon-wrap { background:#FDECEA; }
+.econ .card-badge { background:#FDECEA; color:#C0392B; }
+.econ .card-btn { background:linear-gradient(135deg,#C0392B,#7A1A10); }
+/* Quote */
+.quote-box { background:#FFF8E8; border:1.5px solid var(--gold); border-radius:14px; padding:16px; text-align:center; margin-top:28px; }
+.quote-text { font-size:13.5px; color:var(--teal-dark); font-style:italic; line-height:1.6; font-weight:500; }
+.quote-attr { font-size:11px; font-weight:700; color:var(--amber); margin-top:6px; letter-spacing:0.05em; text-transform:uppercase; }
+.site-footer { text-align:center; padding:16px 20px 30px; font-size:11.5px; color:rgba(255,255,255,0.45); font-family:'JetBrains Mono',monospace; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);} }
+.anim { animation:fadeUp 0.5s cubic-bezier(.2,.8,.4,1) both; }
+.d1{animation-delay:0.05s;} .d2{animation-delay:0.12s;} .d3{animation-delay:0.20s;}
+.d4{animation-delay:0.28s;} .d5{animation-delay:0.36s;} .d6{animation-delay:0.44s;}
+.d7{animation-delay:0.52s;} .d8{animation-delay:0.60s;}
+</style>
+</head>
+<body>
+
+<div class="kente-strip"></div>
+
+<header class="brand-header">
+  <div class="brand-logo-row anim d1">
+    <div class="logo-circle">📚</div>
+    <div class="brand-text">
+      <div class="brand-name">HangOut Publications</div>
+      <div class="brand-tagline">UPSA · Academic Excellence</div>
+    </div>
+  </div>
+  <div class="hub-title anim d2">🇬🇭 SHS Examination Hub</div>
+  <div class="hub-sub anim d2">Five Subjects · WASSCE Preparation · 2025</div>
+  <div class="pill-row anim d3">
+    <span class="pill">📋 5 Exams</span>
+    <span class="pill gold">⏱ 40 Minutes Each</span>
+    <span class="pill">🇬🇭 SHS Standard</span>
+  </div>
+</header>
+
+<div class="main-card">
+
+  <div class="stats-row anim d3">
+    <div class="stat-item"><div class="stat-num">5</div><div class="stat-label">Exams</div></div>
+    <div class="stat-item"><div class="stat-num">175+</div><div class="stat-label">Questions</div></div>
+    <div class="stat-item"><div class="stat-num">40</div><div class="stat-label">Min Each</div></div>
+    <div class="stat-item"><div class="stat-num">Free</div><div class="stat-label">Access</div></div>
+  </div>
+
+  <div class="notice-box anim d4">
+    <div class="notice-icon">📋</div>
+    <div>
+      <div class="notice-title">Before You Begin</div>
+      <div class="notice-text">Stable internet required. Have your Student ID ready. Switching tabs or copying will be flagged. Each student gets <strong>one attempt only</strong>. Good luck! 💪🏾</div>
+    </div>
+  </div>
+
+  <div class="section-divider anim d4">
+    <div class="divider-line"></div>
+    <div class="divider-label">Choose Your Exam</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="cards-list">
+
+    <a class="exam-card math card-wide anim d5" href="SHS_AddMath_Complete_Exam.html" target="_blank" rel="noopener">
+      <div class="card-top-band"></div>
+      <div class="card-inner">
+        <div class="card-head">
+          <div class="card-icon-wrap">📐</div>
+          <div class="card-title-col">
+            <div class="card-subject-name">Additional Mathematics</div>
+            <span class="card-badge">Core Subject</span>
+          </div>
+        </div>
+        <div class="card-desc">Algebra, calculus, trigonometry, coordinate geometry and statistics — sharp problem-solving for WASSCE Add Math.</div>
+        <div class="card-tags">
+          <span class="tag">⏱ 40 Minutes</span>
+          <span class="tag">📝 MCQ + Theory</span>
+          <span class="tag">SHS 2 / 3</span>
+          <span class="tag">🔒 Secured</span>
+        </div>
+        <div class="card-btn">Start Exam &nbsp;→</div>
+      </div>
+    </a>
+
+    <a class="exam-card ict anim d6" href="SHS_ICT_ComputerScience_Exam.html" target="_blank" rel="noopener">
+      <div class="card-top-band"></div>
+      <div class="card-inner">
+        <div class="card-head">
+          <div class="card-icon-wrap">💻</div>
+          <div class="card-title-col">
+            <div class="card-subject-name">ICT / Computer Science</div>
+            <span class="card-badge">Technology</span>
+          </div>
+        </div>
+        <div class="card-desc">Hardware, software, networking, programming and ICT applications for WASSCE.</div>
+        <div class="card-tags">
+          <span class="tag">⏱ 40 Minutes</span><span class="tag">📝 MCQ + Theory</span><span class="tag">🔒 Secured</span>
+        </div>
+        <div class="card-btn">Start Exam &nbsp;→</div>
+      </div>
+    </a>
+
+    <a class="exam-card biz anim d6" href="SHS_BusinessManagement_Exam.html" target="_blank" rel="noopener">
+      <div class="card-top-band"></div>
+      <div class="card-inner">
+        <div class="card-head">
+          <div class="card-icon-wrap">🏢</div>
+          <div class="card-title-col">
+            <div class="card-subject-name">Business Management</div>
+            <span class="card-badge">Commerce</span>
+          </div>
+        </div>
+        <div class="card-desc">Organisation, management principles, marketing, finance and entrepreneurship.</div>
+        <div class="card-tags">
+          <span class="tag">⏱ 40 Minutes</span><span class="tag">📝 MCQ + Theory</span><span class="tag">🔒 Secured</span>
+        </div>
+        <div class="card-btn">Start Exam &nbsp;→</div>
+      </div>
+    </a>
+
+    <a class="exam-card acc anim d7" href="SHS_Accounting_Exam.html" target="_blank" rel="noopener">
+      <div class="card-top-band"></div>
+      <div class="card-inner">
+        <div class="card-head">
+          <div class="card-icon-wrap">📊</div>
+          <div class="card-title-col">
+            <div class="card-subject-name">Financial Accounting</div>
+            <span class="card-badge">Finance</span>
+          </div>
+        </div>
+        <div class="card-desc">Double-entry bookkeeping, final accounts, trial balance, ledgers and financial reporting.</div>
+        <div class="card-tags">
+          <span class="tag">⏱ 40 Minutes</span><span class="tag">📝 MCQ + Theory</span><span class="tag">🔒 Secured</span>
+        </div>
+        <div class="card-btn">Start Exam &nbsp;→</div>
+      </div>
+    </a>
+
+    <a class="exam-card econ anim d7" href="SHS_Economics_Exam-1.html" target="_blank" rel="noopener">
+      <div class="card-top-band"></div>
+      <div class="card-inner">
+        <div class="card-head">
+          <div class="card-icon-wrap">📈</div>
+          <div class="card-title-col">
+            <div class="card-subject-name">Economics</div>
+            <span class="card-badge">Social Science</span>
+          </div>
+        </div>
+        <div class="card-desc">Demand & supply, market structures, national income, monetary policy and international trade.</div>
+        <div class="card-tags">
+          <span class="tag">⏱ 40 Minutes</span><span class="tag">📝 MCQ + Theory</span><span class="tag">🔒 Secured</span>
+        </div>
+        <div class="card-btn">Start Exam &nbsp;→</div>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="quote-box anim d8">
+    <div class="quote-text">🦅 "Woforo dua pa a, na yepia wo."</div>
+    <div class="quote-attr">Akan — When you climb a good tree, you are given a push.</div>
+  </div>
+
+</div>
+
+<div class="site-footer">
+  HangOut Publications · UPSA &nbsp;|&nbsp; SHS Examination Hub 2025 &nbsp;|&nbsp; 🇬🇭 Ghana SHS Standard
+</div>
+
+</body>
+</html>
